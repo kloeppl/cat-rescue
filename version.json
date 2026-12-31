@@ -1,13 +1,13 @@
 {
-  "code": 13,
-  "name": "1.12",
+  "code": 14,
+  "name": "1.13",
   "neu": [
+    "🏘️ Das Katzendorf ist jetzt in echtem 3D: mit runden Häusern, Jahreszeiten und deinen Katzen",
+    "🕹️ Zieh mit dem Finger, um deine Katze zu steuern, oder tippe ein Haus an",
     "🎆 Neujahrs-Event: Countdown und Feuerwerk um Mitternacht, dazu ein Geschenk für dich",
     "🔔 Auf Wunsch schickt dir deine Katze um 0 Uhr einen Neujahrsgruß",
     "🗺️ Auf der Levelkarte siehst du jetzt, bei welchem Level die anderen Spieler sind",
-    "👑 Goldrad: Nach der Gratisdrehung kannst du mit Goldpfoten um bessere Preise weiterdrehen",
-    "🐾 Lauf als Katze durchs Dorf: Tippe ein Haus an, und sie geht hinein",
-    "🌳 Der Baum bleibt jetzt immer sichtbar, und im Dorf verschwindet beim Drehen nichts mehr"
+    "👑 Goldrad: Nach der Gratisdrehung kannst du mit Goldpfoten um bessere Preise weiterdrehen"
   ],
   "web": "https://kloeppl.github.io/cat-rescue/",
   "apk": "https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk",
