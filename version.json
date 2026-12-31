@@ -1,12 +1,13 @@
 {
-  "code": 12,
-  "name": "1.11",
+  "code": 13,
+  "name": "1.12",
   "neu": [
-    "🏘️ Aus der Katzeninsel wird ein Katzendorf: Jeder Spieler hat dort sein eigenes Haus",
-    "🚪 Besuche deine Nachbarn und schau dir ihre Zimmer an. Drei Besuche am Tag bringen Diamanten",
-    "🔨 Baue dein Haus aus, von der Hütte bis zum Schloss mit fünf Zimmern",
-    "🛋️ Verschiebe Möbel frei, wähle Tapeten, Dach, Wände und Garten",
-    "🐱 Neue Katze Monty: silber getigert, große Augen und herrlich verpeilt"
+    "🎆 Neujahrs-Event: Countdown und Feuerwerk um Mitternacht, dazu ein Geschenk für dich",
+    "🔔 Auf Wunsch schickt dir deine Katze um 0 Uhr einen Neujahrsgruß",
+    "🗺️ Auf der Levelkarte siehst du jetzt, bei welchem Level die anderen Spieler sind",
+    "👑 Goldrad: Nach der Gratisdrehung kannst du mit Goldpfoten um bessere Preise weiterdrehen",
+    "🐾 Lauf als Katze durchs Dorf: Tippe ein Haus an, und sie geht hinein",
+    "🌳 Der Baum bleibt jetzt immer sichtbar, und im Dorf verschwindet beim Drehen nichts mehr"
   ],
   "web": "https://kloeppl.github.io/cat-rescue/",
   "apk": "https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk",
