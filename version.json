@@ -1,0 +1,14 @@
+{
+  "code": 9,
+  "name": "1.8",
+  "neu": [
+    "👆 Einfache Erklärungen, wenn du etwas zum ersten Mal spielst",
+    "🐱 Meldung, sobald deine Diamanten für eine neue Katze reichen",
+    "⬆️ Das Spiel sagt dir jetzt selbst Bescheid, wenn es eine neue Version gibt",
+    "💬 Sprichwörter, Quiz und Kopfrechnen in vielen Leveln",
+    "🏆 Neue Bestenlisten für Level, Sterne, Zeit und Bonusspiele"
+  ],
+  "web": "https://kloeppl.github.io/cat-rescue/",
+  "apk": "https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk",
+  "info": "https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"
+}
