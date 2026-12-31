@@ -702,6 +702,7 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 #map .mitschild{fill:#23407f}#map .mitname{fill:#fff;font-size:9.5px}#map .mitzahl{fill:#fff;font-size:11px}#map .mitwolke{font-size:12px;fill:#35507a;pointer-events:none}
 #rad.goldrad .radkasten{background:linear-gradient(#8a5a10,#4a2a6e);border-color:#ffd76a}#rad.goldrad .scheibe{filter:hue-rotate(-25deg) saturate(1.2) brightness(1.08)}#rad .scheibe b{white-space:nowrap}
 #inselinfo{transition:opacity .4s}#inselinfo.weg{opacity:0}#inselinfo.weg button{pointer-events:none}
+.zoom3{position:absolute;right:10px;top:10px;display:grid;gap:8px}.zoom3 button{width:46px;height:46px;padding:0;border-radius:50%;border:2px solid #fff;background:#23407fd9;color:#fff;font-size:1.6rem;font-weight:bold;line-height:1;box-shadow:0 3px 8px #0005}.zoom3 button:disabled{opacity:.4}
 </style>
 </head>
 <body>
@@ -2311,7 +2312,7 @@ function katzendorf(){
   const belegen=()=>{strasse=Math.min(strasse,strassen()-1);const l=nachbarn.slice(strasse*(PLAETZE-1),(strasse+1)*(PLAETZE-1));reihe=[ich(),...Array.from({length:PLAETZE-1},(_,i)=>l[i]||null)];
     leiste.textContent="";const n=strassen(),w=d=>()=>{ton([660]);strasse=(strasse+d+n)%n;belegen();dorfHaus=0;if(drei)drei.neu();else hinstellen(0)};const t=document.createElement("b");t.textContent=["Schnurrgasse","Pfotenweg","Samtstraße","Wollknäuelallee","Fischgasse","Mondscheinweg","Kratzbaumplatz","Milchstraße"][strasse%8]+(n>1?" · "+(strasse+1)+" von "+n:"");
     if(n>1)leiste.append(knopfDorf("‹",w(-1)),t,knopfDorf("›",w(1)));else leiste.append(t)};
-  const begruessen=()=>sag("Willkommen im Katzendorf",nachbarn.length?"Tippe ein Haus an, dann läuft deine Katze hin und geht hinein."+(drei?" Oder zieh mit dem Finger, um selbst zu steuern.":" Ziehen dreht das Dorf."):"Hier wohnen bald deine Mitspieler. Tippe dein Haus an!");
+  const begruessen=()=>sag("Willkommen im Katzendorf",nachbarn.length?"Tippe ein Haus an, dann läuft deine Katze hin und geht hinein."+(drei?" Ziehen steuert sie selbst, zwei Finger zoomen.":" Ziehen dreht das Dorf."):"Hier wohnen bald deine Mitspieler. Tippe dein Haus an!");
   /* Die eigene Katze: Ort auf dem Boden, Wegpunkte und was am Ziel passiert */
   const TUER=113,RING=78,du={x:0,z:0,weg:[],ziel:null,rein:0,tempo:1,links:false,hop:0},auf={platz:-1,q:0},cam={q:1.5,x:0,y:0,ziel:null};let blende=1;
   const ort=(a,r)=>({x:r*Math.sin(a),z:r*Math.cos(a)});
@@ -6340,9 +6341,11 @@ function maler3(){
     dreiMaler.domElement.addEventListener("webglcontextlost",e=>{e.preventDefault();/* Android räumt den Speicher auf: neu anlegen, nach dem vierten Mal gezeichnet weiter */dreiMaler=null;dreiKaputt=++dreiWeg>3;if($("insel")&&!haus.hidden)katzendorf()});
   }catch(e){dreiKaputt=true;dreiMaler=null}return dreiMaler;
 }
+/* Zoom des Dorfes: 1 = nah, ZOOM3[1] = fast das ganze Dorf. Weiter weg beginnt die Wölbung später und ist flacher */
+const ZOOM3=[.75,4.2],bieg3={value:BIEGE},ab3={value:WEIT3};
 /* Stoffe mit Wölbung: Je weiter weg, desto tiefer rutscht die Welt */
 function gebogen(m){
-  m.onBeforeCompile=s=>{const b=`{float w=max(0.,-mvPosition.z-${WEIT3.toFixed(1)});mvPosition.y-=${BIEGE}*w*w;}`;
+  m.onBeforeCompile=s=>{const b="{float w=max(0.,-mvPosition.z-uAb);mvPosition.y-=uBieg*w*w;}";s.uniforms.uAb=ab3;s.uniforms.uBieg=bieg3;s.vertexShader="uniform float uAb;uniform float uBieg;\n"+s.vertexShader;
     s.vertexShader=s.vertexShader.includes("#include <project_vertex>")?s.vertexShader.replace("#include <project_vertex>","#include <project_vertex>\n"+b+"gl_Position=projectionMatrix*mvPosition;"):s.vertexShader.replace("gl_Position = projectionMatrix * mvPosition;",b+"gl_Position=projectionMatrix*mvPosition;")};
   m.customProgramCacheKey=()=>"gebogen"+m.type;return m;
 }
@@ -6515,7 +6518,7 @@ function schild3(text,eigen){
 /* ---- Die Szene ---- d: {box, reihe(), sag(titel,text,...), geladen(), kiste()} */
 function dorf3d(d){
   const R=maler3();if(!R)return null;
-  const T=DREI,box=d.box,n=nacht,jz=jahr3(),J=JAHR3[jz],nr=inselLauf,szene=new T.Scene,kam=new T.PerspectiveCamera(40,1,.5,140),el=R.domElement;box.querySelector("canvas").replaceWith(el);el.style.touchAction="none";
+  const T=DREI,box=d.box,n=nacht,jz=jahr3(),J=JAHR3[jz],nr=inselLauf,szene=new T.Scene,kam=new T.PerspectiveCamera(40,1,.5,220),el=R.domElement;box.querySelector("canvas").replaceWith(el);el.style.touchAction="none";
   const himmel=n?"#2b2f6b":jz==="winter"?"#cfe4f5":"#a9e0ff";szene.background=flaeche3(8,256,g=>{const v=g.createLinearGradient(0,0,0,256);v.addColorStop(0,n?"#10143c":jz==="winter"?"#8fbfe6":"#58b8f5");v.addColorStop(.55,himmel);v.addColorStop(1,n?"#6a4a8a":"#fff1dc");g.fillStyle=v;g.fillRect(0,0,8,256)});szene.fog=new T.Fog(himmel,34,78);
   const hl=new T.HemisphereLight(n?"#8f9cff":"#ffffff",n?"#3a4a6a":jz==="winter"?"#c9d6ea":"#b8d890",n?1.5:2),so=new T.DirectionalLight(n?"#b8c4ff":"#fff2d8",n?1.1:2.1);so.castShadow=true;so.shadow.mapSize.set(1024,1024);Object.assign(so.shadow.camera,{left:-17,right:17,top:17,bottom:-17,near:1,far:60});so.shadow.bias=-.0006;so.shadow.normalBias=.05;szene.add(hl,so,so.target);
   const fest=new T.Group,wechsel=new T.Group;szene.add(fest,wechsel);
@@ -6599,14 +6602,18 @@ function dorf3d(d){
       const w=Math.atan2(du.x-l.x,du.z-l.z);gehZu(l.x+Math.sin(w)*1.5,l.z+Math.cos(w)*1.5,hin)}
   }
   /* ---- Bildschirm: Punkt der gewölbten Welt suchen und zurückrechnen ---- */
-  const v1=new T.Vector3,zeigen=(x,y,z)=>{v1.set(x,y,z).applyMatrix4(kam.matrixWorldInverse);const w=Math.max(0,-v1.z-WEIT3);v1.y-=BIEGE*w*w;const tief=-v1.z;v1.applyMatrix4(kam.projectionMatrix);return{x:(v1.x+1)/2*box.clientWidth,y:(1-v1.y)/2*box.clientHeight,tief}};
-  const bodenPunkt=(px,py)=>{const ty=Math.tan(kam.fov*Math.PI/360),dx=(px/box.clientWidth*2-1)*ty*kam.aspect,dy=(1-py/box.clientHeight*2)*ty;for(let t=2;t<70;t+=.15){const w=Math.max(0,t-WEIT3);v1.set(dx*t,dy*t+BIEGE*w*w,-t).applyMatrix4(kam.matrixWorld);if(v1.y<=0)return[v1.x,v1.z]}return null};
+  const v1=new T.Vector3,zeigen=(x,y,z)=>{v1.set(x,y,z).applyMatrix4(kam.matrixWorldInverse);const w=Math.max(0,-v1.z-ab3.value);v1.y-=bieg3.value*w*w;const tief=-v1.z;v1.applyMatrix4(kam.projectionMatrix);return{x:(v1.x+1)/2*box.clientWidth,y:(1-v1.y)/2*box.clientHeight,tief}};
+  const bodenPunkt=(px,py)=>{const ty=Math.tan(kam.fov*Math.PI/360),dx=(px/box.clientWidth*2-1)*ty*kam.aspect,dy=(1-py/box.clientHeight*2)*ty;for(let t=2;t<200;t+=.2){const w=Math.max(0,t-ab3.value);v1.set(dx*t,dy*t+bieg3.value*w*w,-t).applyMatrix4(kam.matrixWorld);if(v1.y<=0)return[v1.x,v1.z]}return null};
   const treffen=(px,py)=>{const l=[];const prf=(x,z,b,h,o)=>{const u=zeigen(x,0,z),q=zeigen(x+b/2,0,z),w=zeigen(x,h,z);if(u.tief>1&&Math.abs(px-u.x)<Math.max(18,q.x-u.x)&&py<u.y+10&&py>w.y-6)l.push([u.tief,o])};
-    prf(KISTE3[0],KISTE3[1],2,1.6,{kiste:1});for(const q of leute)prf(q.x,q.z,1.8,2.4,{l:q});haeuser.forEach((h,i)=>prf(h.x,h.leer?h.z:h.tz-1.3,h.br,h.hoch,{platz:i+1}));return l.sort((a,b)=>a[0]-b[0])[0]?.[1]};
+    prf(KISTE3[0],KISTE3[1],2,1.6,{kiste:1});/* Von weit weg zählen nur Häuser */if(zoomIst<2.2)for(const q of leute)prf(q.x,q.z,1.8,2.4,{l:q});haeuser.forEach((h,i)=>prf(h.x,h.leer?h.z:h.tz-1.3,h.br,h.hoch,{platz:i+1}));return l.sort((a,b)=>a[0]-b[0])[0]?.[1]};
   const knauf=document.createElement("div");knauf.className="stab";knauf.innerHTML="<i></i>";const kreis3=document.createElement("div");kreis3.className="blende3";box.append(knauf,kreis3);let runter=null;
-  el.onpointerdown=e=>{const b=el.getBoundingClientRect();runter={x:e.clientX-b.x,y:e.clientY-b.y};el.setPointerCapture?.(e.pointerId)};
-  el.onpointermove=e=>{if(!runter||du.rein)return;const b=el.getBoundingClientRect(),x=e.clientX-b.x-runter.x,y=e.clientY-b.y-runter.y,l=Math.hypot(x,y);if(!stab.an&&l<12)return;if(!stab.an){stab.an=true;d.info.classList.add("weg");du.weg=[];du.dann=null;du.ziel=null;ziel.visible=false;knauf.style.cssText=`display:block;left:${runter.x}px;top:${runter.y}px`}const q=Math.min(1,l/46);stab.x=x/l*q;stab.y=y/l*q;knauf.firstChild.style.transform=`translate(${stab.x*34}px,${stab.y*34}px)`};
-  const hoch3=e=>{if(!runter)return;const p=runter;runter=null;knauf.style.display="none";if(stab.an){stab.an=false;return}if(du.rein||e.type==="pointercancel")return;const t=treffen(p.x,p.y);if(t)return antippen(t);const b=bodenPunkt(p.x,p.y);if(b){du.ziel=null;d.info.classList.add("weg");ton([440]);gehZu(klemm(b[0],-RAND3[0]+1,RAND3[0]-1),klemm(b[1],RAND3[1]+1,RAND3[2]-1))}};
+  /* Zoomen: zwei Finger, Mausrad oder die Knöpfe. S.dorfzoom merkt sich die Einstellung */
+  let zoom=klemm(S.dorfzoom||1,...ZOOM3),zoomIst=zoom,zange=0;const finger=new Map,zoomen=z=>{zoom=klemm(z,...ZOOM3);S.dorfzoom=+zoom.toFixed(2);plus.disabled=zoom<=ZOOM3[0]+.01;minus.disabled=zoom>=ZOOM3[1]-.01},zk=(t,n,q)=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-label",n);b.onclick=()=>{ton([q]);zoomen(zoom*(q>600?.72:1.4));sichern()};return b},plus=zk("+","Näher heran",700),minus=zk("−","Weiter weg",500),zb=document.createElement("div");zb.className="zoom3";zb.append(plus,minus);box.append(zb);zoomen(zoom);
+  const abstand=()=>{const[a,b]=[...finger.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1};
+  el.onwheel=e=>{e.preventDefault();zoomen(zoom*(e.deltaY>0?1.12:.89))};
+  el.onpointerdown=e=>{finger.set(e.pointerId,[e.clientX,e.clientY]);if(finger.size>1){runter=null;stab.an=false;knauf.style.display="none";zange=abstand()*zoom;return}const b=el.getBoundingClientRect();runter={x:e.clientX-b.x,y:e.clientY-b.y};el.setPointerCapture?.(e.pointerId)};
+  el.onpointermove=e=>{if(finger.has(e.pointerId))finger.set(e.pointerId,[e.clientX,e.clientY]);if(finger.size>1){zoomen(zange/abstand());return}if(!runter||du.rein)return;const b=el.getBoundingClientRect(),x=e.clientX-b.x-runter.x,y=e.clientY-b.y-runter.y,l=Math.hypot(x,y);if(!stab.an&&l<12)return;if(!stab.an){stab.an=true;d.info.classList.add("weg");du.weg=[];du.dann=null;du.ziel=null;ziel.visible=false;knauf.style.cssText=`display:block;left:${runter.x}px;top:${runter.y}px`}const q=Math.min(1,l/46);stab.x=x/l*q;stab.y=y/l*q;knauf.firstChild.style.transform=`translate(${stab.x*34}px,${stab.y*34}px)`};
+  const hoch3=e=>{if(finger.delete(e.pointerId)&&finger.size===1)sichern();if(finger.size>1)zange=abstand()*zoom;if(!runter)return;const p=runter;runter=null;knauf.style.display="none";if(stab.an){stab.an=false;return}if(du.rein||e.type==="pointercancel")return;const t=treffen(p.x,p.y);if(t)return antippen(t);const b=bodenPunkt(p.x,p.y);if(b){du.ziel=null;d.info.classList.add("weg");ton([440]);gehZu(klemm(b[0],-RAND3[0]+1,RAND3[0]-1),klemm(b[1],RAND3[1]+1,RAND3[2]-1))}};
   el.onpointerup=hoch3;el.onpointercancel=hoch3;
   const tasten=new Set,taste=e=>{if(!box.isConnected){removeEventListener("keydown",taste);removeEventListener("keyup",taste);return}const k={ArrowLeft:"l",a:"l",ArrowRight:"r",d:"r",ArrowUp:"o",w:"o",ArrowDown:"u",s:"u"}[e.key];if(!k||e.target.matches?.("input,textarea")||haus.hidden)return;e.preventDefault();e.type==="keydown"?tasten.add(k):tasten.delete(k)};addEventListener("keydown",taste);addEventListener("keyup",taste);
 
@@ -6631,17 +6638,19 @@ function dorf3d(d){
     du.froh=Math.max(0,du.froh-dt);ich.position.set(du.x,0,du.z);ich.rotation.y=du.rich;katzeRegt3(ich,t,du.geht?1:0,du.froh>0);pfeil.position.set(du.x,3.05+Math.abs(Math.sin(t*3))*.22,du.z);pfeil.rotation.y=t;pfeil.visible=!du.geht&&!du.rein;ziel.scale.setScalar(1+.18*Math.sin(t*8));
     if(du.rein>=1.05){const x=d.reihe()[du.ziel];aufhoeren();inselLauf++;if(x.ich)zuhause();else besuchen(x);return}
     /* Türen, Rauch, Durchblick, wenn ein Haus vor der Katze steht */
-    haeuser.forEach((h,i)=>{if(h.leer)return;if(!(du.rein&&du.ziel===i))h.q=Math.max(0,h.q-dt*(rausAus===i&&du.weg.length?0:1.6));h.g.userData.angel.rotation.y=-h.q*1.9;
+    haeuser.forEach((h,i)=>{if(h.leer)return;{const z=Math.max(1,zoomIst*.72);h.s.scale.set(4.6*z,z,1)}if(!(du.rein&&du.ziel===i))h.q=Math.max(0,h.q-dt*(rausAus===i&&du.weg.length?0:1.6));h.g.userData.angel.rotation.y=-h.q*1.9;
       const davor=h.z-h.hoch*.2>du.z-1&&h.z-du.z<11&&Math.abs(h.x-du.x)<h.br/2+2.5&&du.z<h.z-2,q=davor?.38:1;for(const m of h.g.userData.stoffe){m.opacity=(m.opacity??1)+(q-m.opacity)*Math.min(1,dt*8);const tr=m.opacity<.98;if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true}}
       h.rauch?.forEach((m,k)=>{const q=(t*.25+k/3)%1,r=h.g.userData.rauch;m.position.set(h.x+r[0]+Math.sin(q*5+k)*.3,r[1]+q*2.6,h.z+r[2]);m.scale.setScalar(.6+q*1.6);m.material.opacity=(1-q)*.55})});
     if(rausAus>=0&&!du.weg.length&&!du.rein)rausAus=-1;
     /* Andere Katzen */
     for(const l of leute){l.warte-=dt;l.herz=Math.max(0,l.herz-dt);let geht=0;const dx=l.zx-l.x,dz=l.zz-l.z,e=Math.hypot(dx,dz);if(e>.1&&l.herz<=0){const s=Math.min(e,2.1*dt),a=l.x+dx/e*s,b=l.z+dz/e*s;if(frei3(a,b,.4)&&Math.hypot(a-du.x,b-du.z)>1){l.x=a;l.z=b;l.rich=drehen(l.rich,Math.atan2(dx,dz),Math.min(1,dt*7));geht=1}else{l.zx=l.x;l.zz=l.z}}else if(l.warte<0){l.warte=2+Math.random()*5;const w=Math.random()*6.28,r=Math.random()*(l.eigen?6.500:3.4);l.zx=l.heim[0]+Math.sin(w)*r;l.zz=l.heim[1]+Math.cos(w)*r*.7}
-      l.k.position.set(l.x,0,l.z);l.k.rotation.y=l.rich;const nah=Math.abs(l.x-du.x)<20&&Math.abs(l.z-du.z)<24;l.k.visible=nah;if(nah)katzeRegt3(l.k,t,geht,l.herz>0)}
+      l.k.position.set(l.x,0,l.z);l.k.rotation.y=l.rich;const nah=zoomIst>1.3||Math.abs(l.x-du.x)<20&&Math.abs(l.z-du.z)<24;l.k.visible=nah;if(nah)katzeRegt3(l.k,t,geht,l.herz>0)}
     const gel=d.geladen();deckel.rotation.x=gel?-Math.max(0,Math.sin(t*5))*Math.max(0,Math.sin(t*.8))*.35:-1.500;
     /* Kamera, Sonne, Flocken */
-    blick.x+=(du.x-blick.x)*Math.min(1,dt*4.5);blick.z+=(du.z-blick.z)*Math.min(1,dt*4.5);const nah=du.rein?klemm(du.rein,0,1):0;kam.position.set(blick.x,HOEHE3-nah*2.6,blick.z+WEIT3-1.400-nah*3);kam.lookAt(blick.x,1.35+nah*.3,blick.z-1.800);kam.updateMatrixWorld();
-    so.position.set(blick.x-9,20,blick.z+8);so.target.position.set(blick.x,0,blick.z-4);
+    blick.x+=(du.x-blick.x)*Math.min(1,dt*4.5);blick.z+=(du.z-blick.z)*Math.min(1,dt*4.5);zoomIst+=(zoom-zoomIst)*Math.min(1,dt*7);const nah=du.rein?klemm(du.rein,0,1):0,zo=zoomIst+(1-zoomIst)*nah*(zoomIst>1?1:0),fern=klemm((zo-1)/(ZOOM3[1]-1),0,1),mx=blick.x*(1-fern*.85),mz=blick.z+(5-blick.z)*fern*.85;
+    ab3.value=WEIT3*zo;bieg3.value=BIEGE/(zo*zo);szene.fog.near=34*Math.max(1,zo);szene.fog.far=78*Math.max(1,zo);
+    kam.position.set(mx,HOEHE3*zo*(1+fern*.25)-nah*2.6,mz+(WEIT3-1.400)*zo-nah*3);kam.lookAt(mx,1.35+nah*.3,mz-1.800);kam.updateMatrixWorld();
+    so.position.set(mx-9*zo,20*zo,mz+8*zo);so.target.position.set(mx,0,mz-4);{const w=17*Math.max(1,zo),k=so.shadow.camera;if(Math.abs(k.right-w)>.5){k.left=k.bottom=-w;k.right=k.top=w;k.far=60*Math.max(1,zo);k.updateProjectionMatrix()}}
     for(let i=0;i<zahl;i++){if(!RUHIG){flug[3*i+1]-=dt*(jz==="winter"?1.5:n?Math.sin(t+i)*.3:1.1);flug[3*i]+=Math.sin(t*.9+i)*dt*.6}if(flug[3*i+1]<0)flug[3*i+1]=13}if(zahl){fg.attributes.position.array.set(flug);fg.attributes.position.needsUpdate=true;punkte.position.set(blick.x,0,blick.z)}
     if(!eis)wasser.material.color.set(n?"#3f7fc0":"#5fcdf2").offsetHSL(0,0,Math.sin(t*1.5)*.015);
     for(let i=herzen.length-1;i>=0;i--){const q=herzen[i];q[1]-=dt;q[0].position.y+=dt*1.100;q[0].material.opacity=Math.min(1,q[1]*1.5);if(q[1]<=0){szene.remove(q[0]);q[0].material.dispose();herzen.splice(i,1)}}
@@ -6650,7 +6659,7 @@ function dorf3d(d){
     blende=klemm(blende+(du.rein>.7?dt*3.6:-dt*2.6),0,1);if(blende>0){const p=zeigen(du.x,1,du.z),r=(1-blende)*Math.hypot(br,ho);kreis3.style.cssText=`display:block;left:${p.x}px;top:${p.y}px;width:${2*r}px;height:${2*r}px`}else kreis3.style.display="none";
   }
   requestAnimationFrame(bild);
-  return{neu(){dorfHaus=0;bewohnen();hinstellen(0);blende=1},dazu(){bewohnen()},stand:()=>({du,antippen,reihe:d.reihe(),leute,zeigen,haeuser,kiste:KISTE3,info:R.info})};
+  return{neu(){dorfHaus=0;bewohnen();hinstellen(0);blende=1},dazu(){bewohnen()},stand:()=>({zoom:()=>zoomIst,du,antippen,reihe:d.reihe(),leute,zeigen,haeuser,kiste:KISTE3,info:R.info})};
 }
 </script>
 <script>
@@ -7711,7 +7720,7 @@ const karteMit=karte;karte=function(){
 </script>
 <script>/* rangliste.js, eingebaut */
 window.CAT_ONLINE={"projekt":"cat-rescue-27f73","key":"AIzaSyBAk-VeYp1Eq5fZsB5w3b1vigec0Eyhg3c"};
-window.CAT_APP={"code":14,"name":"1.13","neu":["🏘️ Das Katzendorf ist jetzt in echtem 3D: mit runden Häusern, Jahreszeiten und deinen Katzen","🕹️ Zieh mit dem Finger, um deine Katze zu steuern, oder tippe ein Haus an","🎆 Neujahrs-Event: Countdown und Feuerwerk um Mitternacht, dazu ein Geschenk für dich","🔔 Auf Wunsch schickt dir deine Katze um 0 Uhr einen Neujahrsgruß","🗺️ Auf der Levelkarte siehst du jetzt, bei welchem Level die anderen Spieler sind","👑 Goldrad: Nach der Gratisdrehung kannst du mit Goldpfoten um bessere Preise weiterdrehen"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
+window.CAT_APP={"code":15,"name":"1.14","neu":["🔍 Im Katzendorf kannst du jetzt herauszoomen: mit zwei Fingern oder mit Plus und Minus","🏘️ Das Katzendorf ist jetzt in echtem 3D: mit runden Häusern, Jahreszeiten und deinen Katzen","🕹️ Zieh mit dem Finger, um deine Katze zu steuern, oder tippe ein Haus an","🎆 Neujahrs-Event: Countdown und Feuerwerk um Mitternacht, dazu ein Geschenk für dich","🔔 Auf Wunsch schickt dir deine Katze um 0 Uhr einen Neujahrsgruß","🗺️ Auf der Levelkarte siehst du jetzt, bei welchem Level die anderen Spieler sind","👑 Goldrad: Nach der Gratisdrehung kannst du mit Goldpfoten um bessere Preise weiterdrehen"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
 /* Cat Rescue: Rangliste, Erfolgsvergleich, Spielstand-Sicherung, Online-Bestenliste.
    Eigenes Skript, wird NACH dem Spielskript geladen. Nutzt aus dem Spiel nur:
    S, ERF, FIGUREN, $, sichern, ansicht, zeigeKarte, #modi, #haus.
