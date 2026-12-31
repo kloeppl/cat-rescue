@@ -1,12 +1,12 @@
 {
-  "code": 9,
-  "name": "1.8",
+  "code": 10,
+  "name": "1.9",
   "neu": [
-    "👆 Einfache Erklärungen, wenn du etwas zum ersten Mal spielst",
-    "🐱 Meldung, sobald deine Diamanten für eine neue Katze reichen",
-    "⬆️ Das Spiel sagt dir jetzt selbst Bescheid, wenn es eine neue Version gibt",
-    "💬 Sprichwörter, Quiz und Kopfrechnen in vielen Leveln",
-    "🏆 Neue Bestenlisten für Level, Sterne, Zeit und Bonusspiele"
+    "🗺️ 90 neue Level in 15 neuen Welten, vom Vulkanland bis zum Katzenparadies, mit 30 neuen Bossen",
+    "🔥 Das Spiel wird nach und nach schwerer: weniger Herzen, Nebel, Wirbelwind und Eile",
+    "🎨 Gestalte dein Profil: Katze, Kostüm, Rahmen, Farbe und Titel. Alle sehen es in der Rangliste und im Duell",
+    "🎡 Das Glücksrad kommt einmal am Tag von selbst",
+    "🎮 Ist ein Bonusspiel frei, startest du es gleich nach dem Level"
   ],
   "web": "https://kloeppl.github.io/cat-rescue/",
   "apk": "https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk",
