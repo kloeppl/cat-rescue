@@ -1,11 +1,12 @@
 {
-  "code": 11,
-  "name": "1.10",
+  "code": 12,
+  "name": "1.11",
   "neu": [
-    "🐾 Neue Währung Goldpfoten: Es gibt sie für neue Bosse, Events, volle Sterne und Tagesaufgaben",
-    "🔁 Wechselstube im Shop: Diamanten und Goldpfoten umtauschen",
-    "🔓 Profilbilder, Rahmen, Hintergründe und Titel müssen jetzt freigeschaltet werden, manche nur durch Events",
-    "🐱 Katzen, Kostüme und Möbel kosten mehr. Was du schon hast, bleibt dir"
+    "🏘️ Aus der Katzeninsel wird ein Katzendorf: Jeder Spieler hat dort sein eigenes Haus",
+    "🚪 Besuche deine Nachbarn und schau dir ihre Zimmer an. Drei Besuche am Tag bringen Diamanten",
+    "🔨 Baue dein Haus aus, von der Hütte bis zum Schloss mit fünf Zimmern",
+    "🛋️ Verschiebe Möbel frei, wähle Tapeten, Dach, Wände und Garten",
+    "🐱 Neue Katze Monty: silber getigert, große Augen und herrlich verpeilt"
   ],
   "web": "https://kloeppl.github.io/cat-rescue/",
   "apk": "https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk",

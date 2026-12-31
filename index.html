@@ -661,6 +661,27 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 .wreihe button{display:grid;gap:3px;justify-items:center;align-content:center;padding:10px 4px;border-radius:16px;background:linear-gradient(#8a5be0,#5a2fa8);color:#fff;border:0;box-shadow:0 4px 0 #361a6b,inset 0 2px 0 #fff5}
 .wreihe button:disabled{opacity:.5}.wreihe span{font-weight:bold;white-space:nowrap}.wreihe small{font-size:.74rem}
 .wreihe [data-ja],.regal .ware[data-ja]{background:linear-gradient(#7ee06a,#2f9e44);outline:3px solid #ffe27a}
+/* Katzendorf */
+#inselinfo b,#inselinfo span{display:block}#inselinfo div{display:flex;gap:8px;margin-top:8px}
+#inselinfo button{pointer-events:auto;flex:1;padding:9px 6px;border:0;border-radius:13px;font-weight:bold;color:#fff;background:linear-gradient(#7ee06a,#2f9e44);box-shadow:0 3px 0 #1a6b2b,inset 0 2px 0 #fff6}
+.strasse{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;min-height:38px;color:#ffe27a;font-size:1.05rem}
+.strasse button{width:44px;padding:6px;border-radius:12px;font-size:1.2rem;line-height:1}
+#insel{height:max(360px,calc(100dvh - 300px))}
+.reiter button{padding:9px 4px;font-size:.92rem;white-space:nowrap}
+.zimmer{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.zimmer button{flex:1 0 auto;padding:8px 10px;border:0;border-radius:12px;font-size:.85rem;font-weight:bold;background:#0a1c4080;color:#fff}
+.zimmer [aria-current=page]{background:linear-gradient(#ffe27a,#f0a92c);color:#4a2d10}
+.plaetze button{font-size:1.4rem;min-width:44px;line-height:1.2}
+#raum>.moebel1{transform:translate(-50%,-50%);line-height:1;user-select:none;-webkit-user-select:none}
+#raum #tiere{pointer-events:none;z-index:40}#raum .tier{pointer-events:auto}
+#raum.ruecken .moebel1{cursor:grab;touch-action:none;filter:drop-shadow(0 0 5px #ffe27a) drop-shadow(0 6px 4px #0006)}
+#raum .moebel1.haelt{cursor:grabbing;transform:translate(-50%,-58%) scale(1.15);z-index:60!important}
+.hausknoepfe{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hausknoepfe .ware{margin:0;padding:10px 4px;font-size:.92rem}
+.muster{display:block;width:54px;height:44px;margin:2px auto 6px;border-radius:12px;border:2px solid #fff9;box-shadow:0 3px 6px #0005}
+#hausbild{display:block;width:100%;height:230px;margin-top:12px;border-radius:20px;box-shadow:0 12px 22px #0007}
+#hausbild.flach{height:150px}
+.regal .ware canvas{display:block;width:100%;height:84px}
+.besuch{display:flex;align-items:center;gap:10px;margin-top:10px}.besuch h2{margin:0!important;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.besuch button{padding:9px 12px;border-radius:13px}
 </style>
 </head>
 <body>
@@ -2106,8 +2127,7 @@ function katzenkonzert(){
 }
 </script>
 <script>
-/* Katzeninsel: schwebende Insel, die mit jedem geschafften Level weiter gebaut wird.
-   Jede Welt hat ein Bauwerk mit sechs Bauabschnitten. Drehen durch Ziehen. */
+/* Bauwerke rund um das Katzendorf: Sie wachsen mit jedem geschafften Level, sechs Bauabschnitte je Welt. */
 const BAUTEN=["Windmühle","Waldschloss","Pyramide","Leuchtturm","Schneehütte","Pagode","Riesenrad","Spukschloss","Walbrunnen","Rakete"];
 const inselBau=i=>klemm(S.sterne.length-i*6,0,6);
 const BAUWERK=[
@@ -2123,76 +2143,6 @@ const BAUWERK=[
  /* Rakete */ (g,t,n)=>{kreis(0,3,24,"#8d93b8",6);kreis(0,1,20,"#aab0d2",5);const h=Math.max(0,Math.sin(t*.35))*0;g.fillStyle="#d2433a";ziehe([{x:-9,y:-14},{x:-19,y:0},{x:-9,y:-3}],"#e2503f");ziehe([{x:9,y:-14},{x:19,y:0},{x:9,y:-3}],"#a83328");g.beginPath();g.moveTo(-10,-2);g.quadraticCurveTo(-15,-40,0,-66);g.quadraticCurveTo(15,-40,10,-2);g.closePath();const v=g.createLinearGradient(-12,0,12,0);v.addColorStop(0,"#ffffff");v.addColorStop(.5,"#eef2fb");v.addColorStop(1,"#a5b0cf");g.fillStyle=v;g.fill();g.beginPath();g.moveTo(-7.5,-49);g.quadraticCurveTo(-4,-60,0,-66);g.quadraticCurveTo(4,-60,7.5,-49);g.closePath();g.fillStyle="#e2503f";g.fill();kreis(0,-34,6.5,"#ffd23f");kreis(0,-34,5,n?"#ffe99a":"#7fd4ff");gesicht(0,-34,.6,false,4);g.fillStyle="#d2433a";g.fillRect(-1.5,-14,3,14);for(let i=0;i<6;i++){const q=(t*.5+i/6)%1;g.globalAlpha=(1-q)*.6;kreis((i%2?1:-1)*(6+q*20),3-q*3,3+q*5,"#fff")}g.globalAlpha=1}];
 function fensterI(x,y,an){const g=cx2;if(an)schein(x+3,y,13,"#ffca5cbb",.8);g.fillStyle="#fff8ea";g.fillRect(x-.8,y-4.8,7.6,9.6);g.fillStyle=an?"#ffd97a":"#8fd0f5";g.fillRect(x,y-4,6,8);g.fillStyle="#fff8ea";g.fillRect(x+2.6,y-4,.8,8);g.fillRect(x,y-.4,6,.8)}
 function tuerI(x,y){const g=cx2;g.fillStyle="#6a3f20";g.beginPath();g.moveTo(x,y);g.lineTo(x,y-7);g.arc(x+3.5,y-7,3.5,Math.PI,0);g.lineTo(x+7,y);g.fill();kreis(x+5.4,y-4,.7,"#ffd23f")}
-
-let inselLauf=0;
-function katzeninsel(){
-  clearTimeout(timer);ende=true;ansicht("haus");zeigGems();haus.textContent="";clearInterval(hausTimer);
-  haus.append(hausReiter("insel"));const nr=++inselLauf;
-  const box=document.createElement("div");box.id="insel";box.innerHTML='<canvas></canvas><div id="inselinfo"></div>';haus.append(box);
-  const c=box.querySelector("canvas"),info=box.querySelector("#inselinfo"),fertig=BAUTEN.filter((_,i)=>inselBau(i)===6).length;
-  const sag=t=>info.innerHTML=t;sag(`<b>${fertig} von 10 Bauwerken fertig</b><br>Jedes geschaffte Level baut die Insel weiter. Tippe etwas an!`);
-  neueWelt(0,2);nacht=nachtZeit();const wald=[];zufall=777;for(let i=0;i<34;i++){const a=zuf()*6.283,r=30+zuf()*112;if(Math.abs(wickel(a*10))<1.3&&r>74&&r<128)continue;wald.push({a,r,art:["blume","gras","busch","blume","pilz","gras"][i%6],q:.75+zuf()*.5,f:["#ff6fae","#ffd23f","#ffffff","#b98cff"][i%4],p:zuf()*6})}
-  const katzen=FIGUREN.filter(f=>!f[0]||S.kauf?.includes(f[1])).map((f,i)=>({f:f[0],n:f[1].split(" ")[1],a:i*1.7,r:40+i*17%62,za:i*1.7,zr:50,warte:i*.8,hop:0,herz:0,links:false}));
-  let dreh=.3,schwung=.12,zieht=null,weg=0,alt=performance.now(),br=0,ho=0,s=1,cx=0,cy=0,teile=[],treffer=[],geladen=S.kiste!==heute();
-  const P=(a,r,h=0)=>{const x=r*Math.sin(a+dreh),z=r*Math.cos(a+dreh);return{x:cx+x*s*(1+z*.0007),y:cy+(z*.46-h)*s,z,f:(1+z*.0014)*s}};
-  const mass=()=>{const d=Math.min(2,devicePixelRatio||1);br=box.clientWidth;ho=box.clientHeight;c.width=br*d;c.height=ho*d;s=Math.min(br/326,ho/400);cx=br/2;cy=ho*.5;c._d=d};new ResizeObserver(mass).observe(box);mass();
-  const flocke=(x,y,f,art)=>teile.push({x,y,vx:(Math.random()-.5)*90,vy:-60-Math.random()*90,l:1.2,f,art});
-  c.onpointerdown=e=>{zieht=e.clientX;weg=0;schwung=0;c.setPointerCapture?.(e.pointerId)};
-  c.onpointermove=e=>{if(zieht===null)return;const d=e.clientX-zieht;zieht=e.clientX;weg+=Math.abs(d);dreh+=d*.008;schwung=d*.35};
-  c.onpointercancel=()=>zieht=null;
-  c.onpointerup=e=>{zieht=null;if(weg>8)return;const b=c.getBoundingClientRect(),x=e.clientX-b.x,y=e.clientY-b.y,t=treffer.filter(t=>Math.abs(x-t.x)<t.b&&y<t.y+8&&y>t.y-t.h).sort((p,q)=>q.z-p.z)[0];if(!t)return;
-    if(t.katze){t.katze.herz=1.5;t.katze.hop=1;miau(520+Math.random()*260);for(let i=0;i<7;i++)flocke(t.x,t.y-t.h*.6,["#ff6f91","#ffb3d0"][i%2],"herz");sag(`<b>${t.katze.n}</b><br>${["schnurrt zufrieden.","möchte noch mehr Streicheleinheiten.","hat dich sehr lieb.","zeigt dir die Insel."][Math.random()*4|0]}`)}
-    else if(t.kiste){if(!geladen){sag("<b>Schatzkiste</b><br>Morgen liegt hier wieder etwas für dich.");return}const n=10+fertig*2;geladen=false;S.kiste=heute();eventZeigen();haus.querySelector(".reiter .punkt")?.classList.remove("punkt");S.gems+=n;sichern();zeigGems();ton([523,659,784,1047]);for(let i=0;i<22;i++)flocke(t.x,t.y-14,["#8fe8ff","#ffe27a","#fff"][i%3]);sag(`<b>+${n} 💎 aus der Schatzkiste</b><br>Jeden Tag liegt ein neuer Schatz hier. Je mehr Bauwerke fertig sind, desto größer ist er.`)}
-    else{const n=inselBau(t.bau),w=t.bau*6;ton([392+t.bau*30]);sag(n===6?`<b>${BAUTEN[t.bau]}</b><br>Fertig gebaut!`:n?`<b>${BAUTEN[t.bau]}</b><br>${n} von 6 Bauabschnitten. Weiter geht es mit Level ${w+n+1}.`:`<b>Geheimnis im Nebel</b><br>Schaffe Level ${w+1}, dann beginnt hier der Bau.`)}};
-  /* Unterseite aus Fels, einmal je Bild mit Zacken gezeichnet */
-  function fels(g,t){const R=152*s,n=15;const v=g.createLinearGradient(0,cy,0,cy+R*1.050);v.addColorStop(0,nacht?"#5a4a55":"#b0845a");v.addColorStop(.35,nacht?"#42364a":"#8a6244");v.addColorStop(1,nacht?"#251c38":"#4f3626");
-    g.beginPath();g.moveTo(cx-R,cy);for(let i=0;i<=n;i++){const q=i/n,x=cx-R+2*R*q,k=Math.sin(q*Math.PI),z=Math.sin(i*2.7+1)*.5+.5;g.lineTo(x,cy+R*.2+k*R*(.38+z*.34))}g.lineTo(cx+R,cy);g.fillStyle=v;g.fill();
-    g.strokeStyle="#00000022";g.lineWidth=2*s;for(let i=1;i<n;i+=1){const q=i/n,x=cx-R+2*R*q,k=Math.sin(q*Math.PI);g.beginPath();g.moveTo(x,cy+k*R*.42);g.lineTo(x+(i%3-1)*8*s,cy+k*R*(.5+(i*7%5)*.05));g.stroke()}
-    for(let i=0;i<6;i++){const f=["#8fe8ff","#ff9fe0","#b98cff"][i%3];kristall(cx+(-.55+i*.22)*R,cy+R*(.42+Math.sin(i*2)*.08),13*s,f)}
-    g.strokeStyle=nacht?"#2f5a3a":"#4f9a3f";g.lineWidth=2.2*s;g.lineCap="round";for(let i=0;i<13;i++){const q=(i+.5)/13,x=cx-R*.95+1.9*R*q,k=Math.sqrt(1-(q*1.9-.95)**2),y=cy+k*R*.46+5*s,l=(14+i*13%26)*s;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+Math.sin(t+i)*4*s,y+l*.6,x+Math.sin(t*1.2+i)*6*s,y+l);g.stroke()}g.lineCap="butt"}
-  function bild(jetzt){
-    if(!box.isConnected||haus.hidden||nr!==inselLauf)return;requestAnimationFrame(bild);const dt=klemm((jetzt-alt)/1000,0,.05);alt=jetzt;if(!RUHIG)B.t+=dt;const t=B.t,g=c.getContext("2d"),vorher=cx2;cx2=g;
-    if(zieht===null){dreh+=schwung*dt;schwung+=((RUHIG?0:.07)-schwung)*Math.min(1,dt*1.5)}
-    g.setTransform(c._d,0,0,c._d,0,0);const h=g.createLinearGradient(0,0,0,ho),F=nacht?["#0a0f35","#3a2f7a","#8a5a9c"]:["#4fb0f5","#a9defa","#ffe9d6"];F.forEach((f,i)=>h.addColorStop(i/2,f));g.fillStyle=h;g.fillRect(0,0,br,ho);
-    if(nacht)for(let i=0;i<80;i++){g.globalAlpha=.3+.7*Math.abs(Math.sin(t+i*1.7));kreis((i*83%101)/101*br,(i*47%89)/89*ho*.8,i%7?1:1.8,"#fff")}g.globalAlpha=1;
-    const mx=br*.83,my=ho*.11;schein(mx,my,80*s,nacht?"#cfe0ff99":"#fff2b0dd");kreis(mx,my,21*s,nacht?"#fdf6d8":"#ffe45e");gesicht(mx,my,1.7*s,nacht);
-    if(B.event==="feuerwerk"||eventJetzt().szene==="feuerwerk"){if(nacht&&!RUHIG){g.save();g.translate(br/2,60*s);g.scale(s*1.2,s*1.2);feuerwerk(-br/2/s/1.2,br/2/s/1.2);g.restore()}}
-    for(let i=0;i<5;i++)wolkeAuf(g,((i*151+t*(5+i))%(br+200))-100,ho*(.1+i*.055),(70+i%3*30)*s,nacht?"#56609c":"#fff",nacht?"#38407a":"#bcd3ee",.8);
-    cy=ho*.47+Math.sin(t*.7)*4*s;
-    /* Schatten-Wolken unter der Insel */
-    for(let i=0;i<4;i++)wolkeAuf(g,((i*193+t*8)%(br+260))-130,ho*(.86+i%2*.07),(130+i*22)*s,nacht?"#6a6fae":"#ffffff",nacht?"#454a8a":"#c4d8f2",.75);
-    fels(g,t);
-    const R=152*s;/* Wasserfall über die Kante */
-    {const w=P(2.5,150),vorn=w.z>0;if(vorn){const v=g.createLinearGradient(0,w.y,0,w.y+130*s);v.addColorStop(0,"#bdf0ff");v.addColorStop(1,"#bdf0ff00");g.fillStyle=v;g.fillRect(w.x-9*s,w.y,18*s,130*s);g.strokeStyle="#ffffffcc";g.lineWidth=1.5*s;for(let i=0;i<6;i++){const q=(t*.9+i*.17)%1;g.globalAlpha=1-q;g.beginPath();g.moveTo(w.x+(-7+i*2.8)*s,w.y+q*110*s);g.lineTo(w.x+(-7+i*2.8)*s,w.y+(q*110+13)*s);g.stroke()}g.globalAlpha=1;for(let i=0;i<4;i++)kreis(w.x+Math.sin(t*2+i*2)*10*s,w.y+(118+i*3)*s,9*s,"#ffffff44")}}
-    kreis(cx,cy+5*s,R*1.010,nacht?"#2a5a3f":"#4f9a3f",R*.475);const v=g.createRadialGradient(cx-R*.3,cy-R*.2,R*.1,cx,cy,R);v.addColorStop(0,nacht?"#4a8a5c":"#a8e272");v.addColorStop(1,nacht?"#2f6b4a":"#66bd4c");kreis(cx,cy,R,v,R*.46);
-    /* Farbige Felder unter den Bauwerken, Weg und Bach */
-    for(let i=0;i<10;i++){const p=P(i*.6283,102),n=inselBau(i);if(n)kreis(p.x,p.y,34*s,mix([ "#a8e272","#4f9a55","#f3d083","#ffe6a8","#ffffff","#ffd0e2","#ffc4e4","#6a6088","#8fd8ee","#b8aed0"][i],"#1a2050",nacht?.4:0)+"cc",15*s)}
-    g.strokeStyle=nacht?"#a08f7a":"#f1dcae";g.lineWidth=9*s;g.beginPath();g.ellipse(cx,cy,66*s,66*s*.46,0,0,7);g.stroke();
-    g.strokeStyle=nacht?"#4f8fd0":"#7fd8f7";g.lineWidth=11*s;g.beginPath();for(let i=0;i<=10;i++){const p=P(2.5+Math.sin(i*.7)*.05*(10-i)*.3,20+i*13);g.lineTo(p.x,p.y)}g.stroke();g.strokeStyle="#ffffff88";g.lineWidth=1.5*s;g.setLineDash([9*s,14*s]);g.lineDashOffset=-t*26;g.stroke();g.setLineDash([]);
-    const L=[];treffer=[];
-    for(const o of wald){const p=P(o.a,o.r);L.push({z:p.z,m(){requisit(o,{x:p.x,y:p.y,f:p.f})}})}
-    /* Herzbaum in der Mitte wächst mit den Rettungen */
-    {const p=P(0,0),q=.7+Math.min(1,(S.gerettet||0)/60)*.5;L.push({z:0,m(){g.save();g.translate(p.x,p.y);g.scale(s*q,s*q);kreis(0,1,20,"#0002",7);ziehe([{x:-8,y:2},{x:8,y:2},{x:5,y:-38},{x:-5,y:-38}],nacht?"#5a3f38":"#9a6a40");ziehe([{x:2,y:2},{x:8,y:2},{x:5,y:-38},{x:2,y:-38}],nacht?"#3f2a28":"#6a4424");for(const[x,y,r]of[[-20,-46,17],[20,-46,17],[0,-42,18],[-13,-62,17],[13,-62,17],[0,-74,14]]){const w=Math.sin(t*1.2+x)*1.2;g.drawImage(kugelBild(nacht?"#c0608f":"#ff9fc4",1),x-r+w,y-r,2*r,2*r)}for(let i=0;i<7;i++){const b=.7+.3*Math.sin(t*2+i);herzMalen(Math.sin(i*2.4)*24,-38-i*6,3*b,i%2?"#ff4f7f":"#fff",3*b);if(nacht)schein(Math.sin(i*2.4)*24,-38-i*6,11,"#ff9fc4aa",b)}g.restore()}})}
-    for(let i=0;i<10;i++){const p=P(i*.6283,102),n=inselBau(i),q=p.f*1.06;treffer.push({x:p.x,y:p.y,z:p.z,b:26*q,h:64*q,bau:i});L.push({z:p.z,m(){
-      if(!n){wolkeAuf(g,p.x,p.y-12*q,66*q,nacht?"#8f97c9":"#ffffff",nacht?"#5a62a0":"#c3d3ea",.92);g.fillStyle=nacht?"#dfe6ff":"#7f93b8";g.font="bold "+17*q+"px sans-serif";g.textAlign="center";g.fillText("?",p.x,p.y-7*q);g.textAlign="start";return}
-      g.save();g.translate(p.x,p.y);g.scale(q,q);kreis(3,2,28,"#00103026",9);
-      if(n<6){const hh=12+n*11;g.save();g.beginPath();g.rect(-50,-hh,100,hh+16);g.clip();BAUWERK[i](g,t,nacht);g.restore();g.strokeStyle="#c98f4a";g.lineWidth=1.7;g.beginPath();for(const x of[-27,27]){g.moveTo(x,3);g.lineTo(x,-hh-7)}for(let y=-6;y>-hh-4;y-=13){g.moveTo(-27,y);g.lineTo(27,y)}g.moveTo(-27,3);g.lineTo(27,-hh);g.stroke();g.fillStyle="#ffb52e";g.fillRect(-29,-hh-2,58,3)}
-      else{BAUWERK[i](g,t,nacht);const w=Math.sin(t*4+i)*1.5;g.strokeStyle="#6a4a2a";g.lineWidth=1.2;g.beginPath();g.moveTo(-32,2);g.lineTo(-32,-20);g.stroke();ziehe([{x:-32,y:-20},{x:-20,y:-17+w},{x:-32,y:-13}],["#ff5f7a","#ffd23f","#5fc8ff"][i%3])}g.restore()}})}
-    /* Schatzkiste */
-    {const p=P(.942,126),q=p.f*1.2,w=geladen?Math.max(0,Math.sin(t*5))*Math.max(0,Math.sin(t*.8))*.14:0;treffer.push({x:p.x,y:p.y,z:p.z+30,b:18*q,h:26*q,kiste:1});L.push({z:p.z,m(){if(geladen)schein(p.x,p.y-8*q,30*q,"#ffe27acc",.7+.3*Math.sin(t*3));g.save();g.translate(p.x,p.y);g.rotate(w);g.scale(q,q);kreis(0,1,12,"#0003",3);g.fillStyle="#a5642c";g.fillRect(-10,-9,20,10);g.fillStyle="#7a4418";g.fillRect(-10,-9,20,1.5);if(geladen){g.fillStyle="#c27a38";g.beginPath();g.moveTo(-10.5,-9);g.quadraticCurveTo(-10,-16,0,-16);g.quadraticCurveTo(10,-16,10.5,-9);g.fill()}else{g.fillStyle="#8a5024";g.beginPath();g.moveTo(-10,-10);g.lineTo(-8,-19);g.lineTo(12,-19);g.lineTo(10,-10);g.fill();kreis(0,-9,9,"#3a2010",2)}g.fillStyle="#ffd23f";g.fillRect(-7,-9,2,10);g.fillRect(5,-9,2,10);kreis(0,-8,2.3,"#ffd23f");g.restore()}})}
-    /* Katzen spazieren */
-    for(const k of katzen){k.warte-=dt;k.herz-=dt;k.hop=Math.max(0,k.hop-dt*1.8);if(k.warte<0){const d=wickel(k.za-k.a),e=k.zr-k.r,w=Math.hypot(d*k.r,e);if(w<4){k.warte=1.5+Math.random()*5;k.za=k.a+(Math.random()-.5)*2;k.zr=34+Math.random()*50}else{const v=Math.min(1,15*dt/w);const xv=P(k.a,k.r).x;k.a+=d*v;k.r+=e*v;k.geht=1;k.links=P(k.a,k.r).x<xv}}else k.geht=0;
-      const p=P(k.a,k.r),q=p.f*.42,b=k.geht?Math.abs(Math.sin(t*9+k.za))*2.5*s:0,hp=Math.sin(k.hop*3.140)*22*s;treffer.push({x:p.x,y:p.y,z:p.z+40,b:24*q,h:62*q,katze:k});L.push({z:p.z,m(){kreis(p.x,p.y,16*q,"#0003",5*q);katzeAuf(g,k.f,p.x,p.y-b-hp,q,{links:k.links,dreh:k.geht?Math.sin(t*9+k.za)*.05:0,art:k.herz>0||(!k.geht&&nacht&&k.warte>2.5)?"zu":"",hut:k.f===S.figur?S.hut||"":"",sy:1+(k.geht?0:Math.sin(t*2+k.a)*.015)})}})}
-    L.sort((a,b)=>a.z-b.z).forEach(o=>o.m());
-    /* Schmetterlinge oder Glühwürmchen */
-    for(let i=0;i<9;i++){const x=cx+Math.sin(t*.3+i*2.1)*R*.9,y=cy-(18+i*7)*s+Math.sin(t*.9+i)*12*s;if(nacht)schein(x,y,8*s,"#e9ff9acc",.5+.5*Math.sin(t*3+i));else if(i<4){const f=Math.abs(Math.sin(t*10+i));for(const q of[-1,1])kreis(x+q*2.6*f*s,y,2.6*f*s+.4,["#ff8ac2","#ffd34d","#8fd0ff","#ffffff"][i],3*s)}}
-    teile=teile.filter(p=>(p.l-=dt)>0);for(const p of teile){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=130*dt;g.globalAlpha=Math.min(1,p.l*1.5);if(p.art)herzMalen(p.x,p.y,4*s,p.f);else kreis(p.x,p.y,3*s,p.f)}g.globalAlpha=1;cx2=vorher;
-  }
-  box.stand=()=>({treffer,drehe:x=>dreh=x});requestAnimationFrame(bild);
-}
-function hausReiter(an){const d=document.createElement("div");d.className="reiter";for(const[v,n,f]of[["haus","🏠 Zimmer",()=>zuhause()],["insel","🏝️ Katzeninsel",()=>katzeninsel()]]){const b=document.createElement("button");b.textContent=n;if(v==="insel"&&S.kiste!==heute())b.className="punkt";b.setAttribute("aria-current",v===an?"page":"false");b.onclick=()=>{ton([660]);f()};d.append(b)}return d}
-/* Nach einem neuen Level: Bescheid sagen, was auf der Insel passiert ist */
-function inselMelden(){const n=S.sterne.length;if(n<=(S.insel??0))return;S.insel=n;const i=Math.floor((n-1)/6),k=inselBau(i);if(i<10)meldung(k===6?`🏝️ ${BAUTEN[i]} fertig! Schau auf deine Katzeninsel.`:`🏝️ ${BAUTEN[i]}: Bauabschnitt ${k} von 6 fertig`)}
 </script>
 <script>
 /* Login-Serie: jeden Tag eine Belohnung, nach sieben Tagen beginnt die nächste Woche.
@@ -2254,6 +2204,226 @@ function wechselstube(){
   for(const n of[1,5])tausch("💎 "+n*KURS.kauf,GPF+" "+n,S.gems>=n*KURS.kauf,()=>{S.gems-=n*KURS.kauf;S.gold+=n});
   tausch(GPF+" 1","💎 "+KURS.zurueck,S.gold>=1,()=>{S.gold--;S.gems+=KURS.zurueck});
   return o;
+}
+</script>
+<script>
+/* ---- Katzendorf ---- Jeder Spieler hat ein Haus, richtet es ein und besucht die Nachbarn.
+   S.dorf = {gr, dach, wand, garten[6], tap[5], pos:{möbel:[zimmer,x,y]}, hat:["d3","w2","t4","g:tulpe"]}
+   Listen nur hinten verlängern: Die Nummern stehen im Hauscode, den andere Spieler lesen. */
+const HAEUSER=[["Hütte",0,1],["Häuschen",1500,2],["Landhaus",{g:8},3],["Villa",{g:20},4],["Schloss",{g:40},5]];
+const DAECHER=[["Ziegelrot","#d2553d",0],["Himmelblau","#4a90d9",150],["Waldgrün","#3f9a55",150],["Rosa","#f07fb0",200],["Lila","#8d63d0",200],["Sonnengelb","#f2b632",200],["Nachtblau","#34407f",300],["Gold","#e8b019",{g:4}]];
+const WAENDE=[["Creme","#fff0d2",0],["Weiß","#ffffff",100],["Rosa","#ffd3e3",150],["Himmel","#cfe8ff",150],["Mint","#cdf3dc",150],["Flieder","#e3d4ff",150],["Holz","#c98d58",200],["Stein","#aeb6c4",200]];
+/* Tapeten: Name, Wand, Seitenwand, Boden, Preis */
+const TAPETEN=[["Pfirsich","repeating-linear-gradient(90deg,#ffd9b0 0 22px,#ffcf9e 22px 44px)","#e0a874","#c58a50",0],["Himmel","linear-gradient(#a8dcff,#e9f7ff)","#8cc3ea","#c9a06a",150],["Rosa Streifen","repeating-linear-gradient(90deg,#ffd6e6 0 18px,#ffc0d8 18px 36px)","#eba0be","#d9a27c",150],["Wiese","linear-gradient(#d8f5c0,#a9df8b)","#8fc774","#9b7a48",200],["Holzhütte","repeating-linear-gradient(0deg,#b97b49 0 20px,#a76b3c 20px 22px)","#8a5730","#6f4526",200],["Schachbrett","conic-gradient(#fff 25%,#d9e2f2 0 50%,#fff 0 75%,#d9e2f2 0) 0 0/44px 44px","#b9c6dc","#5d6b86",250],["Sternennacht","radial-gradient(circle at 20% 30%,#ffe27a 0 2px,#0000 3px) 0 0/60px 50px,radial-gradient(circle at 70% 70%,#fff 0 1.500px,#0000 2.500px) 0 0/60px 50px,linear-gradient(#1d2159,#4a3f8f)","#2c2c6b","#4d4470",300],["Königlich","radial-gradient(circle,#ffd86b 0 4px,#0000 5px) 0 0/40px 40px,linear-gradient(#a3243f,#7d1731)","#6a1228","#7a4a20",{g:4}]];
+const GARTEN=[["zaun","🌻","Sonnenblume",120],["tulpe","🌷","Tulpen",120],["tanne","🌲","Tanne",200],["laubbaum","🌳","Baum",200],["pilz","🍄","Pilz",150],["brunnen","⛲","Brunnen",600],["laterne","🏮","Laterne",250],["zelt","⛺","Zelt",400],["palme","🌴","Palme",300],["schnee","⛄","Schneemann",300],["figur","🗿","Steinfigur",500],["karussell","🎠","Karussell",{g:5}]];
+const ZIMMER=["Wohnzimmer","Küche","Schlafzimmer","Spielzimmer","Ballsaal"];
+/* Große Möbel wirken größer, alles andere hat Größe 1 */
+const MGROSS={lampe:1.45,baum:1.5,fisch:1.25,uhr:1.3,fenster:1.3,bett:1.5,schrank:1.4,wanne:1.35,klavier:1.35,tanne:1.6,thron:1.4,kamin:1.3,kugel:1.2};
+const inDorf=(l,n)=>l[n]?n:0;
+function dorf(){
+  const d=S.dorf&&typeof S.dorf==="object"?S.dorf:S.dorf={};
+  d.gr=inDorf(HAEUSER,d.gr);d.dach=inDorf(DAECHER,d.dach);d.wand=inDorf(WAENDE,d.wand);
+  if(!Array.isArray(d.garten))d.garten=[];d.garten=[0,1,2,3,4,5].map(i=>GARTEN.some(g=>g[0]===d.garten[i])?d.garten[i]:"");
+  if(!Array.isArray(d.tap))d.tap=[];d.tap=[0,1,2,3,4].map(i=>inDorf(TAPETEN,d.tap[i]));
+  if(!Array.isArray(d.hat))d.hat=[];if(!d.pos||typeof d.pos!=="object")d.pos={};
+  S.moebel=Array.isArray(S.moebel)?S.moebel:[];
+  /* Möbel aus der Zeit vor dem Dorf stehen an ihrem alten Platz im ersten Zimmer */
+  for(const m of MOEBEL)if(S.moebel.includes(m[0])&&!Array.isArray(d.pos[m[0]])&&d.pos[m[0]]!==0)d.pos[m[0]]=[0,Math.round((m[3]+6)*.35),Math.round((m[4]+1)*.35)];
+  return d;
+}
+/* Hauscode: H- Größe Dach Wand, 6 Gartenplätze, 5 Tapeten, dann je Möbel Nummer Zimmer x y */
+const HAUSCODE=/^H-[0-9a-z]{3}[0-9a-z_]{6}[0-9a-z]{5}([0-9a-z]{4}){0,36}$/;
+function hausCode(){
+  const d=dorf(),z=n=>Math.max(0,Math.min(35,n|0)).toString(36);
+  return"H-"+z(d.gr)+z(d.dach)+z(d.wand)+d.garten.map(g=>g?z(GARTEN.findIndex(x=>x[0]===g)):"_").join("")+d.tap.map(z).join("")+
+    MOEBEL.map((m,i)=>S.moebel.includes(m[0])&&Array.isArray(d.pos[m[0]])?z(i)+d.pos[m[0]].map(z).join(""):"").join("").slice(0,144);
+}
+function hausLesen(c){
+  if(!HAUSCODE.test(c||""))return null;const n=x=>parseInt(x,36),t=c.slice(2),pos={};
+  for(const q of t.slice(14).match(/.{4}/g)||[]){const m=MOEBEL[n(q[0])];if(m)pos[m[0]]=[Math.min(4,n(q[1])),n(q[2]),n(q[3])]}
+  return{gr:inDorf(HAEUSER,n(t[0])),dach:inDorf(DAECHER,n(t[1])),wand:inDorf(WAENDE,n(t[2])),garten:[...t.slice(3,9)].map(x=>x==="_"?"":GARTEN[n(x)]?.[0]||""),tap:[...t.slice(9,14)].map(x=>inDorf(TAPETEN,n(x))),pos};
+}
+/* Wer noch eine ältere App hat, bekommt eine Hütte in einer eigenen Farbe */
+const hausErsatz=i=>{const n=[...String(i)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);return{gr:0,dach:n%7,wand:(n>>4)%8,garten:["","tulpe","","","",""],tap:[0,0,0,0,0],pos:{},leer:true}};
+const dorfNeu=()=>{sichern();window.dorfGeaendert?.()};
+
+/* ---- Häuser zeichnen, Fußpunkt bei 0/0, etwa 70 breit ---- */
+function spielerhaus(g,t,n,h){
+  const D=DAECHER[h.dach][1],W0=WAENDE[h.wand][1],W=n?mix(W0,"#3a3a78",.38):W0,WS=mix(W,"#4a2f4a",.24),D1=n?mix(D,"#1a1a50",.3):D,D2=mix(D1,"#200a20",.32),alt=cx2;cx2=g;
+  const block=(x,b,h1,y=0)=>{g.fillStyle=W;g.fillRect(x,y-h1,b,h1);g.fillStyle=WS;g.fillRect(x+b*.72,y-h1,b*.28,h1);g.fillStyle="#0000001a";g.fillRect(x,y-2.500,b,2.500)};
+  const giebel=(x,b,y,hh,u=4)=>{ziehe([{x:x-u,y},{x:x+b+u,y},{x:x+b/2,y:y-hh}],D1);ziehe([{x:x+b*.6,y},{x:x+b+u,y},{x:x+b/2,y:y-hh}],D2);g.strokeStyle="#ffffff55";g.lineWidth=1;g.beginPath();g.moveTo(x-u,y);g.lineTo(x+b/2,y-hh);g.stroke()};
+  const walm=(x,b,y,hh,u=4)=>{ziehe([{x:x-u,y},{x:x+b+u,y},{x:x+b-7,y:y-hh},{x:x+7,y:y-hh}],D1);ziehe([{x:x+b*.7,y},{x:x+b+u,y},{x:x+b-7,y:y-hh},{x:x+b*.7,y:y-hh}],D2);g.strokeStyle="#0000001f";g.lineWidth=1;g.beginPath();for(let i=1;i<4;i++){g.moveTo(x-u+i*2.600,y-hh*i/4);g.lineTo(x+b+u-i*2.600,y-hh*i/4)}g.stroke()};
+  const schorn=(x,y)=>{g.fillStyle="#9a5a48";g.fillRect(x,y-12,6,13);g.fillStyle="#7a4236";g.fillRect(x-1,y-13,8,3);for(let i=0;i<3;i++){const q=(t*.22+i/3)%1;g.globalAlpha=(1-q)*.55;kreis(x+3+Math.sin(q*6+i)*3,y-15-q*20,2+q*4,"#fff")}g.globalAlpha=1};
+  const fahne=(x,y)=>{const w=Math.sin(t*4+x)*1.500;g.strokeStyle="#6a4a2a";g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-12);g.stroke();ziehe([{x,y:y-12},{x:x+10,y:y-9+w},{x,y:y-6}],"#ffd23f")};
+  const tur=(x,b=8,hh=13)=>{g.fillStyle="#7a4a26";g.beginPath();g.moveTo(x-b/2,0);g.lineTo(x-b/2,-hh+b/2);g.arc(x,-hh+b/2,b/2,Math.PI,0);g.lineTo(x+b/2,0);g.fill();kreis(x+b*.25,-hh*.42,.9,"#ffd23f");/* Katzenklappe */kreis(x,-2.600,1.900,"#3a2210")};
+  kreis(4,1,[24,29,33,40,44][h.gr],"#00103030",[7,8,9,10,11][h.gr]);
+  if(h.gr===0){schorn(7,-26);block(-17,34,20);giebel(-17,34,-19,18);tur(-6);fensterI(5,-8,n)}
+  else if(h.gr===1){schorn(12,-34);block(-23,46,25);walm(-23,46,-24,17);giebel(-9,18,-30,12,2);tur(0,9,15);fensterI(-17,-9,n);fensterI(11,-9,n)}
+  else if(h.gr===2){schorn(15,-52);block(-26,52,42);walm(-26,52,-41,18);g.fillStyle=D2;g.fillRect(-28,-22,56,2.500);tur(0,10,16);for(const x of[-20,14]){fensterI(x,-8,n);fensterI(x,-28,n)}fensterI(-3,-28,n);ziehe([{x:-10,y:-17},{x:10,y:-17},{x:0,y:-24}],D1);g.fillStyle="#fff";g.fillRect(-9,-17,1.800,17);g.fillRect(7.200,-17,1.800,17)}
+  else if(h.gr===3){block(-36,20,30);block(17,20,30);giebel(-36,20,-29,14,3);giebel(17,20,-29,14,3);schorn(12,-54);block(-19,38,46);walm(-19,38,-45,17);tur(0,11,17);for(const x of[-31,24]){fensterI(x,-9,n);fensterI(x,-22,n)}for(const x of[-14,8])fensterI(x,-30,n);fensterI(-3,-31,n);g.fillStyle="#fff";for(const x of[-13,-6.500,5,11.500])g.fillRect(x,-22,1.700,22);g.fillRect(-16,-24,32,3);g.fillStyle="#ffffffcc";for(let x=-15;x<16;x+=3)g.fillRect(x,-28,1,5);kreis(0,-53,3,n?"#ffd97a":"#8fd0f5")}
+  else{for(const[x,b,hh,s]of[[-41,15,44,18],[26,15,44,18],[-25,14,58,20],[11,14,58,20]]){block(x,b,hh);giebel(x,b,-hh+1,s,3);fensterI(x+b/2-3,-hh+14,n);fahne(x+b/2,-hh-s+1)}block(-26,52,34);g.fillStyle=W;for(let x=-26;x<24;x+=8)g.fillRect(x,-39,5,6);block(-8,16,64);giebel(-8,16,-63,24,4);fahne(0,-86);tur(0,13,20);for(const x of[-21,15])fensterI(x,-16,n);fensterI(-3,-42,n);kreis(0,-28,4,n?"#ffd97a":"#ffb3d1");herzMalen(0,-28,2,"#fff",2)}
+  /* Garten: drei Plätze links, drei rechts */
+  const b=[30,34,37,44,48][h.gr];g.textAlign="center";
+  h.garten.forEach((id,i)=>{if(!id)return;const q=GARTEN.find(x=>x[0]===id),links=i<3?-1:1,k=i%3,gr=["laubbaum","tanne","palme","brunnen","karussell","zelt"].includes(id)?17:12;g.font=gr+"px sans-serif";const x=links*(b-k*9),y=2+k*5;kreis(x,y,gr*.4,"#0002",2);if(id==="laterne"&&n)schein(x,y-6,15,"#ffb35eaa");g.fillStyle="#000";g.fillText(q[1],x,y)});
+  g.textAlign="start";cx2=alt;
+}
+
+/* ---- Das Dorf ---- acht Grundstücke je Straße, das eigene ist immer das erste */
+let inselLauf=0,strasse=0,nachbarn=[];
+const PLAETZE=8,knopfDorf=(t,f,k="")=>{const b=document.createElement("button");b.textContent=t;b.className=k;b.onclick=f;return b};
+function katzendorf(){
+  clearTimeout(timer);ende=true;ansicht("haus");zeigGems();haus.textContent="";clearInterval(hausTimer);dorf();
+  haus.append(hausReiter("dorf"));const nr=++inselLauf;
+  const box=document.createElement("div");box.id="insel";box.innerHTML='<canvas></canvas><div id="inselinfo" aria-live="polite"></div>';
+  const leiste=document.createElement("div");leiste.className="strasse";haus.append(leiste,box);
+  const c=box.querySelector("canvas"),info=box.querySelector("#inselinfo"),fertig=BAUTEN.filter((_,i)=>inselBau(i)===6).length;
+  const sag=(titel,text,...kn)=>{info.textContent="";const b=document.createElement("b"),p=document.createElement("span");b.textContent=titel;p.textContent=text;info.append(b,p);if(kn.length){const d=document.createElement("div");d.append(...kn);info.append(d)}};
+  const ich=()=>({ich:1,n:window.dorfName?.()||"Du",k:S.figur||"",hut:S.hut||"",h:dorf()});
+  let reihe=[];const strassen=()=>Math.max(1,Math.ceil((nachbarn.length+1)/(PLAETZE-1)));
+  const belegen=()=>{strasse=Math.min(strasse,strassen()-1);const l=nachbarn.slice(strasse*(PLAETZE-1),(strasse+1)*(PLAETZE-1));reihe=[ich(),...Array.from({length:PLAETZE-1},(_,i)=>l[i]||null)];
+    leiste.textContent="";const n=strassen(),w=d=>()=>{ton([660]);strasse=(strasse+d+n)%n;belegen();dreh=0};const t=document.createElement("b");t.textContent=["Schnurrgasse","Pfotenweg","Samtstraße","Wollknäuelallee","Fischgasse","Mondscheinweg","Kratzbaumplatz","Milchstraße"][strasse%8]+(n>1?" · "+(strasse+1)+" von "+n:"");
+    if(n>1)leiste.append(knopfDorf("‹",w(-1)),t,knopfDorf("›",w(1)));else leiste.append(t)};
+  const begruessen=()=>sag("Willkommen im Katzendorf",nachbarn.length?"Tippe ein Haus an, um deine Nachbarn zu besuchen. Ziehen dreht das Dorf.":"Hier wohnen bald deine Mitspieler. Tippe dein Haus an!");
+  let dreh=0,schwung=0,zieht=null,weg=0,alt=performance.now(),br=0,ho=0,s=1,cx=0,cy=0,teile=[],treffer=[],geladen=S.kiste!==heute();
+  belegen();begruessen();
+  neueWelt(0,2);nacht=nachtZeit();const wald=[];zufall=777;for(let i=0;i<46;i++){const a=zuf()*6.283,r=i<14?44+zuf()*22:150+zuf()*60;wald.push({a,r,art:i<14?["blume","gras"][i%2]:["blume","gras","busch","blume","pilz","gras"][i%6],q:.75+zuf()*.5,f:["#ff6fae","#ffd23f","#ffffff","#b98cff"][i%4],p:zuf()*6})}
+  const katzen=FIGUREN.filter(f=>!f[0]||S.kauf?.includes(f[1])).slice(0,7).map((f,i)=>({f:f[0],n:f[1].split(" ")[1],a:i*1.7,r:40+i*11%26,za:i*1.7,zr:50,warte:i*.8,hop:0,herz:0,links:false}));
+  const P=(a,r,h=0)=>{const x=r*Math.sin(a+dreh),z=r*Math.cos(a+dreh);return{x:cx+x*s*(1+z*.0012),y:cy+(z*.56-h)*s,z,f:(1+z*.0022)*s}};
+  const mass=()=>{const d=Math.min(2,devicePixelRatio||1);br=box.clientWidth;ho=box.clientHeight;c.width=br*d;c.height=ho*d;s=Math.min(br/310,ho/330);cx=br/2;cy=ho*.52;c._d=d};new ResizeObserver(mass).observe(box);mass();
+  const flocke=(x,y,f,art)=>teile.push({x,y,vx:(Math.random()-.5)*90,vy:-60-Math.random()*90,l:1.2,f,art});
+  const antippen=t=>{
+    if(t.katze){t.katze.herz=1.5;t.katze.hop=1;miau(520+Math.random()*260);for(let i=0;i<7;i++)flocke(t.x,t.y-t.h*.6,["#ff6f91","#ffb3d0"][i%2],"herz");sag(t.katze.n,t.katze.f==="monty"?["schnuppert neugierig an allem, was komisch riecht.","starrt gebannt in die Luft. Da war doch was?","hat vergessen, wohin er wollte.","hat dich sehr lieb."][Math.random()*4|0]:["schnurrt zufrieden.","möchte noch mehr Streicheleinheiten.","hat dich sehr lieb.","zeigt dir das Dorf."][Math.random()*4|0])}
+    else if(t.kiste){if(!geladen)return sag("Schatzkiste","Morgen liegt hier wieder etwas für dich.");const n=10+fertig*2;geladen=false;S.kiste=heute();eventZeigen();haus.querySelector(".reiter .punkt")?.classList.remove("punkt");S.gems+=n;sichern();zeigGems();ton([523,659,784,1047]);for(let i=0;i<22;i++)flocke(t.x,t.y-14,["#8fe8ff","#ffe27a","#fff"][i%3]);sag(`+${n} 💎 aus der Schatzkiste`,"Jeden Tag liegt ein neuer Schatz hier. Je mehr Bauwerke im Dorf fertig sind, desto größer ist er.")}
+    else if(t.bau!==undefined){const n=inselBau(t.bau),w=t.bau*6;ton([392+t.bau*30]);sag(BAUTEN[t.bau],n===6?"Fertig gebaut! Das ganze Dorf freut sich.":`${n} von 6 Bauabschnitten. Weiter geht es mit Level ${w+n+1}.`)}
+    else if(t.platz){const x=reihe[t.platz-1];ton([523,659]);
+      if(!x)sag("Freies Grundstück","Lade Freunde ein, dann ziehen sie hier ein. Auf der Startseite gibt es dafür einen Knopf.");
+      else if(x.ich)sag("Dein Haus: "+HAEUSER[dorf().gr][0],"Richte es ein oder baue es aus.",knopfDorf("🛋️ Hineingehen",()=>zuhause()),knopfDorf("🔨 Ausbauen",()=>hausBauen()));
+      else sag("Hier wohnt "+x.n,HAEUSER[x.h.gr][0]+(x.l?", Level "+x.l:""),knopfDorf("🚪 Besuchen",()=>besuchen(x)))}
+  };
+  c.onpointerdown=e=>{zieht=e.clientX;weg=0;schwung=0;c.setPointerCapture?.(e.pointerId)};
+  c.onpointermove=e=>{if(zieht===null)return;const d=e.clientX-zieht;zieht=e.clientX;weg+=Math.abs(d);dreh+=d*.008;schwung=d*.35};
+  c.onpointercancel=()=>zieht=null;
+  c.onpointerup=e=>{zieht=null;if(weg>8)return;const b=c.getBoundingClientRect(),x=e.clientX-b.x,y=e.clientY-b.y,t=treffer.filter(t=>Math.abs(x-t.x)<t.b&&y<t.y+14&&y>t.y-t.h).sort((p,q)=>q.z-p.z)[0];if(t)antippen(t)};
+  const schild=(g,x,y,q,text,eigen)=>{g.font="bold "+Math.max(10,11.500*q)+"px Inter,sans-serif";const w=g.measureText(text).width+12*q;g.fillStyle=eigen?"#ffd23f":"#fff8e6";g.beginPath();g.roundRect?.(x-w/2,y,w,16*q,7*q);g.fill();g.strokeStyle=eigen?"#a86a00":"#8a5a2c";g.lineWidth=1.200*q;g.stroke();g.fillStyle="#4a2d10";g.textAlign="center";g.fillText(text,x,y+12*q);g.textAlign="start"};
+  function bild(jetzt){
+    if(!box.isConnected||haus.hidden||nr!==inselLauf)return;requestAnimationFrame(bild);const dt=klemm((jetzt-alt)/1000,0,.05);alt=jetzt;if(!RUHIG)B.t+=dt;const t=B.t,g=c.getContext("2d"),vorher=cx2;cx2=g;
+    if(zieht===null){dreh+=schwung*dt;schwung-=schwung*Math.min(1,dt*2.5)}
+    g.setTransform(c._d,0,0,c._d,0,0);const hy=cy-112*s,h=g.createLinearGradient(0,0,0,hy+20),F=nacht?["#0a0f35","#3a2f7a","#8a5a9c"]:["#4fb0f5","#a9defa","#ffe9d6"];F.forEach((f,i)=>h.addColorStop(i/2,f));g.fillStyle=h;g.fillRect(0,0,br,ho);
+    if(nacht)for(let i=0;i<60;i++){g.globalAlpha=.3+.7*Math.abs(Math.sin(t+i*1.7));kreis((i*83%101)/101*br,(i*47%89)/89*hy,i%7?1:1.8,"#fff")}g.globalAlpha=1;
+    const mx=br*.85,my=34*s;schein(mx,my,70*s,nacht?"#cfe0ff99":"#fff2b0dd");kreis(mx,my,18*s,nacht?"#fdf6d8":"#ffe45e");gesicht(mx,my,1.5*s,nacht);
+    if(eventJetzt().szene==="feuerwerk"&&nacht&&!RUHIG){g.save();g.translate(br/2,50*s);g.scale(s,s);feuerwerk(-br/2/s,br/2/s);g.restore()}
+    for(let i=0;i<4;i++)wolkeAuf(g,((i*151+t*(5+i))%(br+200))-100,(16+i*17)*s,(60+i%3*26)*s,nacht?"#56609c":"#fff",nacht?"#38407a":"#bcd3ee",.8);
+    /* Hügel und Wiese */
+    for(const[f,n,o,a]of[["#8fcf8a","#2f4f6a",20,16],["#6fbf62","#2a5a4f",6,10]]){g.fillStyle=nacht?n:f;g.beginPath();g.moveTo(0,ho);for(let x=0;x<=br+20;x+=20)g.lineTo(x,hy+8*s-(o+a*Math.sin(x*.012+dreh*o*.12))*s);g.lineTo(br+20,ho);g.fill()}
+    const v=g.createLinearGradient(0,hy,0,ho);v.addColorStop(0,nacht?"#2f6b4a":"#8fd865");v.addColorStop(1,nacht?"#1f4a38":"#57b046");g.fillStyle=v;g.fillRect(0,hy+4*s,br,ho);
+    /* Ringstraße, Wege zu den Häusern, Dorfplatz */
+    const weiss=nacht?"#a08f7a":"#f1dcae",rand=nacht?"#6f6257":"#cda86a";
+    for(const[r,b,f]of[[76,19,rand],[76,15,weiss]]){g.strokeStyle=f;g.lineWidth=b*s;g.beginPath();g.ellipse(cx,cy,r*s,r*s*.56,0,0,7);g.stroke()}
+    g.lineCap="round";for(let i=0;i<PLAETZE;i++){const a=P(i*Math.PI/4,78),e=P(i*Math.PI/4,118);g.strokeStyle=weiss;g.lineWidth=9*a.f;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(e.x,e.y);g.stroke()}g.lineCap="butt";
+    kreis(cx,cy,36*s,rand,18*s);kreis(cx,cy-1*s,33*s,weiss,16*s);
+    const L=[],schilder=[];treffer=[];for(const o of wald){const p=P(o.a,o.r);if(o.art==="busch"&&p.z>20)continue;L.push({z:p.z,m(){requisit(o,{x:p.x,y:p.y,f:p.f})}})}
+    /* Fertige und wachsende Bauwerke stehen hinten im Kreis um das Dorf */
+    for(let i=0;i<10;i++){const n=inselBau(i);if(!n)continue;const p=P(i*.6283+.39,186),q=p.f*1.080,da=klemm((-p.z-6)/60,0,1);if(!da)continue;treffer.push({x:p.x,y:p.y,z:p.z-300,b:24*q,h:60*q,bau:i});L.push({z:p.z,m(){g.save();g.globalAlpha=da;g.translate(p.x,p.y);g.scale(q,q);if(da<1){g.beginPath();g.rect(-60,-90*da,120,110);g.clip()}
+      if(n<6){const hh=12+n*11;g.save();g.beginPath();g.rect(-50,-hh,100,hh+16);g.clip();BAUWERK[i](g,t,nacht);g.restore();g.strokeStyle="#c98f4a";g.lineWidth=1.7;g.beginPath();for(const x of[-27,27]){g.moveTo(x,3);g.lineTo(x,-hh-7)}for(let y=-6;y>-hh-4;y-=13){g.moveTo(-27,y);g.lineTo(27,y)}g.stroke()}else BAUWERK[i](g,t,nacht);g.restore();g.globalAlpha=1}})}
+    /* Herzbaum auf dem Dorfplatz wächst mit den Rettungen */
+    {const p=P(0,0),q=.62+Math.min(1,(S.gerettet||0)/60)*.35;L.push({z:0,m(){g.save();g.translate(p.x,p.y);g.scale(s*q,s*q);kreis(0,1,20,"#0002",7);ziehe([{x:-8,y:2},{x:8,y:2},{x:5,y:-38},{x:-5,y:-38}],nacht?"#5a3f38":"#9a6a40");ziehe([{x:2,y:2},{x:8,y:2},{x:5,y:-38},{x:2,y:-38}],nacht?"#3f2a28":"#6a4424");for(const[x,y,r]of[[-20,-46,17],[20,-46,17],[0,-42,18],[-13,-62,17],[13,-62,17],[0,-74,14]]){const w=Math.sin(t*1.2+x)*1.2;g.drawImage(kugelBild(nacht?"#c0608f":"#ff9fc4",1),x-r+w,y-r,2*r,2*r)}for(let i=0;i<7;i++){const b=.7+.3*Math.sin(t*2+i);herzMalen(Math.sin(i*2.4)*24,-38-i*6,3*b,i%2?"#ff4f7f":"#fff",3*b)}g.restore()}})}
+    /* Grundstücke */
+    reihe.forEach((x,i)=>{const p=P(i*Math.PI/4,126),q=p.f*(x?.ich?1:.94);treffer.push({x:p.x,y:p.y+14*q,z:p.z,b:36*q,h:(x?[50,60,74,76,100][x.h.gr]:44)*q+14*q,platz:i+1});L.push({z:p.z,m(){
+      if(!x){g.save();g.translate(p.x,p.y);g.scale(q,q);kreis(0,0,26,nacht?"#6a5a48":"#cfae78",8);g.setLineDash([4,3]);g.strokeStyle="#fff8";g.lineWidth=1;g.beginPath();g.ellipse(0,0,23,6.500,0,0,7);g.stroke();g.setLineDash([]);g.fillStyle="#8a5a2c";g.fillRect(-1.500,-20,3,20);g.fillStyle="#d9a566";g.fillRect(-15,-31,30,14);g.fillStyle="#4a2d10";g.font="bold 9px Inter,sans-serif";g.textAlign="center";g.fillText("FREI",0,-21);g.textAlign="start";g.restore();return}
+      g.save();g.translate(p.x,p.y);g.scale(q,q);spielerhaus(g,t,nacht,x.h);g.restore();
+      const kx=p.x+20*q,ky=p.y+7*q;kreis(kx,ky,7*q,"#0003",2.200*q);katzeAuf(g,x.k,kx,ky,q*.24,{hut:x.hut,art:nacht&&Math.sin(t*.3+i)>.2?"zu":"",sy:1+Math.sin(t*2+i)*.02});schilder.push([p.z,p.x-6*q,p.y+9*q,q,x.ich?"Dein Haus":x.n,x.ich])}})});
+    /* Schatzkiste */
+    {const p=P(.39,48),q=p.f*1.1,w=geladen?Math.max(0,Math.sin(t*5))*Math.max(0,Math.sin(t*.8))*.14:0;treffer.push({x:p.x,y:p.y,z:p.z+130,b:18*q,h:26*q,kiste:1});L.push({z:p.z,m(){if(geladen)schein(p.x,p.y-8*q,30*q,"#ffe27acc",.7+.3*Math.sin(t*3));g.save();g.translate(p.x,p.y);g.rotate(w);g.scale(q,q);kreis(0,1,12,"#0003",3);g.fillStyle="#a5642c";g.fillRect(-10,-9,20,10);g.fillStyle="#7a4418";g.fillRect(-10,-9,20,1.5);if(geladen){g.fillStyle="#c27a38";g.beginPath();g.moveTo(-10.5,-9);g.quadraticCurveTo(-10,-16,0,-16);g.quadraticCurveTo(10,-16,10.5,-9);g.fill()}else{g.fillStyle="#8a5024";g.beginPath();g.moveTo(-10,-10);g.lineTo(-8,-19);g.lineTo(12,-19);g.lineTo(10,-10);g.fill();kreis(0,-9,9,"#3a2010",2)}g.fillStyle="#ffd23f";g.fillRect(-7,-9,2,10);g.fillRect(5,-9,2,10);kreis(0,-8,2.3,"#ffd23f");g.restore()}})}
+    /* Eigene Katzen spazieren auf dem Platz und der Straße */
+    for(const k of katzen){k.warte-=dt;k.herz-=dt;k.hop=Math.max(0,k.hop-dt*1.8);if(k.warte<0){const d=wickel(k.za-k.a),e=k.zr-k.r,w=Math.hypot(d*k.r,e);if(w<4){k.warte=1.5+Math.random()*5;k.za=k.a+(Math.random()-.5)*2;k.zr=42+Math.random()*38}else{const v=Math.min(1,15*dt/w),xv=P(k.a,k.r).x;k.a+=d*v;k.r+=e*v;k.geht=1;k.links=P(k.a,k.r).x<xv}}else k.geht=0;
+      const p=P(k.a,k.r),q=p.f*.3,b=k.geht?Math.abs(Math.sin(t*9+k.za))*2.5*s:0,hp=Math.sin(k.hop*3.140)*22*s;treffer.push({x:p.x,y:p.y,z:p.z+40,b:20*q,h:60*q,katze:k});L.push({z:p.z,m(){kreis(p.x,p.y,16*q,"#0003",5*q);katzeAuf(g,k.f,p.x,p.y-b-hp,q,{links:k.links,dreh:k.geht?Math.sin(t*9+k.za)*.05:0,art:k.herz>0||(!k.geht&&nacht&&k.warte>2.5)?"zu":"",hut:k.f===S.figur?S.hut||"":"",sy:1+(k.geht?0:Math.sin(t*2+k.a)*.015)})}})}
+    L.sort((a,b)=>a.z-b.z).forEach(o=>o.m());schilder.sort((a,b)=>a[0]-b[0]).forEach(([,...x])=>schild(g,...x));
+    for(let i=0;i<9;i++){const x=cx+Math.sin(t*.3+i*2.1)*130*s,y=cy-(18+i*7)*s+Math.sin(t*.9+i)*12*s;if(nacht)schein(x,y,8*s,"#e9ff9acc",.5+.5*Math.sin(t*3+i));else if(i<4){const f=Math.abs(Math.sin(t*10+i));for(const q of[-1,1])kreis(x+q*2.6*f*s,y,2.6*f*s+.4,["#ff8ac2","#ffd34d","#8fd0ff","#ffffff"][i],3*s)}}
+    teile=teile.filter(p=>(p.l-=dt)>0);for(const p of teile){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=130*dt;g.globalAlpha=Math.min(1,p.l*1.5);if(p.art)herzMalen(p.x,p.y,4*s,p.f);else kreis(p.x,p.y,3*s,p.f)}g.globalAlpha=1;cx2=vorher;
+  }
+  box.stand=()=>({treffer,antippen,reihe,drehe:x=>dreh=x});requestAnimationFrame(bild);
+  /* Mitspieler kommen aus der Rangliste, wenn sie eingebaut ist */
+  window.dorfNachbarn?.().then(l=>{if(nr!==inselLauf||!box.isConnected)return;const leer=!nachbarn.length;nachbarn=l;belegen();if(leer)begruessen()}).catch(()=>{});
+}
+
+/* ---- Reiter ---- */
+function hausReiter(an){const d=document.createElement("div");d.className="reiter";for(const[v,n,f]of[["dorf","🏘️ Dorf",()=>katzendorf()],["haus","🛋️ Zimmer",()=>zuhause()],["bau","🔨 Ausbauen",()=>hausBauen()]]){const b=document.createElement("button");b.textContent=n;if(v==="dorf"&&S.kiste!==heute())b.className="punkt";b.setAttribute("aria-current",v===an?"page":"false");b.onclick=()=>{ton([660]);f()};d.append(b)}return d}
+/* Nach einem neuen Level: Bescheid sagen, was im Dorf passiert ist */
+function inselMelden(){const n=S.sterne.length;if(n<=(S.insel??0))return;S.insel=n;const i=Math.floor((n-1)/6),k=inselBau(i);if(i<10)meldung(k===6?`🏘️ ${BAUTEN[i]} fertig! Schau in dein Katzendorf.`:`🏘️ ${BAUTEN[i]}: Bauabschnitt ${k} von 6 fertig`)}
+
+/* ---- Zimmer ---- */
+function zimmerBauen(h,z){
+  const raum=document.createElement("div"),[,wand,seite,boden]=TAPETEN[h.tap[z]];raum.id="raum";raum.innerHTML='<div class="wand"></div><div class="wand links"></div><div class="wand rechts"></div><div class="dielen"></div><div class="teppich"></div>';
+  raum.children[0].style.background=wand;raum.children[1].style.background=raum.children[2].style.background=`linear-gradient(${mix(seite,"#ffffff",.12)},${seite})`;raum.children[3].style.background=`repeating-linear-gradient(90deg,#0002 0 2px,transparent 2px 46px),linear-gradient(${mix(boden,"#000000",.25)},${boden})`;
+  for(const[id,n]of MOEBEL){const p=h.pos[id];if(!Array.isArray(p)||p[0]!==z)continue;const m=document.createElement("span");m.className="moebel1";m.dataset.id=id;m.textContent=n.split(" ")[0];m.setAttribute("aria-label",n.split(" ").slice(1).join(" "));stellen(m,p[1],p[2]);raum.append(m)}
+  return raum;
+}
+function stellen(m,x,y){const gr=(MGROSS[m.dataset.id]||1)*(.78+y/35*.42);m.style.cssText=`left:${x/35*92+4}%;top:${y/35*84+8}%;font-size:${2.5*gr}rem;z-index:${1+y}`}
+const zimmerReiter=(h,an,f)=>{const d=document.createElement("div");d.className="zimmer";for(let i=0;i<HAEUSER[h.gr][2];i++){const b=knopfDorf(ZIMMER[i],()=>{ton([660]);f(i)});b.setAttribute("aria-current",i===an?"page":"false");d.append(b)}return d};
+let zimmerNr=0,ruecken=false;
+function zuhause(){
+  clearTimeout(timer);ende=true;kleiden();ansicht("haus");zeigGems();const d=dorf();haus.textContent="";haus.append(hausReiter("haus"));
+  zimmerNr=Math.min(zimmerNr,HAEUSER[d.gr][2]-1);if(HAEUSER[d.gr][2]>1)haus.append(zimmerReiter(d,zimmerNr,i=>{zimmerNr=i;zuhause()}));
+  const t=document.createElement("p"),raum=zimmerBauen(d,zimmerNr);t.textContent=ruecken?"Zieh die Möbel mit dem Finger an ihren Platz.":"Gerettet: "+(S.gerettet||0)+" mal. Tippe eine Katze an.";
+  const neuHier=()=>{const y=scrollY;zuhause();scrollTo(0,y)},reihe=document.createElement("div");reihe.id="tiere";
+  if(ruecken)raum.classList.add("ruecken");
+  else{const da=FIGUREN.filter(([w,n])=>!w||S.kauf.includes(n)),zi=HAEUSER[d.gr][2];da.forEach(([w,n],i)=>{if(zi>1&&i%zi!==zimmerNr&&w!==S.figur)return;const k=hauskatze(w),s=document.createElement("small");s.textContent=n.split(" ")[1];if(S.kauf.length<8||zi>1)k.append(s);reihe.append(k)});raum.append(reihe);spazieren(reihe)}
+  raum.querySelectorAll(".moebel1").forEach(m=>{if(!ruecken)return;
+    m.onpointerdown=e=>{e.preventDefault();m.setPointerCapture?.(e.pointerId);m.classList.add("haelt");ton([440])};
+    m.onpointermove=e=>{if(!m.classList.contains("haelt"))return;const b=raum.getBoundingClientRect(),x=Math.round(klemm(((e.clientX-b.x)/b.width*100-4)/92*35,0,35)),y=Math.round(klemm(((e.clientY-b.y)/b.height*100-8)/84*35,0,35));d.pos[m.dataset.id]=[zimmerNr,x,y];stellen(m,x,y)};
+    m.onpointerup=m.onpointercancel=()=>{if(m.classList.contains("haelt")){m.classList.remove("haelt");ton([660]);dorfNeu()}}});
+  const kn=document.createElement("div");kn.className="hausknoepfe";
+  const f=knopfDorf("🐟 Alle füttern · 💎 5",()=>{S.gems-=5;melde("futter");sichern();zeigGems();f.disabled=S.gems<5;ton([523,784]);reihe.querySelectorAll(".tier").forEach(b=>herz(b,"🐟"))},"ware");f.disabled=S.gems<5;
+  kn.append(knopfDorf(ruecken?"✔ Fertig":"✋ Möbel verschieben",()=>{ruecken=!ruecken;neuHier()},"ware"),f);
+  const zumShop=knopfDorf("🛍️ Neue Katzen und Kostüme",()=>{ton([660]);laden();scrollTo(0,0)},"zumshop");haus.append(raum,t,kn,zumShop);
+  const regal=(titel,liste)=>{const u=document.createElement("h2"),r=document.createElement("div");u.textContent=titel;r.className="regal moebel";haus.append(u,r);for(const b of liste)r.append(b)};
+  regal("Möbel",MOEBEL.map(([id,n,preis])=>{const[z,...w]=n.split(" "),hat=S.moebel.includes(id),p=d.pos[id],hier=hat&&p&&p[0]===zimmerNr;
+    return ware(`<span>${z}</span><b>${w.join(" ")}</b>`,hier?"✔ steht hier":hat?(p?"in: "+ZIMMER[p[0]]:"aufstellen"):null,preis,hat,hier,()=>{if(!hat)S.moebel.push(id);d.pos[id]=hier?0:[zimmerNr,8+Math.random()*19|0,20+Math.random()*8|0];dorfNeu();neuHier()})}));
+  regal("Tapete und Boden für: "+ZIMMER[zimmerNr],TAPETEN.map(([n,wand,,,preis],i)=>{const hat=!preis||d.hat.includes("t"+i),an=d.tap[zimmerNr]===i;
+    return ware(`<i class="muster" style="background:${wand}"></i><b>${n}</b>`,an?"✔ gewählt":hat?"wählen":null,preis,hat,an,()=>{if(!hat)d.hat.push("t"+i);d.tap[zimmerNr]=i;dorfNeu();neuHier()})}));
+}
+/* Eine Kachel mit Preis und Rückfrage vor dem Kauf */
+function ware(html,stand,preis,hat,an,tun){
+  const b=document.createElement("button");b.className="ware"+(an?" an":"");b.innerHTML=html+"<small></small>";const u=b.querySelector("small");if(stand)u.textContent=stand;else u.innerHTML=preisHtml(preis);b.disabled=!hat&&!reicht(preis);
+  b.onclick=()=>{if(!hat){if(!b.dataset.ja){haus.querySelectorAll("[data-ja]").forEach(x=>{delete x.dataset.ja;x.querySelector("small").innerHTML=x._preis});b._preis=preisHtml(preis);b.dataset.ja=1;u.innerHTML="Kaufen? "+preisHtml(preis);ton([440]);return}zahle(preis);konfetti()}ton([784,1047]);tun();zeigGems()};
+  return b;
+}
+
+/* ---- Haus ausbauen ---- */
+let gartenPlatz=0;
+function hausBauen(){
+  clearTimeout(timer);ende=true;ansicht("haus");zeigGems();const d=dorf();haus.textContent="";haus.append(hausReiter("bau"));++inselLauf;
+  const c=document.createElement("canvas");c.id="hausbild";haus.append(c);hausVorschau(c,d);
+  const neuHier=()=>{const y=scrollY;hausBauen();scrollTo(0,y)},regal=(titel,liste,text)=>{const u=document.createElement("h2"),r=document.createElement("div");u.textContent=titel;r.className="regal moebel";haus.append(u);if(text){const p=document.createElement("p");p.textContent=text;haus.append(p)}haus.append(r);r.append(...liste)};
+  regal("Größe",HAEUSER.map(([n,preis,zi],i)=>{const b=ware(`<canvas></canvas><b>${n}</b><em>${zi} ${zi===1?"Zimmer":"Zimmer"}</em>`,i===d.gr?"✔ dein Haus":i<d.gr?"hattest du schon":i>d.gr+1?"erst "+HAEUSER[i-1][0]:null,preis,i<=d.gr,i===d.gr,()=>{if(i>d.gr){d.gr=i;meldung("🏠 Herzlichen Glückwunsch zum neuen Zuhause: "+n+"!");dorfNeu();neuHier()}});if(i>d.gr+1||i<d.gr)b.disabled=true;requestAnimationFrame(()=>hausVorschau(b.querySelector("canvas"),{...d,gr:i,garten:["","","","","",""]},true));return b}),"Größere Häuser haben mehr Zimmer. Alle Möbel ziehen mit um.");
+  const farben=(titel,liste,art,feld)=>regal(titel,liste.map(([n,f,preis],i)=>{const hat=!preis||d.hat.includes(art+i),an=d[feld]===i;return ware(`<i class="muster" style="background:${f}"></i><b>${n}</b>`,an?"✔ gewählt":hat?"wählen":null,preis,hat,an,()=>{if(!hat)d.hat.push(art+i);d[feld]=i;dorfNeu();neuHier()})}));
+  farben("Dach",DAECHER,"d","dach");farben("Wände",WAENDE,"w","wand");
+  const pl=document.createElement("div");pl.className="zimmer plaetze";for(let i=0;i<6;i++){const g=GARTEN.find(x=>x[0]===d.garten[i]),b=knopfDorf(g?g[1]:"+",()=>{ton([660]);gartenPlatz=i;neuHier()});b.setAttribute("aria-label","Gartenplatz "+(i+1));b.setAttribute("aria-current",i===gartenPlatz?"page":"false");pl.append(b)}
+  const jetzt=d.garten[gartenPlatz];
+  regal("Garten",[...(jetzt?[ware("<span>🧹</span><b>Platz leeren</b>","wegräumen",0,true,false,()=>{d.garten[gartenPlatz]="";dorfNeu();neuHier()})]:[]),...GARTEN.map(([id,z,n,preis])=>{const hat=d.hat.includes("g:"+id),an=jetzt===id;return ware(`<span>${z}</span><b>${n}</b>`,an?"✔ steht hier":hat?"aufstellen":null,preis,hat,an,()=>{if(!hat)d.hat.push("g:"+id);d.garten[gartenPlatz]=id;dorfNeu();neuHier()})})],"Wähle einen von sechs Plätzen, links oder rechts vom Haus. Gekauftes darfst du mehrmals aufstellen.");
+  haus.lastChild.before(pl);
+}
+function hausVorschau(c,h,klein){
+  if(!c)return;const d=Math.min(2,devicePixelRatio||1),b=c.clientWidth||300,ho=c.clientHeight||200;c.width=b*d;c.height=ho*d;const g=c.getContext("2d"),nr=inselLauf,n=klein?false:nachtZeit();
+  const mal=()=>{g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,b,ho);const t=performance.now()/1000,alt=cx2;cx2=g;
+    if(!klein){const v=g.createLinearGradient(0,0,0,ho*.72);v.addColorStop(0,n?"#141a4a":"#6cc3fa");v.addColorStop(1,n?"#5a4a8f":"#dff4ff");g.fillStyle=v;g.fillRect(0,0,b,ho);for(let i=0;i<3;i++)wolkeAuf(g,(i*170+t*7)%(b+160)-80,24+i*16,70+i*12,n?"#56609c":"#fff",n?"#38407a":"#cfe2f5",.85);g.fillStyle=n?"#2f6b4a":"#86d45f";g.fillRect(0,ho*.68,b,ho);kreis(b/2,ho*.7,b*.7,n?"#2f6b4a":"#86d45f",ho*.1);ziehe([{x:b/2-9,y:ho*.82},{x:b/2+9,y:ho*.82},{x:b/2+26,y:ho},{x:b/2-26,y:ho}],n?"#a08f7a":"#f1dcae")}
+    const q=klein?Math.min(b/92,ho/106):Math.min(b/130,ho*.8/106);g.save();g.translate(b/2,ho*(klein?.94:.84));g.scale(q,q);spielerhaus(g,t,n,h);g.restore();cx2=alt};
+  if(klein||RUHIG)return mal();
+  const lauf=()=>{if(!c.isConnected||haus.hidden||nr!==inselLauf)return;mal();requestAnimationFrame(lauf)};lauf();
+}
+
+/* ---- Bei den Nachbarn ---- Für die ersten drei Besuche am Tag gibt es je 5 Diamanten */
+function besuchen(x,z=0){
+  clearTimeout(timer);ende=true;ansicht("haus");haus.textContent="";++inselLauf;const h=x.h;
+  const kopf=document.createElement("div");kopf.className="besuch";const u=document.createElement("h2");u.textContent="Zu Besuch bei "+x.n;kopf.append(knopfDorf("‹ Dorf",()=>{ton([660]);katzendorf()}),u);
+  const c=document.createElement("canvas");c.id="hausbild";c.className="flach";haus.append(kopf,c);hausVorschau(c,h);
+  if(HAEUSER[h.gr][2]>1)haus.append(zimmerReiter(h,z,i=>besuchen(x,i)));
+  const raum=zimmerBauen(h,z),reihe=document.createElement("div");reihe.id="tiere";
+  const wirt=hauskatze(x.k);wirt.replaceChildren(katzenBild(x.k,x.hut));const s=document.createElement("small");s.textContent="von "+x.n;wirt.append(s);const gast=hauskatze(S.figur||"");reihe.append(wirt,gast);raum.append(reihe);spazieren(reihe);
+  const t=document.createElement("p");t.textContent=h.leer?x.n+" hat noch die ältere App und konnte das Haus noch nicht einrichten.":Object.values(h.pos).some(p=>p[0]===z)?HAEUSER[h.gr][0]+", "+ZIMMER[z]+". Deine Katze ist mitgekommen.":"Hier stehen noch keine Möbel.";haus.append(raum,t);
+  if(window.dorfVergleich)haus.append(knopfDorf("⚔️ Mit "+x.n+" vergleichen",()=>window.dorfVergleich(x.i),"zumshop"));
+  if(S.besuche?.tag!==heute())S.besuche={tag:heute(),bei:[]};
+  if(S.besuche.bei.length<3&&!S.besuche.bei.includes(x.i)){S.besuche.bei.push(x.i);S.gems+=5;sichern();meldung("🚪 Besuch bei "+x.n+": +5 💎")}zeigGems();scrollTo(0,0);
 }
 </script>
 <script>
@@ -2356,11 +2526,11 @@ function bossWeiter(){
   boss=0;halb=1;wortGemerkt();funken("gut");neueRunde(woerter(level));ton([220,180,330],"sawtooth");
   bossWut();zeig();jokerStand();
 }
-const FIGUREN=[["","🧡 Mimi",0],["pablo","🩶 Pablo",1200,"Britisch Kurzhaar, grau"],["carlo","🧡 Carlo",1200,"Britisch Kurzhaar, creme-rot"],["milow","🖤 Milow",1200,"Britisch Kurzhaar, dunkelgrau"],["luna","❤️ Luna",{g:8},"Langhaar, rot"],["mia","🤍 Mia",{g:8},"Langhaar, weiß-rot"],["strolch","🤎 Strolch",1000,"Straßenkatze, braun getigert"],["lucy","🖤 Lucy",{g:6},"Kleine Glückskatze, schwarz-braun"],["schanz","💙 Schanz",{g:10},"Kartäuser, XXL"],["grau","🩶 Nebel",400],["schwarz","🖤 Onyx",500],["weiss","🤍 Flocke",600],["tiger","🐯 Tiger",700],["blau","💙 Saphir",900],["rosa","🩷 Zuckerwatte",900],["gold","💛 Goldie",{g:12}],["stella","🌌 Stella",1,"Sternenkatze","🔥 Tag 30 der Login-Serie"]];
+const FIGUREN=[["","🧡 Mimi",0],["pablo","🩶 Pablo",1200,"Britisch Kurzhaar, grau"],["carlo","🧡 Carlo",1200,"Britisch Kurzhaar, creme-rot"],["milow","🖤 Milow",1200,"Britisch Kurzhaar, dunkelgrau"],["luna","❤️ Luna",{g:8},"Langhaar, rot"],["mia","🤍 Mia",{g:8},"Langhaar, weiß-rot"],["strolch","🤎 Strolch",1000,"Straßenkatze, braun getigert"],["lucy","🖤 Lucy",{g:6},"Kleine Glückskatze, schwarz-braun"],["schanz","💙 Schanz",{g:10},"Kartäuser, XXL"],["grau","🩶 Nebel",400],["schwarz","🖤 Onyx",500],["weiss","🤍 Flocke",600],["tiger","🐯 Tiger",700],["blau","💙 Saphir",900],["rosa","🩷 Zuckerwatte",900],["gold","💛 Goldie",{g:12}],["monty","🩶 Monty",1200,"Silber getigert, herrlich verpeilt"],["stella","🌌 Stella",1,"Sternenkatze","🔥 Tag 30 der Login-Serie"]];
 /* Fell: [hell, dunkel] und Besonderheiten je Katze */
 const FELL={"":["#ffd08a","#e8821e"],grau:["#d5dae2","#7d8696"],schwarz:["#6a6472","#26222c"],weiss:["#ffffff","#d8d2c8"],rosa:["#ffd3e6","#ee78ac"],tiger:["#ffc46b","#d9741a"],blau:["#b9dcff","#3f7fd8"],gold:["#fff0a8","#e0a21a"],stella:["#7f6be0","#241c66"],
-  pablo:["#aeb2be","#787d8c"],carlo:["#f9d3a8","#dc9c60"],milow:["#7f8794","#3d434e"],luna:["#f6c988","#cf8a42"],mia:["#ee9d5a","#b45a24"],schanz:["#a3b2c6","#5d6c85"],strolch:["#c79a6b","#7d5230"],lucy:["#5a4e58","#241d26"]};
-const ART={stella:{sterne:1,glanz:1,auge:"#7ff0ff",schn:"#c9bcff",schwanz:"#4a3aa8",spitze:"#ffe27a",pfote:"#c9bcff",nase:"#ff9fe0",brust:"#a99bf2"},schanz:{bkh:1,fett:1,auge:"#f08a24",schn:"#c3cedc"},strolch:{streifen:2,auge:"#a8c94a",schn:"#f3e2c8",kerbe:1},lucy:{flecken:"#9a5a2c",fleck2:"#c07a40",schwanz:"#2e2730",spitze:"#9a5a2c",pfote:"#5a4a4c",schn:"#c08a5c",nase:"#6a3a3c",auge:"#d9a83c",klein:.88},pablo:{bkh:1,auge:"#8cc6f2",schn:"#b9bcc6",ohrf:"#6d7080",schwanz:"#747887",spitze:"#666a79",pfote:"#8b8f9d",nase:"#5b5d6b",rumpf:["#e2d8d0","#a29a9b"],brust:"#f7f0e8",gestaunt:1},carlo:{bkh:1,auge:"#c98930",schn:"#fdeedd",streifen:1,strich:"#c07a3c",pfote:"#fdeedd",nase:"#c9807a",brust:"#fdeedd",lid:1},milow:{bkh:1,auge:"#4a9cf0",schn:"#9aa2af"},luna:{lang:1,auge:"#d6952c",schn:"#fdebcd",streifen:1,strich:"#a5581a",brust:"#fbe3b8",pfote:"#f6d6a4",nase:"#ee8f98"},mia:{lang:1,auge:"#bf7f2e",gross:1,schn:"#ffffff",blesse:1,streifen:1,strich:"#94441a",brust:"#ffffff",pfote:"#ffffff",bein:"#f4ece4",spitze:"#ffe6cc",nase:"#f08494"},tiger:{streifen:2},"":{streifen:1},blau:{auge:"#4f86e0"},gold:{auge:"#d08a1a",glanz:1}};
+  pablo:["#aeb2be","#787d8c"],carlo:["#f9d3a8","#dc9c60"],milow:["#7f8794","#3d434e"],luna:["#f6c988","#cf8a42"],mia:["#ee9d5a","#b45a24"],schanz:["#a3b2c6","#5d6c85"],monty:["#d6d9dd","#8b9097"],strolch:["#c79a6b","#7d5230"],lucy:["#5a4e58","#241d26"]};
+const ART={monty:{streifen:2,strich:"#33373e",auge:"#b9c545",schn:"#f3f3f2",brust:"#fbfaf7",pfote:"#d9dce0",bein:"#c9cdd2",nase:"#c4604c",nrand:"#1d1210",ohrgross:1,hoch:1,gestaunt:1,zunge:1,quer:1},stella:{sterne:1,glanz:1,auge:"#7ff0ff",schn:"#c9bcff",schwanz:"#4a3aa8",spitze:"#ffe27a",pfote:"#c9bcff",nase:"#ff9fe0",brust:"#a99bf2"},schanz:{bkh:1,fett:1,auge:"#f08a24",schn:"#c3cedc"},strolch:{streifen:2,auge:"#a8c94a",schn:"#f3e2c8",kerbe:1},lucy:{flecken:"#9a5a2c",fleck2:"#c07a40",schwanz:"#2e2730",spitze:"#9a5a2c",pfote:"#5a4a4c",schn:"#c08a5c",nase:"#6a3a3c",auge:"#d9a83c",klein:.88},pablo:{bkh:1,auge:"#8cc6f2",schn:"#b9bcc6",ohrf:"#6d7080",schwanz:"#747887",spitze:"#666a79",pfote:"#8b8f9d",nase:"#5b5d6b",rumpf:["#e2d8d0","#a29a9b"],brust:"#f7f0e8",gestaunt:1},carlo:{bkh:1,auge:"#c98930",schn:"#fdeedd",streifen:1,strich:"#c07a3c",pfote:"#fdeedd",nase:"#c9807a",brust:"#fdeedd",lid:1},milow:{bkh:1,auge:"#4a9cf0",schn:"#9aa2af"},luna:{lang:1,auge:"#d6952c",schn:"#fdebcd",streifen:1,strich:"#a5581a",brust:"#fbe3b8",pfote:"#f6d6a4",nase:"#ee8f98"},mia:{lang:1,auge:"#bf7f2e",gross:1,schn:"#ffffff",blesse:1,streifen:1,strich:"#94441a",brust:"#ffffff",pfote:"#ffffff",bein:"#f4ece4",spitze:"#ffe6cc",nase:"#f08494"},tiger:{streifen:2},"":{streifen:1},blau:{auge:"#4f86e0"},gold:{auge:"#d08a1a",glanz:1}};
 /* Zeichnet eine Katze. id = Name des Farbverlaufs, ganz = mit allen Gesichtern fürs Spiel */
 function katzeSvg(figur,hut,id,ganz){
   const[h,d]=FELL[figur]||FELL[""],a=ART[figur]||{},fell=`url(#${id})`,schn=a.schn||"#fff",st=a.strich||"#5a2408",lg=a.lang,ft=a.fett,br=ft?31:a.bkh?28:lg?25:26,rand=mix(d,"#3a1a10",.35),fl=a.flecken,fl2=a.fleck2||fl,hell=mix(h,"#ffffff",.35),sf=a.schwanz||fl||mix(h,d,.8);
@@ -2370,9 +2540,9 @@ function katzeSvg(figur,hut,id,ganz){
   /* feine Haare: kurze Striche in Wuchsrichtung */
   const haare=(liste,f,o,b=.7)=>`<path d="${liste.map(([x,y,dx,dy])=>`M${x} ${y}q${f1(dx*.3)} ${f1(dy*.6)} ${dx} ${dy}`).join("")}" fill="none" stroke="${f}" stroke-width="${b}" opacity="${o}"/>`;
   const dunkler=mix(d,"#2a1408",.25);
-  const ohr=a.bkh?["M-25 -40Q-28 -57 -21 -59Q-13 -58 -6 -51Z","M-21.5 -45Q-23 -54 -19.5 -55Q-14 -54 -10.5 -50Z"]:lg?["M-24 -37Q-29 -60 -23 -67Q-13 -63 -4 -50Z","M-20.5 -45Q-24 -57 -21 -61Q-14 -58 -9.5 -50Z"]:["M-24 -39Q-28 -58 -22 -62Q-14 -61 -5 -51Z","M-20.5 -46Q-23 -55 -20 -57.5Q-14 -56 -10 -50Z"];
+  const ohr=a.ohrgross?["M-25 -37Q-32 -59 -28.5 -69Q-16 -64 -4 -50Z","M-21.5 -44Q-27 -57 -25.5 -63Q-16 -59 -9.5 -50Z"]:a.bkh?["M-25 -40Q-28 -57 -21 -59Q-13 -58 -6 -51Z","M-21.5 -45Q-23 -54 -19.5 -55Q-14 -54 -10.5 -50Z"]:lg?["M-24 -37Q-29 -60 -23 -67Q-13 -63 -4 -50Z","M-20.5 -45Q-24 -57 -21 -61Q-14 -58 -9.5 -50Z"]:["M-24 -39Q-28 -58 -22 -62Q-14 -61 -5 -51Z","M-20.5 -46Q-23 -55 -20 -57.5Q-14 -56 -10 -50Z"];
   const ohren=s=>`<g transform="scale(${s} 1)"><g class="ohr"><path d="${ohr[0]}" fill="${a.ohrf||(s<0?fl2:fl)||mix(h,d,.75)}" stroke="${fl?mix(s<0?fl2:fl,"#3a1a10",.3):rand}" stroke-width=".9"/><path d="${ohr[1]}" fill="#f7a9b8"/><path d="${ohr[1]}" fill="#a8405a" opacity=".22" transform="translate(2.5 2.5) scale(.96)"/>`+
-    haare([[-11,-49,-5,-5],[-12.5,-48,-6,-3.5],[-10,-50,-3.5,-6]],hell,.95,1.1)+(lg?`<path d="M-9 -48Q-20 -49 -22 -56Q-17 -54 -16 -52Q-17 -57 -17 -60Q-12 -55 -12 -53Q-11 -55 -11 -57Q-7 -53 -7 -47Z" fill="${mix(hell,"#ffffff",.5)}"/><path d="M-25.5 -63Q-27.5 -71 -25 -76Q-23 -71 -20.5 -65Z" fill="${mix(fl||d,"#2a1408",.25)}"/>`:"")+`</g></g>`;
+    haare([[-11,-49,-5,-5],[-12.5,-48,-6,-3.5],[-10,-50,-3.5,-6]],hell,.95,1.1)+(lg?`<path d="M-9 -48Q-20 -49 -22 -56Q-17 -54 -16 -52Q-17 -57 -17 -60Q-12 -55 -12 -53Q-11 -55 -11 -57Q-7 -53 -7 -47Z" fill="${mix(hell,"#ffffff",.5)}"/><path d="M-25.5 -63Q-27.5 -71 -25 -76Q-23 -71 -20.5 -65Z" fill="${mix(fl||d,"#2a1408",.25)}"/>`:"")+(a.ohrgross?`<path d="M-29.500 -66Q-30.500 -70 -29.500 -73Q-28 -70 -26.300 -67.500Z" fill="#2b2e35"/>`:"")+`</g></g>`;
   const pf=a.pfote||(fl?"#fff":a.bkh?hell:"#fff");
   const pfote=s=>{const x=ft?19:lg?9:7,rx=ft?8.5:lg?8:6.6,ry=ft?5.2:lg?5.4:4.8,y=ft?2:.5;return`<g class="pfote ${s<0?"l":"r"}">`+(ft?"":`<path d="M${s*x} ${lg?-20:-12}V-1" stroke="${a.bein?mix(a.bein,d,.22):fl&&s>0?fl:a.rumpf?a.rumpf[1]:mix(h,d,.5)}" stroke-width="${lg?11.5:9}" fill="none"/><path d="M${s*x-.6} -12V-2" stroke="${a.bein||a.rumpf?.[0]||h}" stroke-width="${lg?6:5}" fill="none" opacity=".75"/>`)+
     `<ellipse cx="${s*x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${pf}" stroke="${rand}" stroke-width=".7" stroke-opacity=".5"/><ellipse cx="${s*x-1}" cy="${y-2}" rx="${rx*.6}" ry="${ry*.4}" fill="#fff" opacity=".4"/>`+
@@ -2380,8 +2550,8 @@ function katzeSvg(figur,hut,id,ganz){
   /* Augen: Iris mit Fasern und Tiefe, Lidschatten, zwei Lichtpunkte */
   const iris=a.auge||({"":"#6fbf6a",grau:"#6db7d8",schwarz:"#f2c53d",weiss:"#6fb3f0",rosa:"#b07ae0",blau:"#3f6fd8",gold:"#d08a1a",tiger:"#7fbf4f"}[figur]||"#7ab86a");
   const auge=s=>{const x=s*10.8;let fas="";for(let i=0;i<16;i++){const w=i*.3927;fas+=`M${f1(x+3.6*Math.cos(w))} ${f1(-31+4.4*Math.sin(w))}L${f1(x+6.2*Math.cos(w))} ${f1(-31+7.3*Math.sin(w))}`}
-    return`<ellipse cx="${x}" cy="-31.300" rx="7.700" ry="8.800" fill="#26130e"/><ellipse cx="${x}" cy="-30.900" rx="6.800" ry="7.900" fill="url(#${id}i)"/><path d="${fas}" stroke="${mix(iris,"#ffffff",.55)}" stroke-width=".6" opacity=".55"/><ellipse cx="${x}" cy="-31.500" rx="${a.gross?5.2:a.gestaunt?3.700:4.300}" ry="${a.gross?6.500:a.gestaunt?4.900:5.700}" fill="#120a08"/><path d="M${x-7} -33Q${x} -42.500 ${x+7} -33Q${x} -38 ${x-7} -33Z" fill="#120a08" opacity=".45"/><ellipse cx="${x-2.300}" cy="-34.600" rx="2.500" ry="2.900" fill="#fff"/><circle cx="${x+2.700}" cy="-28" r="1.400" fill="#fff" opacity=".9"/>${a.lid?`<path d="M${x-8} -${s<0?37.500:33.500}Q${x} -44.500 ${x+8} -${s<0?33.500:37.500}Q${x+1} -38.500 ${x-8} -${s<0?37.500:33.500}Z" fill="${mix(h,d,.45)}"/>`:""}<path d="M${x+s*6.300} -37.300l${s*2.400} -1.900" stroke="#26130e" stroke-width="1.100" fill="none"/>`};
-  const band={"":"#4f9fe8",pablo:"#e8536f",carlo:"#3fae8f",milow:"#f0b53a",luna:"#8a6fe0",mia:"#ff8fb5",schanz:"#e2483d",strolch:"#4fae5a",lucy:"#ff6f91",grau:"#ff9a5c",schwarz:"#e8536f",weiss:"#6fb3f0",rosa:"#9a6fe0",stella:"#ffd23f",tiger:"#3fae5f",blau:"#ffd24f",gold:"#e8536f"}[figur]||"#4f9fe8";
+    return`<ellipse cx="${x}" cy="-31.300" rx="7.700" ry="8.800" fill="#26130e"/><ellipse cx="${x}" cy="-30.900" rx="6.800" ry="7.900" fill="url(#${id}i)"/><path d="${fas}" stroke="${mix(iris,"#ffffff",.55)}" stroke-width=".6" opacity=".55"/><ellipse cx="${a.hoch?x-s*.9:x}" cy="${a.hoch?-33.6:-31.5}" rx="${a.gross?5.2:a.gestaunt?3.700:4.300}" ry="${a.gross?6.500:a.gestaunt?4.900:5.700}" fill="#120a08"/><path d="M${x-7} -33Q${x} -42.500 ${x+7} -33Q${x} -38 ${x-7} -33Z" fill="#120a08" opacity=".45"/><ellipse cx="${x-2.300}" cy="${a.hoch?-36:-34.600}" rx="2.500" ry="2.900" fill="#fff"/><circle cx="${x+2.700}" cy="-28" r="1.400" fill="#fff" opacity=".9"/>${a.lid?`<path d="M${x-8} -${s<0?37.500:33.500}Q${x} -44.500 ${x+8} -${s<0?33.500:37.500}Q${x+1} -38.500 ${x-8} -${s<0?37.500:33.500}Z" fill="${mix(h,d,.45)}"/>`:""}<path d="M${x+s*6.300} -37.300l${s*2.400} -1.900" stroke="#26130e" stroke-width="1.100" fill="none"/>`};
+  const band={"":"#4f9fe8",pablo:"#e8536f",carlo:"#3fae8f",milow:"#f0b53a",luna:"#8a6fe0",mia:"#ff8fb5",schanz:"#e2483d",strolch:"#4fae5a",monty:"#2fa3a0",lucy:"#ff6f91",grau:"#ff9a5c",schwarz:"#e8536f",weiss:"#6fb3f0",rosa:"#9a6fe0",stella:"#ffd23f",tiger:"#3fae5f",blau:"#ffd24f",gold:"#e8536f"}[figur]||"#4f9fe8";
   const kopfY=ft?-10:lg?-19:0,brust=a.brust||(fl&&!a.schwanz?"#ffffff":mix(hell,"#ffffff",.25));
   let s=`<defs><radialGradient id="${id}" cx=".38" cy=".22" r=".9"><stop offset="0" stop-color="${mix(h,"#ffffff",.38)}"/><stop offset=".42" stop-color="${h}"/><stop offset="1" stop-color="${mix(h,d,.9)}"/></radialGradient>${a.rumpf?`<radialGradient id="${id}r" cx=".4" cy=".25" r=".9"><stop offset="0" stop-color="${mix(a.rumpf[0],"#ffffff",.3)}"/><stop offset=".45" stop-color="${a.rumpf[0]}"/><stop offset="1" stop-color="${a.rumpf[1]}"/></radialGradient>`:""}<radialGradient id="${id}i" cx=".5" cy=".72" r=".75"><stop offset="0" stop-color="${mix(iris,"#ffffff",.5)}"/><stop offset=".5" stop-color="${iris}"/><stop offset="1" stop-color="${mix(iris,"#1a0c08",.55)}"/></radialGradient></defs>`;
   /* Schwanz: bei Langhaar ein großer Federbusch */
@@ -2390,7 +2560,7 @@ function katzeSvg(figur,hut,id,ganz){
   /* Körper */
   if(ft)s+=`<g class="bauch"><path d="M-17 -30Q-41 -24 -42 -9Q-42 5 -22 5H22Q42 5 42 -9Q41 -24 17 -30Z" fill="${fell}" stroke="${rand}" stroke-width=".9" stroke-opacity=".5"/><ellipse cy="-8" rx="26" ry="12" fill="${schn}" opacity=".7"/><path d="M-24 -16Q-31 -13 -33 -6M24 -16Q31 -13 33 -6M-13 -1Q0 3.500 13 -1" stroke="${d}" stroke-width="1.500" opacity=".5" fill="none"/><path d="M-1.500 -5l3 3M1.500 -5l-3 3" stroke="${d}" stroke-width="1.300" opacity=".7"/>${haare([[-36,-10,2,5],[-30,-19,-2,4],[35,-10,-1,5],[29,-20,2,4],[-18,-12,1,4],[17,-12,-1,4],[-8,-15,0,4],[8,-15,0,4]],d,.4)}</g>`;
   else if(lg)s+=`<path class="rumpf" d="${straehnen(0,-16,20,17,22,4.500,-.7,3.840,2.500)}" fill="${fell}" stroke="${rand}" stroke-width=".7" stroke-opacity=".45"/>`+(a.blesse?`<path d="${straehnen(0,-6,12,8,9,4,-.2,3.340,2)}" fill="#fff8f0"/>`:"")+haare([[-17,-20,-3,8],[-18,-12,-2,8],[-14,-5,-1,6],[17,-20,3,8],[18,-12,2,8],[14,-5,1,6],[-20,-16,-2,7],[20,-16,2,7]],dunkler,.4,.9);
-  else s+=`<ellipse class="rumpf" cy="-9.500" rx="${a.bkh?19:15}" ry="12.500" fill="${a.rumpf?`url(#${id}r)`:fell}" stroke="${rand}" stroke-width=".8" stroke-opacity=".5"/><ellipse cy="-8" rx="${a.bkh?10:8}" ry="${a.bkh?9:8}" fill="${a.brust||schn}" opacity="${a.schwanz&&!a.brust?.25:.85}"/>${fl?`<path d="M9 -19Q18 -14 14.500 -3Q8 -7 9 -19Z" fill="${fl}"/><path d="M-14.500 -13Q-8 -13 -9 -5Q-13 -3 -14.500 -13Z" fill="${fl2}"/>`:""}${a.streifen?`<path d="M-14 -13l5 1M-14.500 -8l5 .5M14 -13l-5 1M14.500 -8l-5 .5" stroke="${st}" stroke-width="1.800" opacity=".3"/>`:""}${haare([[-12,-12,0,4],[12,-12,0,4],[-4,-12,.5,4],[4,-12,-.5,4],[0,-9,0,4]],dunkler,.3)}`;
+  else s+=`<ellipse class="rumpf" cy="-9.500" rx="${a.bkh?19:15}" ry="12.500" fill="${a.rumpf?`url(#${id}r)`:fell}" stroke="${rand}" stroke-width=".8" stroke-opacity=".5"/><ellipse cy="-8" rx="${a.bkh?10:8}" ry="${a.bkh?9:8}" fill="${a.brust||schn}" opacity="${a.schwanz&&!a.brust?.25:.85}"/>${fl?`<path d="M9 -19Q18 -14 14.500 -3Q8 -7 9 -19Z" fill="${fl}"/><path d="M-14.500 -13Q-8 -13 -9 -5Q-13 -3 -14.500 -13Z" fill="${fl2}"/>`:""}${a.streifen?`<path d="M-14 -13l5 1M-14.500 -8l5 .5M14 -13l-5 1M14.500 -8l-5 .5" stroke="${st}" stroke-width="1.800" opacity=".3"/>`:""}${a.quer?`<path d="M-13.500 -6Q0 1 13.500 -6" stroke="${st}" stroke-width="2.200" opacity=".45" fill="none"/><path d="M-14.500 -10Q-10 -8 -8 -8M14.500 -10Q10 -8 8 -8" stroke="${st}" stroke-width="1.800" opacity=".4" fill="none"/>`:""}${haare([[-12,-12,0,4],[12,-12,0,4],[-4,-12,.5,4],[4,-12,-.5,4],[0,-9,0,4]],dunkler,.3)}`;
   if(!ft)s+=pfote(-1)+pfote(1);
   /* Schatten des Kopfes und Halsband oder Halskrause */
   if(lg)s+=`<path d="${straehnen(0,-34,23,13,17,8,-.35,3.490,5)}" fill="${mix(brust,d,.28)}"/><path d="${straehnen(0,-33,19,13,14,8,-.15,3.290,6)}" fill="${mix(brust,d,.1)}"/><path d="${straehnen(0,-34,14,12,11,8,0,3.140,7)}" fill="${brust}"/>`+haare([[-13,-27,-2,9],[-8,-25,-1,11],[-3,-24,0,12],[2,-24,0,12],[7,-25,1,11],[12,-27,2,9],[-17,-29,-3,7],[17,-29,3,7],[-5,-16,0,7],[5,-16,0,7]],mix(d,brust,.45),.5,.8)+`<g transform="translate(0 -17.5)"><circle cy="-11" r="3" fill="#ffd54a" stroke="#a86b00" stroke-width=".7"/><path d="M-1.500 -10.500h3M0 -10v1.500" stroke="#a86b00" stroke-width=".8"/></g>`;
@@ -2412,8 +2582,8 @@ function katzeSvg(figur,hut,id,ganz){
     `<ellipse cx="-9" cy="-48" rx="9" ry="3.200" fill="#fff" opacity=".2"/><ellipse cx="-4.300" cy="-20.500" rx="6.600" ry="5.500" fill="${schn}"/><ellipse cx="4.300" cy="-20.500" rx="6.600" ry="5.500" fill="${schn}"/><ellipse cy="-16.500" rx="5" ry="3.200" fill="${schn}"/><path d="M0 -40Q-3 -31 -3.500 -25H3.500Q3 -31 0 -40Z" fill="${schn}" opacity=".45"/><path d="M-7.500 -21h.1M-6 -19h.1M-8.500 -19h.1M7.500 -21h.1M6 -19h.1M8.500 -19h.1" stroke="${dunkler}" stroke-width=".9" opacity=".45"/>`+
     `<ellipse cx="-18.500" cy="-22" rx="4.600" ry="2.800" fill="#ff7f9d" opacity="${a.schwanz?.35:.42}"/><ellipse cx="18.500" cy="-22" rx="4.600" ry="2.800" fill="#ff7f9d" opacity="${a.schwanz?.35:.42}"/>`+
     `<g class="blick"><g class="offen">${auge(-1)+auge(1)}</g></g><path class="zuaugen" d="M-17 -30Q-11 -24.500 -5 -30M5 -30Q11 -24.500 17 -30" fill="none" stroke="#2a1712" stroke-width="2.400"/>`+
-    `<path d="M-3.300 -25.300Q0 -27 3.300 -25.300Q3 -22.600 0 -21.600Q-3 -22.600 -3.300 -25.300Z" fill="${a.nase||"#ee7288"}" stroke="#8a2f45" stroke-width=".5"/><ellipse cx="-1" cy="-25" rx="1.200" ry=".6" fill="#fff" opacity=".7"/>`+
-    (ganz?`<g class="froh" fill="none" stroke="#2a1712" stroke-width="2.800"><path d="M-17 -28Q-11 -38 -5 -28M5 -28Q11 -38 17 -28"/></g><g fill="none" stroke="#2a1712" stroke-width="1.400"><path class="m-nah" d="M-5 -20Q-2.500 -16 0 -20Q2.500 -16 5 -20M0 -21.500V-20"/><path class="m-ruhig" d="M-4.500 -20Q-2 -17.500 0 -20Q2 -17.500 4.500 -20M0 -21.500V-20"/><path class="m-sorge" d="M-4 -17.500Q0 -21 4 -17.500"/><path class="brauen" d="M-17 -44.500L-8 -47M17 -44.500L8 -47"/></g><ellipse class="m-angst" cy="-18" rx="3.200" ry="3.800" fill="#8a2038"/><ellipse class="m-gaehn" cy="-18" rx="4.500" ry="5" fill="#8a2038"/><path class="schweiss" d="M22 -50q-5 8 0 10q5 -2 0 -10" fill="#6fd0ff"/><path class="froh" d="M-5.500 -20.500Q0 -9 5.500 -20.500Z" fill="#c2334d"/><path class="froh" d="M-3 -16.500Q0 -13 3 -16.500Q0 -18 -3 -16.500Z" fill="#ff8fa5"/><g class="tr" fill="#6fd0ff"><path class="traene" d="M-17 -24q-4 7 0 9q4 -2 0 -9"/><path class="traene" d="M17 -24q-4 7 0 9q4 -2 0 -9"/></g>`:`<path d="M-5 -20Q-2.500 -16 0 -20Q2.500 -16 5 -20M0 -21.500V-20" fill="none" stroke="#2a1712" stroke-width="1.400"/>`)+
+    `<path d="M-3.300 -25.300Q0 -27 3.300 -25.300Q3 -22.600 0 -21.600Q-3 -22.600 -3.300 -25.300Z" fill="${a.nase||"#ee7288"}" stroke="${a.nrand||"#8a2f45"}" stroke-width="${a.nrand?1:.5}"/><ellipse cx="-1" cy="-25" rx="1.200" ry=".6" fill="#fff" opacity=".7"/>`+
+    (ganz?`<g class="froh" fill="none" stroke="#2a1712" stroke-width="2.800"><path d="M-17 -28Q-11 -38 -5 -28M5 -28Q11 -38 17 -28"/></g><g fill="none" stroke="#2a1712" stroke-width="1.400"><path class="m-nah" d="M-5 -20Q-2.500 -16 0 -20Q2.500 -16 5 -20M0 -21.500V-20"/><path class="m-ruhig" d="M-4.500 -20Q-2 -17.500 0 -20Q2 -17.500 4.500 -20M0 -21.500V-20"/><path class="m-sorge" d="M-4 -17.500Q0 -21 4 -17.500"/><path class="brauen" d="M-17 -44.500L-8 -47M17 -44.500L8 -47"/></g><ellipse class="m-angst" cy="-18" rx="3.200" ry="3.800" fill="#8a2038"/><ellipse class="m-gaehn" cy="-18" rx="4.500" ry="5" fill="#8a2038"/><path class="schweiss" d="M22 -50q-5 8 0 10q5 -2 0 -10" fill="#6fd0ff"/><path class="froh" d="M-5.500 -20.500Q0 -9 5.500 -20.500Z" fill="#c2334d"/><path class="froh" d="M-3 -16.500Q0 -13 3 -16.500Q0 -18 -3 -16.500Z" fill="#ff8fa5"/><g class="tr" fill="#6fd0ff"><path class="traene" d="M-17 -24q-4 7 0 9q4 -2 0 -9"/><path class="traene" d="M17 -24q-4 7 0 9q4 -2 0 -9"/></g>`:`<path d="M-5 -20Q-2.500 -16 0 -20Q2.500 -16 5 -20M0 -21.500V-20" fill="none" stroke="#2a1712" stroke-width="1.400"/>`)+(a.zunge?`<path class="zunge" d="M.4 -18.600Q.2 -13.600 2.800 -13.800Q5.200 -14 4.300 -18.200Q2.400 -16.800 .4 -18.600Z" fill="#ff8fa5" stroke="#a8405a" stroke-width=".5"/>`:"")+
     `<path d="M-10 -21Q-22 -25 -33 -25.500M-10 -19.500Q-22 -20 -32 -18M-10 -18.300Q-19 -16 -28 -12M10 -21Q22 -25 33 -25.500M10 -19.500Q22 -20 32 -18M10 -18.300Q19 -16 28 -12" stroke="${figur==="weiss"||figur==="mia"?"#b9aea4":"#fff"}" stroke-width=".7" fill="none" opacity=".85"/>`+
     (a.glanz?`<path class="funkel" d="M20 -60l1.500 4 4 1.500 -4 1.500 -1.500 4 -1.500 -4 -4 -1.500 4 -1.500Z" fill="#fff8c0"/>`:"")+`<g class="hutplatz" transform="translate(0 -1.5)">${HUT[hut]||""}</g></g></g>`;
   if(ganz)s+=`<g class="froh herzen" font-size="14"><text x="-36" y="-45">💖</text><text x="22" y="-60">💕</text><text x="-10" y="-70">❤️</text></g>`;
@@ -2607,7 +2777,7 @@ const fertigAlt=fertig;fertig=function(sieg){
 /* Zuhause */
 const haus=document.createElement("section");haus.id="haus";haus.hidden=true;$("shop").after(haus);
 const ansichtAlt=ansicht;ansicht=function(v){ansichtAlt(v);haus.hidden=v!=="haus";if(v!=="spiel"){clearInterval(zeitTimer);musik(false)}};
-const MOEBEL=[["ball","🧶 Wollknäuel",60,8,84],["korb","🧺 Körbchen",120,80,74],["pflanze","🪴 Pflanze",90,78,50],["bild","🖼️ Bild",90,18,12],["maus","🐭 Spielmaus",150,45,90],["baum","🌳 Kratzbaum",240,6,50],["fenster","🪟 Fenster",180,72,14],["lampe","🛋️ Sofa",360,45,52],["fisch","🐠 Aquarium",420,30,49],["uhr","🕰️ Standuhr",270,62,47],["kissen","🎀 Kuschelkissen",135,26,80],["krone","🏆 Pokal",750,46,15]];
+const MOEBEL=[["ball","🧶 Wollknäuel",60,8,84],["korb","🧺 Körbchen",120,80,74],["pflanze","🪴 Pflanze",90,78,50],["bild","🖼️ Bild",90,18,12],["maus","🐭 Spielmaus",150,45,90],["baum","🌳 Kratzbaum",240,6,50],["fenster","🪟 Fenster",180,72,14],["lampe","🛋️ Sofa",360,45,52],["fisch","🐠 Aquarium",420,30,49],["uhr","🕰️ Standuhr",270,62,47],["kissen","🎀 Kuschelkissen",135,26,80],["krone","🏆 Pokal",750,46,15],["bett","🛏️ Bett",500,60,60],["schrank","🗄️ Kommode",350,14,58],["kerze","🕯️ Kerze",120,50,62],["buch","📚 Bücher",200,28,55],["spiegel","🎨 Staffelei",300,40,20],["radio","📻 Radio",250,34,60],["klavier","🎹 Klavier",900,64,58],["topf","🍲 Kochtopf",200,30,62],["torte","🎂 Torte",250,48,66],["teddy","🧸 Teddy",220,20,82],["wanne","🛁 Badewanne",700,70,66],["kugel","🔮 Zauberkugel",800,48,56],["bilder","🌈 Regenbogenbild",300,66,12],["blumen","💐 Blumenstrauß",180,56,60],["drachen","🪁 Drachen",240,84,14],["zug","🚂 Eisenbahn",450,38,84],["kamin","🔥 Kamin",{g:4},10,60],["thron","💺 Katzenthron",{g:6},48,56]];
 let katzenNr=0;
 function katzenBild(farbe,hut){
   const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox",ART[farbe]?.lang?"-43 -97 90 105":ART[farbe]?.fett?"-47 -84 94 92":"-38 -80 76 88");s.setAttribute("class","kbild");
@@ -2627,19 +2797,6 @@ function spazieren(reihe){
   hausTimer=setInterval(()=>{if(haus.hidden||!reihe.isConnected){clearInterval(hausTimer);return}const i=Math.random()*n|0;alle[i].classList.add("laeuft");geh(alle[i],i);setTimeout(()=>alle[i].classList.remove("laeuft"),2200)},1500);
 }
 function herz(b,z){const h=document.createElement("i");h.className="herz";h.textContent=z;b.append(h);setTimeout(()=>h.remove(),1200)}
-function zuhause(){
-  clearTimeout(timer);ende=true;kleiden();ansicht("haus");zeigGems();S.moebel??=[];haus.textContent="";haus.append(hausReiter("haus"));
-  const t=document.createElement("p");t.textContent="Gerettet: "+(S.gerettet||0)+" mal. Tippe eine Katze an.";
-  const raum=document.createElement("div");raum.id="raum";raum.innerHTML='<div class="wand"></div><div class="wand links"></div><div class="wand rechts"></div><div class="dielen"></div><div class="teppich"></div>';
-  for(const[id,n,,x,y] of MOEBEL)if(S.moebel.includes(id)){const m=document.createElement("span");m.textContent=n.split(" ")[0];m.style.cssText=`left:${x}%;top:${y}%`;raum.append(m)}
-  const reihe=document.createElement("div");reihe.id="tiere";
-  for(const[w,n] of FIGUREN)if(!w||S.kauf.includes(n)){const k=hauskatze(w),s=document.createElement("small");s.textContent=n.split(" ")[1];if(S.kauf.length<8)k.append(s);reihe.append(k)}
-  raum.append(reihe);spazieren(reihe);
-  const f=document.createElement("button");f.className="ware";f.textContent="🐟 Alle füttern · 💎 5";f.disabled=S.gems<5;
-  f.onclick=()=>{S.gems-=5;melde("futter");sichern();zeigGems();f.disabled=S.gems<5;ton([523,784]);reihe.querySelectorAll(".tier").forEach(b=>herz(b,"🐟"))};
-  const regal=document.createElement("div"),ueber=document.createElement("h2");regal.className="regal moebel";ueber.textContent="Möbel";const zumShop=document.createElement("button");zumShop.className="zumshop";zumShop.textContent="🛍️ Neue Katzen und Kostüme";zumShop.onclick=()=>{ton([660]);laden();scrollTo(0,0)};haus.append(raum,t,f,zumShop,ueber,regal);
-  for(const[id,n,preis] of MOEBEL){const b=document.createElement("button"),hat=S.moebel.includes(id);b.className="ware"+(hat?" an":"");const[z,...w]=n.split(" ");b.innerHTML=`<span>${z}</span><b>${w.join(" ")}</b><small>${hat?"✔ steht im Zimmer":"💎 "+preis}</small>`;b.disabled=hat||S.gems<preis;b.onclick=()=>{S.gems-=preis;S.moebel.push(id);sichern();ton([784,1047]);zuhause()};regal.append(b)}
-}
 
 /* Musik */
 let musikTimer,schritt=0;
@@ -3096,8 +3253,8 @@ const HILFE={
   zeit:["⏱️","Der Zeitmodus",[["🌅","Finde das Wort, bevor es nach 60 Sekunden dunkel wird."],["💎","Schaffst du es rechtzeitig, bekommst du 20 Diamanten extra."]]],
   vs:["👥","Zu zweit an einem Gerät",[["🔁","Bei einem falschen Buchstaben ist der andere dran."],["🏆","Wer das Wort fertig löst, rettet die Katze und gewinnt."]]],
   gold:["🐾","Neu: Goldpfoten",[["🏅","Goldpfoten sind mehr wert als Diamanten. Es gibt sie für neue Bosse, Events und volle Sterne in einer Welt."],["👑","Damit schaltest du die besondersten Katzen, Kostüme und Rahmen frei."],["🔁","Im Shop kannst du Diamanten und Goldpfoten umtauschen."]]],
-  haus:["🏠","Dein Katzen-Zuhause",[["🛋️","Kaufe Möbel und richte das Zimmer ein."],["🐟","Füttere deine Katzen."],["🏝️","Oben geht es zu deiner Katzeninsel."]]],
-  insel:["🏝️","Deine Katzeninsel",[["🏗️","Mit jedem neuen Level wächst hier ein Bauwerk."],["🧰","Öffne jeden Tag die Schatzkiste."],["👆","Tippe deine Katzen an, sie freuen sich."]]]
+  haus:["🏠","Dein Katzen-Zuhause",[["🛋️","Kaufe Möbel und schiebe sie an ihren Platz."],["🐟","Füttere deine Katzen."],["🔨","Unter „Ausbauen“ bekommst du größere Häuser mit mehr Zimmern."]]],
+  dorf:["🏘️","Neu: Das Katzendorf",[["🏠","Hier steht dein Haus, gleich neben den Häusern der anderen Spieler."],["🚪","Tippe ein Haus an und besuche deine Nachbarn. Drei Besuche am Tag bringen Diamanten."],["🧰","Öffne jeden Tag die Schatzkiste auf dem Dorfplatz."]]]
 };
 /* Wer schon spielt, bekommt nur Neues erklärt */
 if(!S.erklaert){const n=S.sterne.length;S.erklaert=[n>0&&"wort",n>2&&"boss",n>5&&"joker",S.tag&&"tag",S.quizr&&"quiz",S.mather&&"mathe",S.spr&&"sprich"].filter(Boolean)}
@@ -3118,7 +3275,7 @@ const rateHilfe=rate;rate=function(c){
   if(fehler>handicap&&!ende&&!duell&&S.gems>=10&&!S.erklaert.includes("joker"))setTimeout(()=>{if(!ende&&!duell&&!$("spiel").hidden&&!besetzt()&&!S.erklaert.includes("joker"))erklaeren("joker")},1000);
 };
 const zuhauseHilfe=zuhause;zuhause=function(){zuhauseHilfe();if(!besetzt())neuesErklaeren(["haus"])};
-const inselHilfe=katzeninsel;katzeninsel=function(){inselHilfe();if(!besetzt())neuesErklaeren(["insel"])};
+const dorfHilfe=katzendorf;katzendorf=function(){dorfHilfe();if(!besetzt())neuesErklaeren(["dorf"])};
 /* Zum Nachlesen */
 karteKnopf("So geht’s","❔","Alle Erklärungen zum Nachlesen",()=>{
   const o=fenster("So geht’s",`<div class="eliste">${Object.entries(HILFE).map(([id,[z,t]])=>`<button data-e="${id}"><span>${z}</span>${t.replace("Neu: ","")}</button>`).join("")}</div>`);
@@ -3232,7 +3389,7 @@ const neuSteig=$("neu").onclick;$("neu").onclick=()=>{if(bonusNeu&&!duell&&modus
 </script>
 <script>/* rangliste.js, eingebaut */
 window.CAT_ONLINE={"projekt":"cat-rescue-27f73","key":"AIzaSyBAk-VeYp1Eq5fZsB5w3b1vigec0Eyhg3c"};
-window.CAT_APP={"code":11,"name":"1.10","neu":["🐾 Neue Währung Goldpfoten: Es gibt sie für neue Bosse, Events, volle Sterne und Tagesaufgaben","🔁 Wechselstube im Shop: Diamanten und Goldpfoten umtauschen","🔓 Profilbilder, Rahmen, Hintergründe und Titel müssen jetzt freigeschaltet werden, manche nur durch Events","🐱 Katzen, Kostüme und Möbel kosten mehr. Was du schon hast, bleibt dir"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
+window.CAT_APP={"code":12,"name":"1.11","neu":["🏘️ Aus der Katzeninsel wird ein Katzendorf: Jeder Spieler hat dort sein eigenes Haus","🚪 Besuche deine Nachbarn und schau dir ihre Zimmer an. Drei Besuche am Tag bringen Diamanten","🔨 Baue dein Haus aus, von der Hütte bis zum Schloss mit fünf Zimmern","🛋️ Verschiebe Möbel frei, wähle Tapeten, Dach, Wände und Garten","🐱 Neue Katze Monty: silber getigert, große Augen und herrlich verpeilt"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
 /* Cat Rescue: Rangliste, Erfolgsvergleich, Spielstand-Sicherung, Online-Bestenliste.
    Eigenes Skript, wird NACH dem Spielskript geladen. Nutzt aus dem Spiel nur:
    S, ERF, FIGUREN, $, sichern, ansicht, zeigeKarte, #modi, #haus.
@@ -3342,7 +3499,7 @@ const sauber=t=>String(t??"").replace(/[\p{C}<>]/gu,"").replace(/\s+/g," ").trim
 /* ---------- Profil ----------
    Steht als kurzer Code im Feld f: "~" + Katze, Rahmen, Farbe, Titel, Kostüm, je eine Ziffer zur Basis 36.
    Ältere Versionen schreiben dort nur den Katzennamen. Die Listen nur hinten verlängern, nie umsortieren. */
-const KATZEN=["","grau","schwarz","weiss","rosa","tiger","blau","gold","pablo","carlo","luna","mia","milow","strolch","lucy","schanz","stella"],
+const KATZEN=["","grau","schwarz","weiss","rosa","tiger","blau","gold","pablo","carlo","luna","mia","milow","strolch","lucy","schanz","stella","monty"],
   KOSTUEME=["","schleife","schal","brille","party","zylinder","zauber","krone","stern","horn"];
 const hatErf=e=>w=>w.e.split(",").includes(e);
 /* Besondere Rahmen und Hintergründe je Event: [Eventname, Zeichen, Rahmenname, Rahmenfarben, Hintergrundname, hell, dunkel, Motive] */
@@ -3421,7 +3578,8 @@ const NEUE=["d","v","x","b1","b2","b3","b4"];
 function ich(){
   const l=liga(),p=punkte();
   return{i:l.id,n:l.name||"Du",p,w:Math.max(0,p-l.start),k:l.woche,s:S.sterne.reduce((a,b)=>a+(b||0),0),
-    l:S.sterne.filter(Boolean).length,g:S.gerettet||0,t:S.tserie||0,f:profilCode(),e:S.erf.join(","),
+    l:S.sterne.filter(Boolean).length,g:S.gerettet||0,t:S.tserie||0,f:profilCode(),/* Das Haus reist in der Erfolgsliste mit: Unbekannte Einträge überlesen alle Versionen, neue Regeln sind nicht nötig */
+    e:S.erf.join(",")+","+hausCode(),
     ...levelwerte(),x:zahl(l.siege,99999),b1:zahl(S.fangrekord,9999999),b2:zahl(S.rekorde?.turm,9999999),b3:zahl(S.rekorde?.mond,9999999),b4:zahl(S.rekorde?.konzert,9999999)};
 }
 /* Fremde Karten nie ungeprüft übernehmen */
@@ -3605,7 +3763,7 @@ function einfuegen(stand){
       if(!f)throw 0;const o=auspacken(f[1]);
       if(stand){
         if(!Array.isArray(o.sterne)||!Array.isArray(o.erf)||o.sterne.length>300)throw 0;
-        o.sterne=o.sterne.map(n=>zahl(n,3));o.gems=zahl(o.gems,9999999);if("gold" in o)o.gold=zahl(o.gold,99999);if("goldwelt" in o&&!Array.isArray(o.goldwelt))delete o.goldwelt;o.erf=o.erf.map(String);if("zeiten" in o)o.zeiten=Array.isArray(o.zeiten)?o.zeiten.slice(0,300).map(n=>zahl(n,1295)):[];
+        o.sterne=o.sterne.map(n=>zahl(n,3));o.gems=zahl(o.gems,9999999);if("moebel" in o&&Array.isArray(o.moebel))o.moebel=o.moebel.map(String);if("dorf" in o&&(!o.dorf||typeof o.dorf!=="object"))delete o.dorf;if("gold" in o)o.gold=zahl(o.gold,99999);if("goldwelt" in o&&!Array.isArray(o.goldwelt))delete o.goldwelt;o.erf=o.erf.map(String);if("zeiten" in o)o.zeiten=Array.isArray(o.zeiten)?o.zeiten.slice(0,300).map(n=>zahl(n,1295)):[];
         for(const k of["kauf","moebel","benutzt"])if(k in o&&!Array.isArray(o[k]))delete o[k];
         if(o.liga){if("frei" in o.liga&&!Array.isArray(o.liga.frei))delete o.liga.frei;o.liga.freunde=(Array.isArray(o.liga.freunde)?o.liga.freunde:[]).map(pruefen).filter(Boolean);if(!/^[0-9a-f]{16}$/.test(o.liga.id))delete o.liga}
         localStorage.setItem("hm",JSON.stringify(o));location.reload();return;
@@ -3931,7 +4089,7 @@ function anmelden(){
   if(wahl.children.length<2)wahl.replaceChildren(avatar(profil(),72),neu("p","Dein Profilbild. Neue Katzen, Rahmen und Hintergründe schaltest du im Spiel frei."));
   ein.maxLength=16;ein.value=l.name;ein.placeholder="Dein Spielername";ein.autocomplete="off";ein.setAttribute("aria-label","Dein Spielername");
   k.append(neu("i","🐱"),neu("h2","Willkommen bei Cat Rescue!"),neu("p","Wie heißt du? Mit Namen und Bild stehst du in der Bestenliste."),ein,wahl,los,
-    neu("small","Alle Mitspieler sehen dein Profil, deine Punkte und Erfolge. Nimm am besten einen Spitznamen. Unter Rangliste kannst du den Eintrag jederzeit löschen."));
+    neu("small","Alle Mitspieler sehen dein Profil, dein Haus im Dorf, deine Punkte und Erfolge. Nimm am besten einen Spitznamen. Unter Rangliste kannst du den Eintrag jederzeit löschen."));
   k.onsubmit=e=>{e.preventDefault();const n=sauber(ein.value);if(!n){ein.value="";ein.focus();return}
     l.name=n;l.online=true;if(bild!==null)l.profil={k:bild,h:"",r:0,c:0,t:0};sichern();kopfbild();o.remove();main_.inert=false;ton([523,659,784]);hochladen(true)};
   const main_=document.querySelector("main");main_.inert=true;o.append(k);document.body.append(o);
@@ -3942,6 +4100,17 @@ function hochladen(sofort){
   const l=liga();if(!ON||!l.online||!l.name||(!sofort&&Date.now()-gemeldet<60000))return;
   gemeldet=Date.now();online.senden().catch(()=>{gemeldet=0});
 }
+/* ---------- Katzendorf ----------  Mitspieler ziehen als Nachbarn ein */
+const nachbar=x=>{const p=profilLesen(x.f);return{i:x.i,n:x.n,k:p.k,hut:p.h,l:x.l,h:hausLesen(x.e.split(",").find(t=>t.startsWith("H-")))||hausErsatz(x.i)}};
+function dorfListe(){
+  const l=liga(),alle=new Map(online.spieler);for(const f of l.freunde)if(!alle.has(f.i))alle.set(f.i,f);alle.delete(l.id);
+  const freund=new Set(l.freunde.map(f=>f.i));
+  return[...alle.values()].map(nachbar).sort((a,b)=>freund.has(b.i)-freund.has(a.i)||!!a.h.leer-!!b.h.leer||(a.i<b.i?-1:1)).slice(0,56);
+}
+window.dorfName=()=>liga().name;
+window.dorfNachbarn=async()=>{if(ON&&liga().online&&Date.now()-(online.geladen.p||0)>60000)try{await online.laden("p")}catch(e){}return dorfListe()};
+window.dorfVergleich=i=>{const x=online.spieler.get(i)||liga().freunde.find(f=>f.i===i);if(x){ansicht("liga");vergleich(x)}};
+window.dorfGeaendert=()=>profilMelden();
 /* Spielzeit eines Levels: läuft nicht, solange die App im Hintergrund oder ein Fenster offen ist */
 let uhr=0,zuletztT=0;
 const ticken=()=>{const t=performance.now();if(!document.hidden&&!$("rad"))uhr+=Math.min(1000,t-zuletztT);zuletztT=t};
