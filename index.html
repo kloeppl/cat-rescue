@@ -651,13 +651,23 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 .bwahl{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:12px 0}.bwahl button{display:flex;flex-direction:column;align-items:center;padding:11px 5px;border:0;border-radius:18px;color:#fff;box-shadow:0 5px 0 #0006,inset 0 3px 0 #fff5;animation:rein .4s}.bwahl span{font-size:2.3rem}.bwahl small{font-size:.78rem}
 .bwahl button:nth-child(1){background:linear-gradient(#ff8a6b,#c43a2a)}.bwahl button:nth-child(2){background:linear-gradient(#a98bff,#5a35c4)}.bwahl button:nth-child(3){background:linear-gradient(#f0b53a,#c46f12)}.bwahl button:nth-child(4){background:linear-gradient(#4fc8b0,#14786a)}
 @media (prefers-reduced-motion:reduce){#eile,.bwahl button{animation:none!important}}
+/* Goldpfoten und Wechselstube */
+.gpf{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='21' r='18' fill='%239a5b00'/%3E%3Ccircle cx='20' cy='19' r='18' fill='%23ffc928'/%3E%3Ccircle cx='20' cy='19' r='14.500' fill='%23ffe37a' stroke='%23e09a00' stroke-width='1.500'/%3E%3Cg fill='%23b36b00'%3E%3Cellipse cx='20' cy='24' rx='6.500' ry='5'/%3E%3Cellipse cx='11.500' cy='18' rx='2.600' ry='3.400'/%3E%3Cellipse cx='17' cy='13' rx='2.600' ry='3.600'/%3E%3Cellipse cx='23' cy='13' rx='2.600' ry='3.600'/%3E%3Cellipse cx='28.500' cy='18' rx='2.600' ry='3.400'/%3E%3C/g%3E%3Cpath d='M7 14A14 14 0 0 1 17 5' stroke='%23fff' stroke-width='2.500' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+#gems{display:grid;gap:1px;padding:4px 12px;font-size:.92rem;line-height:1.2;text-align:left;white-space:nowrap;border-radius:16px}
+.wechsel{margin-top:14px;padding:12px;border-radius:20px;background:linear-gradient(#ffe27a33,#0004);border:2px solid #ffe27a88;text-align:center}
+.wechsel h2{margin:0 0 6px;text-align:center}.wechsel p{margin:10px 0 0;font-size:.88rem}
+.wstand{display:flex;justify-content:center;gap:22px;font-size:1.25rem;margin-bottom:10px}
+.wreihe{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wreihe button{display:grid;gap:3px;justify-items:center;align-content:center;padding:10px 4px;border-radius:16px;background:linear-gradient(#8a5be0,#5a2fa8);color:#fff;border:0;box-shadow:0 4px 0 #361a6b,inset 0 2px 0 #fff5}
+.wreihe button:disabled{opacity:.5}.wreihe span{font-weight:bold;white-space:nowrap}.wreihe small{font-size:.74rem}
+.wreihe [data-ja],.regal .ware[data-ja]{background:linear-gradient(#7ee06a,#2f9e44);outline:3px solid #ffe27a}
 </style>
 </head>
 <body>
 <main>
 <header id="kopf">
 <h1>🐾 Cat Rescue</h1>
-<button id="gems" aria-label="Diamanten, zum Shop"></button> <button id="laut" aria-label="Ton an oder aus">🔊</button>
+<button id="gems" aria-label="Diamanten und Goldpfoten, zum Shop"></button> <button id="laut" aria-label="Ton an oder aus">🔊</button>
 <button id="zurKarte">Karte</button>
 </header>
 <section id="karte">
@@ -2200,7 +2210,7 @@ function serieHolen(){
   const h=serieHeute();if(!h)return null;const alt=S.login||{best:0,schutz:1},extra=[],lohn=serienLohn(h.n);
   S.login={tag:heute(),n:h.n,best:Math.max(alt.best||0,h.n),schutz:h.schutz?0:alt.schutz??1};S.gems=(S.gems??30)+lohn;
   if((h.n-1)%7===3){S.bonus=(S.bonus||0)-1;extra.push("🎮 Ein Bonusspiel gratis")}
-  if(h.n%7===0){if(!S.login.schutz)extra.push("🐾 Neue Schutzpfote");S.login.schutz=1}
+  if(h.n%7===0){S.gold=goldStand()+2;extra.push("🐾 +2 Goldpfoten");if(!S.login.schutz)extra.push("🐾 Neue Schutzpfote");S.login.schutz=1}
   for(const[t,art,key,name]of SERIENPREISE)if(h.n>=t){if(art==="hut"){S.huete??=[];if(!S.huete.includes(key)){S.huete.push(key);extra.push(name)}}else{const n=FIGUREN.find(f=>f[0]===key)[1];S.kauf??=[];if(!S.kauf.includes(n)){S.kauf.push(n);extra.push(name)}}}
   if(h.n>=7)erfolg("treu");if(h.n>=30)erfolg("treu30");sichern();zeigGems();bonusFrei=Math.floor(S.sterne.length/3)-(S.bonus||0);eventZeigen();return{lohn,extra,n:h.n};
 }
@@ -2219,11 +2229,39 @@ function seriePruefen(){if(serieGezeigt===heute()||!serieHeute())return;if($("ka
 setInterval(()=>{try{seriePruefen()}catch(e){}},900);
 </script>
 <script>
+/* ---- Goldpfoten: die zweite, wertvollere Währung ----
+   Preise stehen als Zahl (Diamanten) oder als {g:Anzahl} (Goldpfoten).
+   S.gold = Guthaben, S.goldwelt = Welten, deren Bonus für alle Sterne schon ausgezahlt ist. */
+const KURS={kauf:250,zurueck:100},GPF='<i class="gpf"></i>';
+const goldText=n=>n+(n===1?" Goldpfote":" Goldpfoten"),weltPerfekt=w=>[0,1,2,3,4,5].every(i=>S.sterne[6*w+i]===3);
+/* Alte Spielstände bekommen ein Startguthaben, je zehn geschaffte Level eine Pfote */
+function goldStand(){
+  if(!Number.isFinite(S.gold)){const n=S.sterne.filter(Boolean).length;S.gold=n?1+Math.floor(n/10):0;S.goldwelt=null}
+  if(!Array.isArray(S.goldwelt)){S.goldwelt=[];for(let w=0;w<S.sterne.length/6;w++)if(weltPerfekt(w))S.goldwelt.push(w)}
+  return S.gold;
+}
+function goldDazu(n,wofuer){S.gold=goldStand()+n;meldung("🐾 +"+goldText(n)+": "+wofuer)}
+const preisWert=p=>p.g?p.g*KURS.kauf:p,preisText=p=>p.g?goldText(p.g):p+" 💎",preisHtml=p=>p.g?GPF+" "+p.g:"💎 "+p;
+const reicht=p=>p.g?goldStand()>=p.g:S.gems>=p,zahle=p=>{if(p.g)S.gold-=p.g;else S.gems-=p};
+const fehltText=p=>p.g?goldText(p.g-goldStand()):p-S.gems+" 💎";
+/* Tauschen im Shop */
+function wechselstube(){
+  const o=document.createElement("div");o.className="wechsel";
+  o.innerHTML=`<h2>Wechselstube</h2><div class="wstand"><b>💎 ${S.gems}</b><b>${GPF} ${goldStand()}</b></div><div class="wreihe"></div><p>Goldpfoten verdienst du auch im Spiel: neuer Boss besiegt 1, alle 18 Sterne einer Welt 2, alle Tagesaufgaben 1, Event geschafft 3, jeder 7. Tag der Login-Serie 2, manchmal am Glücksrad.</p>`;
+  const reihe=o.querySelector(".wreihe"),tausch=(von,nach,geht,tun)=>{const b=document.createElement("button");b.innerHTML=`<span>${von}</span><small>wird zu</small><span>${nach}</span>`;b.disabled=!geht;
+    b.onclick=()=>{if(!b.dataset.ja){for(const x of reihe.children){delete x.dataset.ja;x.querySelector("small").textContent="wird zu"}b.dataset.ja=1;b.querySelector("small").textContent="Wirklich? Nochmal tippen";ton([440]);return}
+      tun();sichern();ton([660,880,1047]);const y=scrollY;laden();scrollTo(0,y)};reihe.append(b)};
+  for(const n of[1,5])tausch("💎 "+n*KURS.kauf,GPF+" "+n,S.gems>=n*KURS.kauf,()=>{S.gems-=n*KURS.kauf;S.gold+=n});
+  tausch(GPF+" 1","💎 "+KURS.zurueck,S.gold>=1,()=>{S.gold--;S.gems+=KURS.zurueck});
+  return o;
+}
+</script>
+<script>
 const MAX=150,$=id=>document.getElementById(id),teile=document.querySelectorAll(".p");
 const ERF=[["start","Erster Sieg","Gewinne ein Level."],["perfekt","Fehlerfrei","Löse ein Level ohne Fehler."],["knapp","Gerade noch","Gewinne nach 5 Fehlern."],["serie","Dreierserie","Gewinne 3 Level hintereinander."],["mitte","Halbzeit","Schaffe Level 15."],["ziel","Am Ziel","Schaffe 30 Level."],["sterne","Sternensammler","Sammle 90 Sterne."],["fleiss","Fleißig","Schaffe alle drei Tagesaufgaben an einem Tag."],["event","Eventheld","Erreiche das Ziel eines Events."],["album","Albumprofi","Finde 25 Sammelbilder."],["retter","Katzenretter","Rette die Katze 50 Mal."],["welten","Weltenbummler","Schaffe 60 Level."],["wort100","Wortschatz","Löse 100 verschiedene Wörter."],["wort300","Wörterkönig","Löse 300 verschiedene Wörter."],["fisch","Fischfänger","Hole 100 Punkte in einem Fischregen."],["treu","Treue Pfote","Schaffe eine Login-Serie von 7 Tagen."],["treu30","Beste Freunde","Schaffe eine Login-Serie von 30 Tagen."],["turm","Turmbaumeister","Hole 60 Punkte im Katzenturm."],["mond","Mondkatze","Hole 150 Punkte im Mondsprung."],["konzert","Dirigent","Hole 120 Punkte im Katzenkonzert."],["bonus3","Verspielt","Spiele Katzenturm, Mondsprung und Katzenkonzert."],["boss5","Mutprobe","Besiege 5 verschiedene Bosse."],["boss20","Bosskönig","Besiege 20 Bosse."],["album50","Sammelkönig","Finde 50 Sammelbilder."],["spruch25","Volksweisheit","Ergänze 25 verschiedene Sprichwörter."],["quiz100","Quizmeister","Beantworte 100 Quizfragen richtig."],["mathe100","Rechenkünstler","Löse 100 Rechenaufgaben."],["lvl100","Himmelsstürmer","Schaffe 100 Level."],["lvl150","Katzenlegende","Schaffe alle 150 Level."],["boss50","Drachenbändiger","Besiege alle 50 Bosse."],["album125","Albumlegende","Finde alle 125 Sammelbilder."]];
 let S={sterne:[],erf:[],serie:0,gems:30};
 try{const d=JSON.parse(localStorage.getItem("hm"));if(d&&Array.isArray(d.sterne)&&Array.isArray(d.erf))S=d}catch(e){}
-const zeigGems=()=>{$("gems").textContent="💎 "+(S.gems??=30)},sichern=()=>{try{localStorage.setItem("hm",JSON.stringify(S))}catch(e){}};
+const zeigGems=()=>{$("gems").innerHTML=`<span>💎 ${S.gems??=30}</span><span>${GPF} ${goldStand()}</span>`},sichern=()=>{try{localStorage.setItem("hm",JSON.stringify(S))}catch(e){}};
 const offen=()=>Math.min(S.sterne.length,MAX-1);
 let wort="",geraten=new Set(),fehler=0,ende=true,level=0,duell=false,position=offen(),letztes="";
 /* Die Karte zeigt die eigene Welt und zwei weitere, der Rest liegt noch in den Wolken */
@@ -2318,7 +2356,7 @@ function bossWeiter(){
   boss=0;halb=1;wortGemerkt();funken("gut");neueRunde(woerter(level));ton([220,180,330],"sawtooth");
   bossWut();zeig();jokerStand();
 }
-const FIGUREN=[["","🧡 Mimi",0],["pablo","🩶 Pablo",150,"Britisch Kurzhaar, grau"],["carlo","🧡 Carlo",150,"Britisch Kurzhaar, creme-rot"],["milow","🖤 Milow",150,"Britisch Kurzhaar, dunkelgrau"],["luna","❤️ Luna",180,"Langhaar, rot"],["mia","🤍 Mia",180,"Langhaar, weiß-rot"],["strolch","🤎 Strolch",150,"Straßenkatze, braun getigert"],["lucy","🖤 Lucy",180,"Kleine Glückskatze, schwarz-braun"],["schanz","💙 Schanz",250,"Kartäuser, XXL"],["grau","🩶 Nebel",60],["schwarz","🖤 Onyx",90],["weiss","🤍 Flocke",120],["tiger","🐯 Tiger",120],["blau","💙 Saphir",200],["rosa","🩷 Zuckerwatte",200],["gold","💛 Goldie",300],["stella","🌌 Stella",1,"Sternenkatze","🔥 Tag 30 der Login-Serie"]];
+const FIGUREN=[["","🧡 Mimi",0],["pablo","🩶 Pablo",1200,"Britisch Kurzhaar, grau"],["carlo","🧡 Carlo",1200,"Britisch Kurzhaar, creme-rot"],["milow","🖤 Milow",1200,"Britisch Kurzhaar, dunkelgrau"],["luna","❤️ Luna",{g:8},"Langhaar, rot"],["mia","🤍 Mia",{g:8},"Langhaar, weiß-rot"],["strolch","🤎 Strolch",1000,"Straßenkatze, braun getigert"],["lucy","🖤 Lucy",{g:6},"Kleine Glückskatze, schwarz-braun"],["schanz","💙 Schanz",{g:10},"Kartäuser, XXL"],["grau","🩶 Nebel",400],["schwarz","🖤 Onyx",500],["weiss","🤍 Flocke",600],["tiger","🐯 Tiger",700],["blau","💙 Saphir",900],["rosa","🩷 Zuckerwatte",900],["gold","💛 Goldie",{g:12}],["stella","🌌 Stella",1,"Sternenkatze","🔥 Tag 30 der Login-Serie"]];
 /* Fell: [hell, dunkel] und Besonderheiten je Katze */
 const FELL={"":["#ffd08a","#e8821e"],grau:["#d5dae2","#7d8696"],schwarz:["#6a6472","#26222c"],weiss:["#ffffff","#d8d2c8"],rosa:["#ffd3e6","#ee78ac"],tiger:["#ffc46b","#d9741a"],blau:["#b9dcff","#3f7fd8"],gold:["#fff0a8","#e0a21a"],stella:["#7f6be0","#241c66"],
   pablo:["#aeb2be","#787d8c"],carlo:["#f9d3a8","#dc9c60"],milow:["#7f8794","#3d434e"],luna:["#f6c988","#cf8a42"],mia:["#ee9d5a","#b45a24"],schanz:["#a3b2c6","#5d6c85"],strolch:["#c79a6b","#7d5230"],lucy:["#5a4e58","#241d26"]};
@@ -2393,14 +2431,16 @@ function kleiden(){
 function laden(){
   clearTimeout(timer);ende=true;ansicht("shop");kleiden();zeigGems();S.huete??=[];
   const box=$("shop");box.textContent="";
-  const buehne=document.createElement("div");buehne.className="vitrine";buehne.append(katzenBild(S.figur,S.hut||""));box.append(buehne);
+  const buehne=document.createElement("div");buehne.className="vitrine";buehne.append(katzenBild(S.figur,S.hut||""));box.append(buehne,wechselstube());
   const regal=(titel,liste,besitz,ist,waehlen,bildVon)=>{
     const h=document.createElement("h2"),r=document.createElement("div");h.textContent=titel;r.className="regal";box.append(h,r);
     for(const[wert,name,preis,info,sperre]of liste){
       const b=document.createElement("button"),hat=!preis||besitz(wert,name),an=ist===wert,t=document.createElement("b"),u=document.createElement("small");
-      b.className="ware"+(an?" an":"");t.textContent=name;u.textContent=an?"✔ gewählt":hat?"wählen":sperre||"💎 "+preis;b.append(bildVon(wert),t);if(info){const i=document.createElement("em");i.textContent=info;b.append(i)}b.append(u);
-      b.disabled=!hat&&(!!sperre||S.gems<preis);
-      b.onclick=()=>{if(!hat){S.gems-=preis;waehlen(wert,name,true);konfetti()}else waehlen(wert,name,false);ton([784,1047]);sichern();const y=scrollY;laden();scrollTo(0,y)};
+      b.className="ware"+(an?" an":"");t.textContent=name;u.innerHTML=an?"✔ gewählt":hat?"wählen":sperre||preisHtml(preis);b.append(bildVon(wert),t);if(info){const i=document.createElement("em");i.textContent=info;b.append(i)}b.append(u);
+      b.disabled=!hat&&(!!sperre||!reicht(preis));
+      /* Teures erst nach einer Rückfrage kaufen */
+      b.onclick=()=>{if(!hat&&!b.dataset.ja){box.querySelectorAll("[data-ja]").forEach(x=>{if(x._preis){delete x.dataset.ja;x.querySelector("small").innerHTML=x._preis}});b._preis=preisHtml(preis);b.dataset.ja=1;u.innerHTML="Kaufen? "+preisHtml(preis);ton([440]);return}
+        if(!hat){zahle(preis);waehlen(wert,name,true);konfetti()}else waehlen(wert,name,false);ton([784,1047]);sichern();const y=scrollY;laden();scrollTo(0,y)};
       r.append(b);
     }
   };
@@ -2443,7 +2483,8 @@ function fertig(sieg){
   if(!sieg){S.serie=0;sichern();$("neu").textContent="Nochmal versuchen";$("info").textContent="Verloren. Oben steht das Wort.";return}
   const patzer=Math.max(0,fehler-handicap);if(!patzer)melde("perfekt");const n=patzer===0?3:patzer<=2?2:1;
   const alt=S.sterne[level]||0;let lohn=alt?3:level>=60?15:10;if(level%3===2){lohn+=alt?5:20;}lohn+=Math.max(0,n-alt)*5;
-  S.sterne[level]=Math.max(S.sterne[level]||0,n);S.serie++;
+  goldStand();S.sterne[level]=Math.max(S.sterne[level]||0,n);S.serie++;
+  const gw=Math.floor(level/6);if(weltPerfekt(gw)&&!S.goldwelt.includes(gw)){S.goldwelt.push(gw);goldDazu(2,"alle Sterne in "+ALBUM[gw][0])}
   const neu=[];
   const hol=(id,ok)=>{if(ok&&!S.erf.includes(id)){S.erf.push(id);neu.push(ERF.find(e=>e[0]===id)[1])}};
   hol("start",true);hol("perfekt",!patzer);hol("knapp",fehler===5);hol("serie",S.serie>=3);
@@ -2566,7 +2607,7 @@ const fertigAlt=fertig;fertig=function(sieg){
 /* Zuhause */
 const haus=document.createElement("section");haus.id="haus";haus.hidden=true;$("shop").after(haus);
 const ansichtAlt=ansicht;ansicht=function(v){ansichtAlt(v);haus.hidden=v!=="haus";if(v!=="spiel"){clearInterval(zeitTimer);musik(false)}};
-const MOEBEL=[["ball","🧶 Wollknäuel",20,8,84],["korb","🧺 Körbchen",40,80,74],["pflanze","🪴 Pflanze",30,78,50],["bild","🖼️ Bild",30,18,12],["maus","🐭 Spielmaus",50,45,90],["baum","🌳 Kratzbaum",80,6,50],["fenster","🪟 Fenster",60,72,14],["lampe","🛋️ Sofa",120,45,52],["fisch","🐠 Aquarium",140,30,49],["uhr","🕰️ Standuhr",90,62,47],["kissen","🎀 Kuschelkissen",45,26,80],["krone","🏆 Pokal",250,46,15]];
+const MOEBEL=[["ball","🧶 Wollknäuel",60,8,84],["korb","🧺 Körbchen",120,80,74],["pflanze","🪴 Pflanze",90,78,50],["bild","🖼️ Bild",90,18,12],["maus","🐭 Spielmaus",150,45,90],["baum","🌳 Kratzbaum",240,6,50],["fenster","🪟 Fenster",180,72,14],["lampe","🛋️ Sofa",360,45,52],["fisch","🐠 Aquarium",420,30,49],["uhr","🕰️ Standuhr",270,62,47],["kissen","🎀 Kuschelkissen",135,26,80],["krone","🏆 Pokal",750,46,15]];
 let katzenNr=0;
 function katzenBild(farbe,hut){
   const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox",ART[farbe]?.lang?"-43 -97 90 105":ART[farbe]?.fett?"-47 -84 94 92":"-38 -80 76 88");s.setAttribute("class","kbild");
@@ -2657,7 +2698,7 @@ function bossEnde(sieg){
   clearInterval(bossUhr);$("boss").classList.remove("warnt");const b=B.boss;b.warnt=false;
   if(!sieg){$("info").textContent=b.name+" bewacht den Baum. Das Wort steht oben. Versuch es noch mal!";return}
   bossLeben(0);bossFlieht();S.bosse??=[];$("boss").innerHTML=`<b>${b.bild} besiegt!</b>`;$("sprich").textContent=b.name+" ist weg! Du bist mein Held! 💖";
-  if(!S.bosse.includes(b.nr)){S.bosse.push(b.nr);S.gems+=15;meldung("🏅 "+b.name+" besiegt! Trophäe und +15 💎");if(S.bosse.length>=5)erfolg("boss5");if(S.bosse.length>=20)erfolg("boss20");if(S.bosse.length>=BOSSE.length)erfolg("boss50")}
+  if(!S.bosse.includes(b.nr)){S.bosse.push(b.nr);S.gems+=15;meldung("🏅 "+b.name+" besiegt! Trophäe und +15 💎");goldDazu(1,"neuer Boss besiegt");if(S.bosse.length>=5)erfolg("boss5");if(S.bosse.length>=20)erfolg("boss20");if(S.bosse.length>=BOSSE.length)erfolg("boss50")}
 }
 /* Reiter in der Sammlung */
 function reiter(an){
@@ -2715,7 +2756,7 @@ function fischregen(){
 }
 
 /* Kostüme: sitzen auf jeder Katze, Ursprung liegt zwischen den Pfoten */
-const HUETE=[["","Ohne",0],["schleife","Schleife",40],["schal","Schal",50],["brille","Sonnenbrille",60],["party","Partyhut",70],["zylinder","Zylinder",90],["zauber","Zauberhut",120],["krone","Krone",150],["stern","Sternenkranz",1,"","🔥 Tag 7 der Login-Serie"],["horn","Einhorn",1,"","🔥 Tag 14 der Login-Serie"]];
+const HUETE=[["","Ohne",0],["schleife","Schleife",150],["schal","Schal",200],["brille","Sonnenbrille",250],["party","Partyhut",300],["zylinder","Zylinder",400],["zauber","Zauberhut",500],["krone","Krone",{g:5}],["stern","Sternenkranz",1,"","🔥 Tag 7 der Login-Serie"],["horn","Einhorn",1,"","🔥 Tag 14 der Login-Serie"]];
 const HUT={
 schleife:'<g transform="translate(14 -52) rotate(18)"><path d="M0 0Q-13 -11 -13 0T0 0Q13 -11 13 0T0 0Z" fill="#ff4f86" stroke="#b81d55" stroke-width="1"/><circle r="3.4" fill="#ff86ac" stroke="#b81d55" stroke-width="1"/></g>',
 schal:'<path d="M-16 -18Q0 -9 16 -18L17 -12Q0 -2 -17 -12Z" fill="#e2483d"/><path d="M7 -9L14 -11L17 5L10 6Z" fill="#c9352b"/><path d="M-10 -14L-9 -8M-2 -12L-2 -6M7 -13L8 -7M11.5 -3L16 -4M12 1L17 0" stroke="#ffe9c9" stroke-width="2"/>',
@@ -2756,9 +2797,9 @@ function landschaftMalen(m,k,deko){
 /* Glücksrad: einmal am Tag kostenlos drehen */
 function gluecksrad(){
   clearTimeout(timer);S.huete??=[];
-  const felder=[["💎 10",10],["💎 30",30],["🎁","hut"],["💎 15",15],["💎 50",50],["💎 20",20],["🎁","hut"],["💎 25",25]],schon=S.rad===heute();
+  const felder=[["💎 10",10],["💎 30",30],["🎁","hut"],["💎 15",15],["💎 50",50],["💎 20",20],[GPF+" 1","gold"],["💎 25",25]],schon=S.rad===heute();
   const o=document.createElement("div");o.id="rad";o.setAttribute("role","dialog");o.setAttribute("aria-label","Glücksrad");
-  o.innerHTML=`<div class="radkasten"><h2>🎡 Glücksrad</h2><div class="radbuehne"><div class="zeiger"></div><div class="scheibe">${felder.map((f,i)=>`<span style="transform:rotate(${i*45+22.5}deg)"><b>${f[0]}</b></span>`).join("")}</div><div class="nabe">🐾</div></div><p aria-live="polite">${schon?"Heute schon gedreht. Morgen wartet ein neuer Gewinn!":"Einmal am Tag kostenlos. 🎁 = Kostüm!"}</p><div class="reihe"><button class="dreh"${schon?" disabled":""}>Drehen</button><button class="zu">Schließen</button></div></div>`;
+  o.innerHTML=`<div class="radkasten"><h2>🎡 Glücksrad</h2><div class="radbuehne"><div class="zeiger"></div><div class="scheibe">${felder.map((f,i)=>`<span style="transform:rotate(${i*45+22.5}deg)"><b>${f[0]}</b></span>`).join("")}</div><div class="nabe">🐾</div></div><p aria-live="polite">${schon?"Heute schon gedreht. Morgen wartet ein neuer Gewinn!":"Einmal am Tag kostenlos. 🎁 = Kostüm, "+GPF+" = Goldpfote"}</p><div class="reihe"><button class="dreh"${schon?" disabled":""}>Drehen</button><button class="zu">Schließen</button></div></div>`;
   document.body.append(o);
   const text=o.querySelector("p"),dreh=o.querySelector(".dreh"),zu=o.querySelector(".zu"),scheibe=o.querySelector(".scheibe");zu.focus();
   zu.onclick=()=>o.remove();
@@ -2766,7 +2807,8 @@ function gluecksrad(){
     if(S.rad===heute())return;
     const i=Math.random()*8|0;let was=felder[i][1],satz;S.rad=heute();
     /* Gewinn sofort gutschreiben, damit er beim Schließen nicht verloren geht */
-    if(was==="hut"){const fehlt=HUETE.filter(h=>h[2]&&!S.huete.includes(h[0]));if(fehlt.length){const h=fehlt[Math.random()*fehlt.length|0];S.huete.push(h[0]);S.hut=h[0];satz="Neues Kostüm: "+h[1]+"! Deine Katze trägt es schon."}else{S.gems+=60;satz="Du hast schon alle Kostüme. Dafür +60 💎!"}}
+    if(was==="hut"){const fehlt=HUETE.filter(h=>h[2]&&!h[2].g&&!h[4]&&!S.huete.includes(h[0]));if(fehlt.length){const h=fehlt[Math.random()*fehlt.length|0];S.huete.push(h[0]);S.hut=h[0];satz="Neues Kostüm: "+h[1]+"! Deine Katze trägt es schon."}else{S.gems+=60;satz="Du hast schon alle Kostüme vom Glücksrad. Dafür +60 💎!"}}
+    else if(was==="gold"){S.gold=goldStand()+1;satz="Gewonnen: +1 Goldpfote!"}
     else{S.gems+=was;satz="Gewonnen: +"+was+" 💎!"}
     sichern();dreh.disabled=true;zu.disabled=true;text.textContent="Es dreht sich …";
     scheibe.style.transform=`rotate(${360*6-(i*45+22.5)+(Math.random()-.5)*30}deg)`;
@@ -2792,7 +2834,7 @@ function melde(art){
   const n=S.auf.n;if((n[art]||0)>=a[3])return;
   n[art]=(n[art]||0)+1;
   if(n[art]>=a[3]){S.gems+=10;meldung("📋 Aufgabe geschafft: "+a[2]+" · +10 💎");
-    if(liste.every(x=>(n[x[0]]||0)>=x[3])){S.gems+=25;meldung("🎉 Alle Tagesaufgaben erledigt! +25 💎");erfolg("fleiss")}}
+    if(liste.every(x=>(n[x[0]]||0)>=x[3])){S.gems+=25;meldung("🎉 Alle Tagesaufgaben erledigt! +25 💎");goldDazu(1,"alle Tagesaufgaben");erfolg("fleiss")}}
 }
 const balken=(n,z)=>`<span class="balken"><i style="width:${Math.min(100,n/z*100)}%"></i></span>`;
 function fenster(titel,inhalt){
@@ -2802,7 +2844,7 @@ function fenster(titel,inhalt){
 }
 function aufgabenZeigen(){
   clearTimeout(timer);const l=aufgabenHeute();
-  fenster("📋 Heute zu tun",l.map(([id,bild,t,z])=>{const n=Math.min(z,S.auf.n[id]||0);return`<div class="aufgabe${n>=z?" da":""}"><span>${n>=z?"✅":bild}</span><div>${t} (${n}/${z})${balken(n,z)}</div><b>10 💎</b></div>`}).join("")+"<p>Alle drei geschafft: +25 💎 extra. Morgen gibt es neue Aufgaben.</p>");
+  fenster("📋 Heute zu tun",l.map(([id,bild,t,z])=>{const n=Math.min(z,S.auf.n[id]||0);return`<div class="aufgabe${n>=z?" da":""}"><span>${n>=z?"✅":bild}</span><div>${t} (${n}/${z})${balken(n,z)}</div><b>10 💎</b></div>`}).join("")+"<p>Alle drei geschafft: +25 💎 extra. Dazu gibt es 1 Goldpfote. Morgen gibt es neue Aufgaben.</p>");
 }
 
 /* Events nach Kalender: Feste im Jahr, dazwischen wechselnde Wochen */
@@ -2829,7 +2871,7 @@ function eventZeigen(){
   document.querySelector('#leiste [data-v="haus"]').classList.toggle("punkt",S.kiste!==heute());
   document.querySelector('#leiste [data-v="spielarten"]').classList.toggle("punkt",S.rad!==heute()||S.tag!==heute()||bonusFrei>0||!!serieHeute());
 }
-eventKnopf.onclick=()=>{const e=eventJetzt(),s=eventStand(e);fenster(e.bild+" "+e.name,`<p>Rette während des Events ${e.ziel} Katzen, egal in welchem Level oder Modus. Dafür bekommst du ${e.lohn} 💎 und eine Medaille für dein Album.</p>${balken(s.n,e.ziel)}<p>${Math.min(s.n,e.ziel)} von ${e.ziel} geschafft, noch ${e.tage} ${e.tage===1?"Tag":"Tage"}.</p>`)};
+eventKnopf.onclick=()=>{const e=eventJetzt(),s=eventStand(e);fenster(e.bild+" "+e.name,`<p>Rette während des Events ${e.ziel} Katzen, egal in welchem Level oder Modus. Dafür bekommst du ${e.lohn} 💎, 3 Goldpfoten ${GPF} und eine Medaille für dein Album.</p>${balken(s.n,e.ziel)}<p>${Math.min(s.n,e.ziel)} von ${e.ziel} geschafft, noch ${e.tage} ${e.tage===1?"Tag":"Tage"}.</p>`)};
 
 /* Sammelalbum: Fundstücke nach gewonnenen Runden */
 const ALBUM=[["Wiese","🐞 🦋 🐝 🍀 🐇"],["Wald","🦔 🦉 🍄 🐿️ 🦌"],["Wüste","🦎 🐪 🏺 🐍 💠"],["Tropen","🐠 🐚 🦜 🥥 🐢"],["Schnee","🐧 ⛸️ 🦭 🧣 ❄️"],["Kirschgarten","🌸 🦢 🍡 🎏 ⛩️"],["Zuckerland","🍭 🍬 🧁 🍩 🍫"],["Spukwald","👻 🎃 🦇 🕸️ 🕯️"],["Unterwasser","🐙 🐬 🦈 🪸 ⚓"],["Weltall","🚀 🛸 🪐 👽 🌠"]].concat(["🍁 🌰 🦔 🍂 🎃","🌋 🦖 🔥 🪨 🦎","🐒 🗿 🦥 🌺 🐆","🌷 🧀 🐑 🚲 🐄","🏰 🐻‍❄️ 💠 🦌 ⛷️","☁️ 🕊️ 🌈 🪽 🎐","🍄 🐌 🧚 🦋 🌿","🏴‍☠️ 🗺️ 🦜 🪙 🛶","🧸 🚂 🪁 🪀 🎠","👑 🦄 🐸 🌹 🪞","🦁 🦒 🐘 🦓 🦏","🌃 🚕 🎧 🎸 🍜","🦑 🐡 🔱 🦞 🫧","💎 🔮 🦇 ⛏️ 🪔","🐱 🧶 🐟 🐾 💖"].map((t,i)=>[NEUWELT[i].name,t])).map(([n,t])=>[n,t.split(" ")]);
@@ -2837,7 +2879,7 @@ const ALBUM=[["Wiese","🐞 🦋 🐝 🍀 🐇"],["Wald","🦔 🦉 🍄 🐿�
 function geschafft(){
   melde("sieg");if(modus==="tag")melde("tag");if(modus==="zeit")melde("zeit");
   const e=eventJetzt(),s=eventStand(e);s.n++;
-  if(s.n===e.ziel){S.gems+=e.lohn;(S.medaillen??=[]).push(e.bild+" "+e.name+" "+new Date().getFullYear());meldung(e.bild+" Event geschafft! Medaille und +"+e.lohn+" 💎");erfolg("event")}
+  if(s.n===e.ziel){S.gems+=e.lohn;(S.medaillen??=[]).push(e.bild+" "+e.name+" "+new Date().getFullYear());meldung(e.bild+" Event geschafft! Medaille und +"+e.lohn+" 💎");goldDazu(3,"Event geschafft");erfolg("event")}
   S.album??=[];const w=B.w,fehlt=[0,1,2,3,4].filter(i=>!S.album.includes(w+"-"+i));
   if(fehlt.length&&Math.random()<.45){const i=fehlt[Math.random()*fehlt.length|0];S.album.push(w+"-"+i);meldung("📖 Neues Sammelbild: "+ALBUM[w][1][i]+" ("+ALBUM[w][0]+")");
     if(fehlt.length===1){S.gems+=50;meldung("📖 Albumseite "+ALBUM[w][0]+" ist voll! +50 💎")}if(S.album.length>=25)erfolg("album");if(S.album.length>=50)erfolg("album50");if(S.album.length===ALBUM.length*5)erfolg("album125")}
@@ -3053,6 +3095,7 @@ const HILFE={
   tag:["📅","Das Tagesrätsel",[["🗓️","Jeden Tag wartet ein neues Wort auf dich."],["💎","Du bekommst mehr Diamanten, wenn du es mehrere Tage hintereinander löst."]]],
   zeit:["⏱️","Der Zeitmodus",[["🌅","Finde das Wort, bevor es nach 60 Sekunden dunkel wird."],["💎","Schaffst du es rechtzeitig, bekommst du 20 Diamanten extra."]]],
   vs:["👥","Zu zweit an einem Gerät",[["🔁","Bei einem falschen Buchstaben ist der andere dran."],["🏆","Wer das Wort fertig löst, rettet die Katze und gewinnt."]]],
+  gold:["🐾","Neu: Goldpfoten",[["🏅","Goldpfoten sind mehr wert als Diamanten. Es gibt sie für neue Bosse, Events und volle Sterne in einer Welt."],["👑","Damit schaltest du die besondersten Katzen, Kostüme und Rahmen frei."],["🔁","Im Shop kannst du Diamanten und Goldpfoten umtauschen."]]],
   haus:["🏠","Dein Katzen-Zuhause",[["🛋️","Kaufe Möbel und richte das Zimmer ein."],["🐟","Füttere deine Katzen."],["🏝️","Oben geht es zu deiner Katzeninsel."]]],
   insel:["🏝️","Deine Katzeninsel",[["🏗️","Mit jedem neuen Level wächst hier ein Bauwerk."],["🧰","Öffne jeden Tag die Schatzkiste."],["👆","Tippe deine Katzen an, sie freuen sich."]]]
 };
@@ -3087,8 +3130,8 @@ karteKnopf("So geht’s","❔","Alle Erklärungen zum Nachlesen",()=>{
    Sinken die Diamanten deutlich unter den Preis, darf die Katze später wieder gemeldet werden */
 function neueKatzen(){
   const da=FIGUREN.filter(([,n,p,,sperre])=>p&&!sperre&&!S.kauf.includes(n));
-  S.katzentipp=(S.katzentipp||[]).filter(w=>{const f=da.find(x=>x[0]===w);return f&&S.gems>=f[2]-40});
-  return da.filter(f=>S.gems>=f[2]&&!S.katzentipp.includes(f[0])).sort((a,b)=>b[2]-a[2]);
+  S.katzentipp=(S.katzentipp||[]).filter(w=>{const f=da.find(x=>x[0]===w);return f&&(f[2].g?goldStand()>=f[2].g:S.gems>=f[2]*.9)});
+  return da.filter(f=>reicht(f[2])&&!S.katzentipp.includes(f[0])).sort((a,b)=>preisWert(b[2])-preisWert(a[2]));
 }
 function zurKatze(w){
   laden();const n=FIGUREN.filter(x=>x).findIndex(f=>f[0]===w),b=document.querySelectorAll("#shop .regal")[0]?.children[n];
@@ -3097,9 +3140,9 @@ function zurKatze(w){
 function katzenMelden(danach){
   const l=neueKatzen();if(!l.length)return false;
   S.katzentipp.push(...l.map(f=>f[0]));sichern();const mehr=l.length-3;
-  const o=fenster(l.length>1?"Neue Katzen für dich!":"Eine neue Katze für dich!",`<p>Du hast ${S.gems} 💎. Das reicht für ${l.length>1?"eine dieser Katzen":"diese Katze"}:</p><div class="kneu"></div>${mehr>0?`<p>und ${mehr} weitere im Shop</p>`:""}<div class="reihe"><button class="kshop">🛍️ ${l.length>1?"Katzen ansehen":"Zur Katze"}</button></div>`);
+  const o=fenster(l.length>1?"Neue Katzen für dich!":"Eine neue Katze für dich!",`<p>Du hast ${S.gems} 💎 und ${goldText(S.gold)} ${GPF}. Das reicht für ${l.length>1?"eine dieser Katzen":"diese Katze"}:</p><div class="kneu"></div>${mehr>0?`<p>und ${mehr} weitere im Shop</p>`:""}<div class="reihe"><button class="kshop">🛍️ ${l.length>1?"Katzen ansehen":"Zur Katze"}</button></div>`);
   o.classList.add("katzenda");const z=o.querySelector(".zu"),box=o.querySelector(".kneu"),hin=w=>{ton([784,1047]);o.remove();zurKatze(w)};
-  for(const f of l.slice(0,3)){const b=document.createElement("button"),n=document.createElement("b"),p=document.createElement("small");n.textContent=f[1];p.textContent="💎 "+f[2];b.append(katzenBild(f[0],""),n,p);b.onclick=()=>hin(f[0]);box.append(b)}
+  for(const f of l.slice(0,3)){const b=document.createElement("button"),n=document.createElement("b"),p=document.createElement("small");n.textContent=f[1];p.innerHTML=preisHtml(f[2]);b.append(katzenBild(f[0],""),n,p);b.onclick=()=>hin(f[0]);box.append(b)}
   o.querySelector(".kshop").onclick=()=>hin(l[0][0]);z.textContent="Später";z.onclick=()=>{o.remove();danach?.()};o.querySelector(".kshop").focus();ton([523,659,784,1047]);return true;
 }
 /* Nach einem Sieg kommt die Meldung vor dem nächsten Level, sonst auf der Karte und unter Spielen */
@@ -3107,6 +3150,7 @@ const neuHilfe=$("neu").onclick;$("neu").onclick=()=>{if(!duell&&fehler<6&&!bese
 let gehtLos=0;const geheHilfe=gehe;gehe=function(i){gehtLos=performance.now();geheHilfe(i)};
 setInterval(()=>{
   if($("karte").hidden&&$("spielarten").hidden||document.hidden||besetzt()||performance.now()-gehtLos<2500||serieHeute()&&serieGezeigt!==heute())return;
+  if(goldStand()>0&&!S.erklaert.includes("gold")){erklaeren("gold");return}
   katzenMelden();
 },1200);
 </script>
@@ -3188,7 +3232,7 @@ const neuSteig=$("neu").onclick;$("neu").onclick=()=>{if(bonusNeu&&!duell&&modus
 </script>
 <script>/* rangliste.js, eingebaut */
 window.CAT_ONLINE={"projekt":"cat-rescue-27f73","key":"AIzaSyBAk-VeYp1Eq5fZsB5w3b1vigec0Eyhg3c"};
-window.CAT_APP={"code":10,"name":"1.9","neu":["🗺️ 90 neue Level in 15 neuen Welten, vom Vulkanland bis zum Katzenparadies, mit 30 neuen Bossen","🔥 Das Spiel wird nach und nach schwerer: weniger Herzen, Nebel, Wirbelwind und Eile","🎨 Gestalte dein Profil: Katze, Kostüm, Rahmen, Farbe und Titel. Alle sehen es in der Rangliste und im Duell","🎡 Das Glücksrad kommt einmal am Tag von selbst","🎮 Ist ein Bonusspiel frei, startest du es gleich nach dem Level"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
+window.CAT_APP={"code":11,"name":"1.10","neu":["🐾 Neue Währung Goldpfoten: Es gibt sie für neue Bosse, Events, volle Sterne und Tagesaufgaben","🔁 Wechselstube im Shop: Diamanten und Goldpfoten umtauschen","🔓 Profilbilder, Rahmen, Hintergründe und Titel müssen jetzt freigeschaltet werden, manche nur durch Events","🐱 Katzen, Kostüme und Möbel kosten mehr. Was du schon hast, bleibt dir"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
 /* Cat Rescue: Rangliste, Erfolgsvergleich, Spielstand-Sicherung, Online-Bestenliste.
    Eigenes Skript, wird NACH dem Spielskript geladen. Nutzt aus dem Spiel nur:
    S, ERF, FIGUREN, $, sichern, ansicht, zeigeKarte, #modi, #haus.
@@ -3268,13 +3312,23 @@ stil.textContent=`
 #liga .liga-wahl.liga-text{grid-template-columns:1fr 1fr}
 #liga .liga-wahl button{display:grid;justify-items:center;align-content:center;gap:4px;padding:10px 4px;font-size:.86rem;background:linear-gradient(#ffffff30,#ffffff14);box-shadow:0 3px 0 #0005,inset 0 2px 0 #fff3}
 #liga .liga-wahl button.an{outline:3px solid #ffe27a;background:linear-gradient(#ffe27a55,#ffffff20)}
-#liga .liga-wahl button:disabled{opacity:.62}
-#liga .liga-wahl small{font-weight:normal}
+#liga .liga-wahl .zu-kaufen .liga-ava{filter:brightness(.88)}
+#liga .liga-wahl .zu-kaufen small{color:#ffe27a;font-weight:bold}
+#liga .liga-wahl .probe{outline:3px dashed #8fe3ff}
+#liga .liga-kauf{min-height:58px;display:grid;place-items:center;text-align:center}
+#liga .liga-kauf p{margin:0}
+#liga .liga-kauf button{background:linear-gradient(#7ee06a,#2f9e44);box-shadow:0 4px 0 #1a6b2b,inset 0 2px 0 #fff6}
+.liga-gaben{display:flex;align-items:center;gap:12px;text-align:left}
+.liga-bild{position:relative}.liga-bild svg{position:relative}
+.liga-bild i{position:absolute;font-style:normal;font-size:calc(var(--g)*.25);line-height:1;left:4%;top:30%}
+.liga-bild i:nth-of-type(2){left:auto;right:4%;top:30%}.liga-bild i:nth-of-type(3){left:37%;top:1%}
+#liga .liga-wahl small{font-weight:normal;font-size:.72rem;max-width:100%;overflow-wrap:anywhere}
 #kopf #liga-ich{padding:0;border:0;background:none;border-radius:50%;box-shadow:none;flex:none}
 .spielt #kopf #liga-ich{display:none}
 @media (max-width:400px){body:not(.spielt) #kopf{gap:6px}body:not(.spielt) #kopf h1{font-size:1.22rem}#kopf #gems{padding-left:9px;padding-right:9px}#kopf #laut{padding-left:8px;padding-right:8px}}
 .liga-koepfe{display:flex;gap:9px;overflow-x:auto;padding:5px 3px 10px;margin:-4px 0 12px;scrollbar-width:thin}
 #liga-anmeldung .liga-koepfe button{flex:none;width:auto;padding:3px;border-radius:50%;background:none;box-shadow:none}
+.liga-koepfe p{margin:0;align-self:center;text-align:left;font-size:.95rem}
 .liga-koepfe [aria-pressed=true]{outline:4px solid #ffe27a}
 #liga summary{cursor:pointer;font-weight:bold;padding:10px 0}`;
 document.head.append(stil);
@@ -3290,19 +3344,36 @@ const sauber=t=>String(t??"").replace(/[\p{C}<>]/gu,"").replace(/\s+/g," ").trim
    Ältere Versionen schreiben dort nur den Katzennamen. Die Listen nur hinten verlängern, nie umsortieren. */
 const KATZEN=["","grau","schwarz","weiss","rosa","tiger","blau","gold","pablo","carlo","luna","mia","milow","strolch","lucy","schanz","stella"],
   KOSTUEME=["","schleife","schal","brille","party","zylinder","zauber","krone","stern","horn"];
-/* [Name, Aussehen, Abzeichen, Bedingung, Text dazu]; w sind die eigenen Werte aus ich() */
-const RAHMEN=[["Holz","#b9793f"],["Himmel","#6fd0ff"],["Rosa","#ff8fc4"],["Wiese","#7ddc6a"],
-  ["Silber","linear-gradient(135deg,#fff,#9fb0c2,#fff)","",w=>w.s>=30,"30 Sterne"],
-  ["Gold","linear-gradient(135deg,#fff3a8,#e5a00d,#fff3a8)","✨",w=>w.s>=90,"90 Sterne"],
-  ["Regenbogen","conic-gradient(#ff5d5d,#ffb13d,#fff04d,#5ee06b,#4db8ff,#b06bff,#ff5d5d)","🌈",w=>w.l>=40,"40 Level"],
-  ["Feuer","conic-gradient(#ffd23f,#ff5a1f,#ffd23f,#ff2d2d,#ffd23f)","🔥",w=>w.x>=5,"5 Duellsiege"],
-  ["Eis","conic-gradient(#fff,#8fdcff,#e8fbff,#4fb2f0,#fff)","❄️",w=>w.l>=80,"80 Level"],
-  ["Galaxie","conic-gradient(#2b1a6b,#b04dff,#1b2f8f,#ff6bd0,#2b1a6b)","🌌",w=>w.l>=120,"120 Level"],
-  ["Krone","linear-gradient(135deg,#ffe27a,#c97a00,#ffe27a)","👑",w=>w.s>=300,"300 Sterne"]];
-const FARBEN=[["Blau","#8fd3ff","#3b6fc0"],["Lila","#d9b3ff","#6a35c9"],["Rosa","#ffc2dd","#e0508f"],["Grün","#c2f5a8","#3a9a4a"],["Orange","#ffdf9e","#ef7f1a"],["Türkis","#b0fff0","#1a9c9c"],["Rot","#ffb3a8","#c42f3a"],["Nacht","#5b5fa8","#141640"]];
 const hatErf=e=>w=>w.e.split(",").includes(e);
-const TITEL=[["Katzenfreund"],["Rätselfuchs"],["Leseratte"],["Glückspilz"],["Baumretter",w=>w.l>=10,"10 Level"],["Weltenbummler",w=>w.l>=30,"30 Level"],["Wort-Genie",w=>w.l>=60,"60 Level"],["Katzenlegende",w=>w.l>=120,"120 Level"],
-  ["Sternenjäger",w=>w.s>=100,"100 Sterne"],["Duellheld",w=>w.x>=3,"3 Duellsiege"],["Duell-Champion",w=>w.x>=15,"15 Duellsiege"],["Boss-Bezwinger",hatErf("boss5"),"Boss-Erfolg"],["Mathe-Genie",hatErf("mathe100"),"100 Matheaufgaben"],["Quiz-Genie",hatErf("quiz100"),"100 Quizfragen"],["Sprücheklopfer",hatErf("spruch25"),"25 Sprichwörter"],["Treue Pfote",hatErf("treu"),"Login-Erfolg"]];
+/* Besondere Rahmen und Hintergründe je Event: [Eventname, Zeichen, Rahmenname, Rahmenfarben, Hintergrundname, hell, dunkel, Motive] */
+const EVENTGABEN=[
+  ["Silvester-Feuerwerk","🎆","Feuerwerk","#1b1f5e,#ffd23f,#ff4fa3,#4dd2ff,#1b1f5e","Silvesternacht","#4a3f9e","#0b0d33","🎆 🎇 ✨"],
+  ["Neujahrsglück","🍀","Glücksklee","#d9ff8a,#2f9e44,#ffe27a,#2f9e44,#d9ff8a","Kleefeld","#c9f7a0","#2c7d3a","🍀 🍀 🐞"],
+  ["Herzchen-Tage","💘","Herzchen","#ffd6e6,#ff3d7f,#fff,#ff3d7f,#ffd6e6","Herzhimmel","#ffd1e3","#e03a78","💖 💕 💗"],
+  ["Frühlingserwachen","🌷","Blütenkranz","#ffe0f0,#8ed26b,#ff9fcf,#8ed26b,#ffe0f0","Blumenwiese","#dff7b0","#5cb85c","🌷 🌸 🌼"],
+  ["Sommerfest","🍉","Melone","#2f9e44,#b8f09a,#ff5d6c,#b8f09a,#2f9e44","Strandtag","#fff0a8","#29b6d8","🌞 🍉 🌴"],
+  ["Grusel-Nächte","🎃","Kürbis","#ff8a1f,#2a1238,#ffb84d,#2a1238,#ff8a1f","Geisterwald","#8a5bc7","#1c0d2e","🎃 🦇 👻"],
+  ["Winterzauber","🎄","Tannengrün","#1d6b3a,#e2483d,#ffe27a,#e2483d,#1d6b3a","Schneenacht","#cfeaff","#2f5f9e","❄️ 🎁 ⭐"],
+  ["Fischwoche","🐟","Meereswelle","#e0fbff,#1c8fd1,#7fe3ff,#0d5fa8,#e0fbff","Aquarium","#9ff0ff","#0f6bb0","🐟 🐠 🫧"],
+  ["Sternschnuppen-Woche","🌟","Sternenstaub","#fff7c2,#6a5bd6,#ffe27a,#6a5bd6,#fff7c2","Sternenhimmel","#6f6bd9","#15164a","⭐ 🌟 🌠"],
+  ["Ballon-Woche","🎈","Ballonfahrt","#ff5d5d,#ffe27a,#4db8ff,#ff8fc4,#ff5d5d","Wolkenhimmel","#e8f7ff","#58a9ea","🎈 🎈 ☁️"],
+  ["Krümel-Woche","🍪","Keks","#f3cf95,#8a5427,#ffe0b0,#8a5427,#f3cf95","Backstube","#ffe6c2","#c98245","🍪 🧁 🍩"]];
+const medaille=n=>()=>(Array.isArray(S.medaillen)?S.medaillen:[]).some(m=>String(m).includes(n));
+/* Rahmen: [Name, Preis, Bedingung, Text dazu, Aussehen, Abzeichen]; w sind die eigenen Werte aus ich() */
+const RAHMEN=[["Holz",0,,,"#b9793f"],["Himmel",120,,,"#6fd0ff"],["Rosa",120,,,"#ff8fc4"],["Wiese",120,,,"#7ddc6a"],
+  ["Silber",300,w=>w.s>=30,"30 Sterne","linear-gradient(135deg,#fff,#9fb0c2,#fff)"],
+  ["Gold",600,w=>w.s>=90,"90 Sterne","linear-gradient(135deg,#fff3a8,#e5a00d,#fff3a8)","✨"],
+  ["Regenbogen",800,w=>w.l>=40,"40 Level","conic-gradient(#ff5d5d,#ffb13d,#fff04d,#5ee06b,#4db8ff,#b06bff,#ff5d5d)","🌈"],
+  ["Feuer",800,w=>w.x>=5,"5 Duellsiege","conic-gradient(#ffd23f,#ff5a1f,#ffd23f,#ff2d2d,#ffd23f)","🔥"],
+  ["Eis",{g:4},w=>w.l>=80,"80 Level","conic-gradient(#fff,#8fdcff,#e8fbff,#4fb2f0,#fff)","❄️"],
+  ["Galaxie",{g:6},w=>w.l>=120,"120 Level","conic-gradient(#2b1a6b,#b04dff,#1b2f8f,#ff6bd0,#2b1a6b)","🌌"],
+  ["Krone",{g:10},w=>w.s>=300,"300 Sterne","linear-gradient(135deg,#ffe27a,#c97a00,#ffe27a)","👑"],
+  ...EVENTGABEN.map(([n,z,r,f])=>[r,{g:5},medaille(n),z+" "+n,"conic-gradient("+f+")",z])];
+/* Hintergründe: [Name, Preis, Bedingung, Text dazu, hell, dunkel, Motive] */
+const FARBEN=[["Blau",0,,,"#8fd3ff","#3b6fc0"],["Lila",100,,,"#d9b3ff","#6a35c9"],["Rosa",100,,,"#ffc2dd","#e0508f"],["Grün",100,,,"#c2f5a8","#3a9a4a"],["Orange",100,,,"#ffdf9e","#ef7f1a"],["Türkis",100,,,"#b0fff0","#1a9c9c"],["Rot",100,,,"#ffb3a8","#c42f3a"],["Nacht",200,,,"#5b5fa8","#141640"],
+  ...EVENTGABEN.map(([n,z,,,b,c1,c2,m])=>[b,500,medaille(n),z+" "+n,c1,c2,m])];
+const TITEL=[["Katzenfreund",0],["Rätselfuchs",100],["Leseratte",100],["Glückspilz",100],["Baumretter",150,w=>w.l>=10,"10 Level"],["Weltenbummler",250,w=>w.l>=30,"30 Level"],["Wort-Genie",400,w=>w.l>=60,"60 Level"],["Katzenlegende",{g:5},w=>w.l>=120,"120 Level"],
+  ["Sternenjäger",300,w=>w.s>=100,"100 Sterne"],["Duellheld",200,w=>w.x>=3,"3 Duellsiege"],["Duell-Champion",{g:5},w=>w.x>=15,"15 Duellsiege"],["Boss-Bezwinger",250,hatErf("boss5"),"Boss-Erfolg"],["Mathe-Genie",300,hatErf("mathe100"),"100 Matheaufgaben"],["Quiz-Genie",300,hatErf("quiz100"),"100 Quizfragen"],["Sprücheklopfer",200,hatErf("spruch25"),"25 Sprichwörter"],["Treue Pfote",200,hatErf("treu"),"Login-Erfolg"]];
 const PROFIL=/^~[0-9a-z]{5}$/,an36=n=>Math.max(0,n).toString(36);
 function profilLesen(f){
   if(!PROFIL.test(f||""))return{k:KATZEN.includes(f)?f:"",r:0,c:0,t:0,h:""};
@@ -3314,10 +3385,11 @@ const profil=()=>({k:S.figur||"",h:S.hut||"",r:0,c:0,t:0,...(liga().profil||{})}
 function profilCode(){const p=profil();return"~"+an36(KATZEN.indexOf(p.k))+an36(p.r)+an36(p.c)+an36(p.t)+an36(KOSTUEME.indexOf(p.h))}
 const fSauber=f=>PROFIL.test(f||"")||KATZEN.includes(f)?f:"";
 function avatar(f,gr=40){
-  const p=typeof f==="string"?profilLesen(f):f,a=neu("span",null,"liga-ava"),b=neu("span",null,"liga-bild"),[,c1,c2]=FARBEN[p.c];
-  a.style.cssText=`--g:${gr}px;background:${RAHMEN[p.r][1]}`;b.style.background=`radial-gradient(circle at 50% 30%,${c1},${c2})`;
-  try{const k=katzenBild(p.k,p.h);k.setAttribute("aria-hidden","true");k.setAttribute("viewBox",p.h?"-32 -78 64 64":"-29 -67 58 58");b.append(k)}catch(e){b.textContent="🐱"}
-  a.append(b);if(RAHMEN[p.r][2]&&gr>=36)a.append(neu("em",RAHMEN[p.r][2]));return a;
+  const p=typeof f==="string"?profilLesen(f):f,a=neu("span",null,"liga-ava"),b=neu("span",null,"liga-bild"),[,,,,c1,c2,motive]=FARBEN[p.c],[,,,,rand,zeichen]=RAHMEN[p.r];
+  a.style.cssText=`--g:${gr}px;background:${rand}`;b.style.background=`radial-gradient(circle at 50% 30%,${c1},${c2})`;
+  if(motive)for(const z of motive.split(" "))b.append(neu("i",z));
+  try{const k=katzenBild(p.k,p.h);k.setAttribute("aria-hidden","true");k.setAttribute("viewBox",motive?"-37 -78 74 74":p.h?"-32 -78 64 64":"-29 -67 58 58");b.append(k)}catch(e){b.append("🐱")}
+  a.append(b);if(zeichen&&gr>=36)a.append(neu("em",zeichen));return a;
 }
 const titelVon=f=>TITEL[profilLesen(f).t][0];
 /* Karte mit Bild, Name und Titel */
@@ -3533,9 +3605,9 @@ function einfuegen(stand){
       if(!f)throw 0;const o=auspacken(f[1]);
       if(stand){
         if(!Array.isArray(o.sterne)||!Array.isArray(o.erf)||o.sterne.length>300)throw 0;
-        o.sterne=o.sterne.map(n=>zahl(n,3));o.gems=zahl(o.gems,9999999);o.erf=o.erf.map(String);if("zeiten" in o)o.zeiten=Array.isArray(o.zeiten)?o.zeiten.slice(0,300).map(n=>zahl(n,1295)):[];
+        o.sterne=o.sterne.map(n=>zahl(n,3));o.gems=zahl(o.gems,9999999);if("gold" in o)o.gold=zahl(o.gold,99999);if("goldwelt" in o&&!Array.isArray(o.goldwelt))delete o.goldwelt;o.erf=o.erf.map(String);if("zeiten" in o)o.zeiten=Array.isArray(o.zeiten)?o.zeiten.slice(0,300).map(n=>zahl(n,1295)):[];
         for(const k of["kauf","moebel","benutzt"])if(k in o&&!Array.isArray(o[k]))delete o[k];
-        if(o.liga){o.liga.freunde=(Array.isArray(o.liga.freunde)?o.liga.freunde:[]).map(pruefen).filter(Boolean);if(!/^[0-9a-f]{16}$/.test(o.liga.id))delete o.liga}
+        if(o.liga){if("frei" in o.liga&&!Array.isArray(o.liga.frei))delete o.liga.frei;o.liga.freunde=(Array.isArray(o.liga.freunde)?o.liga.freunde:[]).map(pruefen).filter(Boolean);if(!/^[0-9a-f]{16}$/.test(o.liga.id))delete o.liga}
         localStorage.setItem("hm",JSON.stringify(o));location.reload();return;
       }
       const p=pruefen(o),l=liga();if(!p)throw 0;
@@ -3590,35 +3662,60 @@ async function abgleich(sofort){
 function gegenueber(f1,n1,f2,n2){const g=neu("div",null,"liga-gegen");g.append(profilKarte(f1,n1),neu("strong","VS"),profilKarte(f2,n2));return g}
 
 /* ---------- Profil bearbeiten ---------- */
-let profilTeil="k";
+let profilTeil="k",probe=null;
+/* Gekauftes steht in liga().frei als "r5", "c2", "t3". Was schon vor dieser Regel gewählt war, bleibt frei. */
+function gekauft(){
+  const l=liga();if(!Array.isArray(l.frei)){const p=l.profil;l.frei=p?["k"+p.k,"h"+p.h,"r"+p.r,"c"+p.c,"t"+p.t]:[]}
+  return l.frei;
+}
+/* Alles zur Auswahl eines Reiters: {v, name, da: gehört mir, offen: darf ich kaufen, preis, wie} */
+function auswahl(teil,w){
+  const frei=gekauft(),kurz=t=>t.replace(/^\S+ /,"");
+  if(teil==="k")return FIGUREN.filter(f=>KATZEN.includes(f[0])).map(([v,n,preis,,wie])=>({v,name:kurz(n),da:!v||(S.kauf||[]).includes(n)||frei.includes("k"+v),offen:!wie,preis,wie:wie?"Login-Serie":"",kauf(){(S.kauf??=[]).push(n)}}));
+  if(teil==="h")return HUETE.filter(h=>KOSTUEME.includes(h[0])).map(([v,name,preis,,wie])=>({v,name,da:!v||(S.huete||[]).includes(v)||frei.includes("h"+v),offen:!wie,preis,wie:wie?"Login-Serie":"",kauf(){(S.huete??=[]).push(v)}}));
+  return{r:RAHMEN,c:FARBEN,t:TITEL}[teil].map(([name,preis,ok,wie],v)=>({v,name,da:!preis||frei.includes(teil+v),offen:!ok||ok(w),preis,wie,kauf(){frei.push(teil+v)}}));
+}
 function profilSeite(){
-  const l=liga(),p=profil(),w=ich();leer();box.append(neu("h2","🎨 Mein Profil"));
-  const oben=neu("div",null,"liga-gegen");oben.append(profilKarte(profilCode(),l.name||"Du",120));box.append(oben);
-  const setze=(k,v)=>{l.profil={...p,[k]:v};sichern();ton([660,880]);const y=scrollY;profilSeite();scrollTo(0,y);profilMelden()};
-  const TEILE={k:"Katze",h:"Kostüm",r:"Rahmen",c:"Farbe",t:"Titel"},tabs=neu("div",null,"liga-unter liga-fuenf");tabs.setAttribute("role","tablist");
-  for(const[k,n] of Object.entries(TEILE)){const b=knopf(n,()=>{profilTeil=k;profilSeite()});b.setAttribute("role","tab");b.setAttribute("aria-selected",k===profilTeil);tabs.append(b)}
-  const g=neu("div",null,"liga-wahl"+(profilTeil==="t"?" liga-text":""));
-  const feld=(v,name,bild,frei,wie)=>{const b=knopf(null,()=>setze(profilTeil,v),p[profilTeil]===v?"an":"");b.setAttribute("aria-pressed",p[profilTeil]===v);if(bild)b.append(bild);b.append(neu("span",(frei?"":"🔒 ")+name));if(!frei){b.disabled=true;b.append(neu("small",wie))}g.append(b)};
-  const mit=o=>avatar({...p,...o},64),name=t=>t.replace(/^\S+ /,"");
-  if(profilTeil==="k"){for(const[k,n,,,wie] of FIGUREN)if(KATZEN.includes(k))feld(k,name(n),mit({k}),!wie||S.kauf?.includes(n),"Login-Serie")}
-  else if(profilTeil==="h"){for(const[h,n,,,wie] of HUETE)if(KOSTUEME.includes(h))feld(h,n,mit({h}),!h||S.huete?.includes(h),wie?"Login-Serie":"im Shop")}
-  else if(profilTeil==="r")RAHMEN.forEach(([n,,,ok,wie],r)=>feld(r,n,mit({r}),!ok||ok(w),wie));
-  else if(profilTeil==="c")FARBEN.forEach(([n],c)=>feld(c,n,mit({c}),true));
-  else TITEL.forEach(([n,ok,wie],t)=>feld(t,n,null,!ok||ok(w),wie));
+  const l=liga(),p=profil(),w=ich(),liste=auswahl(profilTeil,w),y=scrollY;leer();box.append(neu("h2","🎨 Mein Profil"));
+  const x=probe!==null&&liste.find(o=>o.v===probe),schau=x?{...p,[profilTeil]:x.v}:p;
+  const oben=neu("div",null,"liga-gegen"),karte=neu("div",null,"liga-pk");karte.append(avatar(schau,120),neu("b",l.name||"Du"),neu("small",TITEL[schau.t][0]));oben.append(karte);box.append(oben);
+  const nimm=o=>{l.profil={...p,[profilTeil]:o.v};probe=null;sichern();profilSeite();profilMelden()};
+  const m=neu("div",null,"liga-kauf");m.setAttribute("aria-live","polite");
+  if(x){
+    if(!x.offen)m.append(neu("p","🔒 "+x.name+": "+(x.wie==="Login-Serie"?"Das gibt es nur in der Login-Serie.":(EVENTGABEN.some(e=>x.wie===e[1]+" "+e[0])?"Schaffe zuerst das Event „"+x.wie+"“, ":"Du brauchst zuerst: "+x.wie+", ")+"dann kostet es "+preisText(x.preis)+".")));
+    else if(!reicht(x.preis))m.append(neu("p","🔒 "+x.name+" kostet "+preisText(x.preis)+". Dir fehlen noch "+fehltText(x.preis)+"."),knopf("Zur Wechselstube",()=>{probe=null;laden();scrollTo(0,0);document.querySelector(".wechsel")?.scrollIntoView({block:"center"})}));
+    else m.append(knopf("🔓 "+x.name+" für "+preisText(x.preis)+" freischalten",()=>{if(x.da||!reicht(x.preis))return;zahle(x.preis);x.kauf();zeigGems();konfetti();ton([523,659,784,1047]);nimm(x)}));
+  }else m.append(neu("p","Tippe etwas an, um es anzuprobieren. Du hast "+S.gems+" 💎 und "+goldText(goldStand())+"."));
+  box.append(m);
+  const TEILE={k:"Katze",h:"Kostüm",r:"Rahmen",c:"Hintergrund",t:"Titel"},tabs=neu("div",null,"liga-unter liga-fuenf");tabs.setAttribute("role","tablist");
+  for(const[k,n] of Object.entries(TEILE)){const b=knopf(n,()=>{profilTeil=k;probe=null;profilSeite()});b.setAttribute("role","tab");b.setAttribute("aria-selected",k===profilTeil);tabs.append(b)}
+  const gitter=()=>neu("div",null,"liga-wahl"+(profilTeil==="t"?" liga-text":"")),g=gitter(),ev=gitter();
+  for(const o of liste){
+    const an=p[profilTeil]===o.v,b=knopf(null,()=>{if(o.da){ton([660,880]);nimm(o)}else{ton([440]);probe=o.v;profilSeite();scrollTo(0,0)}},(an?"an":"")+(o.da?"":" zu-kaufen")+(probe===o.v?" probe":""));
+    b.setAttribute("aria-pressed",an);if(profilTeil!=="t")b.append(avatar({...p,...(profilTeil==="c"?{r:0}:{}),[profilTeil]:o.v},64));
+    const pr=neu("small",o.da?(an?"✔ gewählt":"gehört dir"):"🔒 "+o.wie);if(!o.da&&o.offen)pr.innerHTML=preisHtml(o.preis);b.append(neu("span",o.name),pr);
+    (EVENTGABEN.some(e=>o.wie===e[1]+" "+e[0])?ev:g).append(b);
+  }
   const ein=neu("input");ein.maxLength=16;ein.value=l.name;ein.setAttribute("aria-label","Spielername");
-  ein.onchange=()=>{const n=sauber(ein.value);if(!n){ein.value=l.name;return}l.name=n;sichern();oben.querySelector("b").textContent=n;profilMelden()};
+  ein.onchange=()=>{const n=sauber(ein.value);if(!n){ein.value=l.name;return}l.name=n;sichern();l.name=n;oben.querySelector("b").textContent=n;profilMelden()};
   ein.onkeydown=e=>{if(e.key==="Enter")ein.blur()};
-  const r=neu("div",null,"liga-knoepfe");r.append(knopf("Fertig",()=>{ein.blur();zeige()}));
-  box.append(tabs,g,kasten("Dein Name",ein),neu("p","So sehen dich die anderen in der Rangliste und im Online-Duell."),r);
+  const r=neu("div",null,"liga-knoepfe");r.append(knopf("Fertig",()=>{ein.blur();probe=null;zeige()}));
+  box.append(tabs,g);if(ev.children.length)box.append(neu("h3","🎉 Nur durch Events"),neu("p","Schaffe das Event, dann kannst du beides freischalten. Gerade läuft: "+eventJetzt().bild+" "+eventJetzt().name+"."),ev);
+  box.append(kasten("Dein Name",ein),neu("p","So sehen dich die anderen in der Rangliste und im Online-Duell."),r);scrollTo(0,y);
 }
 /* Kopfbild neu malen und die Änderung gebündelt melden */
 let profilUhr;
 function profilMelden(){kopfbild();clearTimeout(profilUhr);profilUhr=setTimeout(()=>hochladen(true),2500)}
-const kopfKnopf=knopf(null,()=>{clearTimeout(timer);ende=true;ansicht("liga");scrollTo(0,0);liga().name?profilSeite():zeige()});
+const kopfKnopf=knopf(null,()=>{clearTimeout(timer);ende=true;ansicht("liga");probe=null;liga().name?profilSeite():zeige();scrollTo(0,0)});
 kopfKnopf.id="liga-ich";kopfKnopf.setAttribute("aria-label","Mein Profil");
 let kopfStand="";
 function kopfbild(){const c=profilCode();if(c===kopfStand)return;kopfStand=c;kopfKnopf.textContent="";kopfKnopf.append(avatar(c,38))}
-$("gems").before(kopfKnopf);
+$("gems").before(kopfKnopf);try{kopfbild()}catch(e){}
+if(typeof eventKnopf!=="undefined"){
+  const vorher=eventKnopf.onclick;eventKnopf.onclick=e=>{vorher.call(eventKnopf,e);const g=EVENTGABEN.find(g=>g[0]===eventJetzt().name),z=document.querySelector("#rad .reihe");if(!g||!z)return;
+    const r=neu("div",null,"liga-gaben"),p=profil();r.append(avatar({...p,r:RAHMEN.findIndex(x=>x[0]===g[2]),c:FARBEN.findIndex(x=>x[0]===g[4])},84),neu("p","Außerdem kannst du dann den Rahmen „"+g[2]+"“ und den Hintergrund „"+g[4]+"“ für dein Profil freischalten."));z.before(r)};
+  const alt=geschafft;geschafft=function(){const n=S.medaillen?.length||0;alt();const g=EVENTGABEN.find(g=>g[0]===eventJetzt().name);if((S.medaillen?.length||0)>n&&g)window.meldung?.("🎨 Neu für dein Profil: Rahmen „"+g[2]+"“ und Hintergrund „"+g[4]+"“")};
+}
 
 /* ---------- Online-Duell ----------
    Beide lösen dieselben 3 Wörter im eigenen Tempo. Mehr gerettete Katzen gewinnt, bei Gleichstand die kürzere Zeit.
@@ -3829,8 +3926,9 @@ function anmelden(){
   const l=liga(),o=neu("div");o.id="liga-anmeldung";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Anmelden");
   const k=neu("form"),ein=neu("input"),los=neu("button","Los geht’s! 🐾");
   const wahl=neu("div",null,"liga-koepfe");wahl.setAttribute("role","group");wahl.setAttribute("aria-label","Profilbild wählen");let bild=null;
-  for(const[k,n,,,wie] of FIGUREN)if(KATZEN.includes(k)&&!wie){const b=neu("button");b.type="button";b.setAttribute("aria-label",n.replace(/^\S+ /,""));b.append(avatar({k,h:"",r:0,c:0,t:0},58));
+  for(const[k,n,,,wie] of FIGUREN)if(KATZEN.includes(k)&&!wie&&(!k||S.kauf?.includes(n))){const b=neu("button");b.type="button";b.setAttribute("aria-label",n.replace(/^\S+ /,""));b.append(avatar({k,h:"",r:0,c:0,t:0},58));
     b.onclick=()=>{bild=k;for(const x of wahl.children)x.setAttribute("aria-pressed",x===b);ton([660])};wahl.append(b)}
+  if(wahl.children.length<2)wahl.replaceChildren(avatar(profil(),72),neu("p","Dein Profilbild. Neue Katzen, Rahmen und Hintergründe schaltest du im Spiel frei."));
   ein.maxLength=16;ein.value=l.name;ein.placeholder="Dein Spielername";ein.autocomplete="off";ein.setAttribute("aria-label","Dein Spielername");
   k.append(neu("i","🐱"),neu("h2","Willkommen bei Cat Rescue!"),neu("p","Wie heißt du? Mit Namen und Bild stehst du in der Bestenliste."),ein,wahl,los,
     neu("small","Alle Mitspieler sehen dein Profil, deine Punkte und Erfolge. Nimm am besten einen Spitznamen. Unter Rangliste kannst du den Eintrag jederzeit löschen."));

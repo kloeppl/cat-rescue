@@ -1,12 +1,11 @@
 {
-  "code": 10,
-  "name": "1.9",
+  "code": 11,
+  "name": "1.10",
   "neu": [
-    "🗺️ 90 neue Level in 15 neuen Welten, vom Vulkanland bis zum Katzenparadies, mit 30 neuen Bossen",
-    "🔥 Das Spiel wird nach und nach schwerer: weniger Herzen, Nebel, Wirbelwind und Eile",
-    "🎨 Gestalte dein Profil: Katze, Kostüm, Rahmen, Farbe und Titel. Alle sehen es in der Rangliste und im Duell",
-    "🎡 Das Glücksrad kommt einmal am Tag von selbst",
-    "🎮 Ist ein Bonusspiel frei, startest du es gleich nach dem Level"
+    "🐾 Neue Währung Goldpfoten: Es gibt sie für neue Bosse, Events, volle Sterne und Tagesaufgaben",
+    "🔁 Wechselstube im Shop: Diamanten und Goldpfoten umtauschen",
+    "🔓 Profilbilder, Rahmen, Hintergründe und Titel müssen jetzt freigeschaltet werden, manche nur durch Events",
+    "🐱 Katzen, Kostüme und Möbel kosten mehr. Was du schon hast, bleibt dir"
   ],
   "web": "https://kloeppl.github.io/cat-rescue/",
   "apk": "https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk",
