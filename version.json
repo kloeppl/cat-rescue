@@ -1,7 +1,11 @@
 {
-  "code": 26,
-  "name": "1.24",
+  "code": 27,
+  "name": "1.25",
   "neu": [
+    "🐈 Wähle deine Katze direkt auf der Levelkarte und auf dem Mond, links neben Start",
+    "🛍️ Im Dorf stehen neue Häuser: Laden, Kuschelnest, Spielezelt und Ruhmeshalle. Mit 📍 läuft deine Katze gleich hin",
+    "🐾 Pfotenspuren sind jetzt leichter: kurze Wege, mehr Zeit zum Merken. Richtig knifflig wird es erst nach Level 100",
+    "🏘️ Dorf, Levelkarte und Level füllen jetzt den ganzen Bildschirm",
     "🏆 Rangliste: Level und Sterne jetzt auch getrennt nach Erde und Mond",
     "🎁 Belohnungen für Erfolge und volle Albumseiten holst du dir jetzt in der Sammlung ab",
     "🧺 Ein Nest für Kitten kostet jetzt mehr, je seltener die Eltern sind, und beide brauchen Katzenlevel 3",
@@ -13,8 +17,7 @@
     "🌙 Was dich auf dem Mond erwartet, erfährst du erst dort",
     "📱 Für iPhone und iPad: Das Spiel lässt sich aus Safari auf den Home-Bildschirm legen und startet dann wie eine App",
     "🏆 Mondlevel und Mondsterne zählen jetzt in der Rangliste mit",
-    "🌙 Warst du auf dem Mond? Dann gehört dir der Mond-Rahmen fürs Profil. Du kannst ihn wählen, musst aber nicht",
-    "⏳ Was für heute erledigt ist, wird grau und zeigt, wann es wieder geht"
+    "🌙 Warst du auf dem Mond? Dann gehört dir der Mond-Rahmen fürs Profil. Du kannst ihn wählen, musst aber nicht"
   ],
   "web": "https://kloeppl.github.io/cat-rescue/",
   "apk": "https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk",

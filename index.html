@@ -870,6 +870,61 @@ body:has(.mondspiel) #njfeuer{display:none}
 .weltgruss>.wkasten{position:relative;z-index:2;opacity:0;transform:translateY(40px)}.weltgruss.offen>.wkasten{opacity:1;transform:none;transition:.5s 1.3s}.wgratul{display:block;text-align:center;font-weight:bold;letter-spacing:.02em}.wlos{display:block;width:100%;border:0;border-radius:16px;padding:14px;font-weight:bold;font-size:1.1rem;color:#432100;background:linear-gradient(#ffc93d,#e58a10);box-shadow:0 5px 0 #8f5200,inset 0 2px 0 #fff9}#rad.weltgruss .zu{margin-top:12px;color:#fff;background:#ffffff2b;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.weltgruss *{transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
+<style>
+/* ===== Großes Bild: Dorf, Levelkarte und Level füllen den ganzen Bildschirm, alles andere liegt darüber =====
+   --oben und --unten setzt gross.js: so viel verdecken Kopfzeile und Knöpfe */
+.dorf3 #insel{position:fixed;inset:0;z-index:0;height:auto;margin:0;border-radius:0;box-shadow:none}
+.dorf3 #kopf,.dorf3 .reiter,.dorf3 .strasse{position:relative;z-index:2}
+.dorf3 #insel::after{content:"";position:absolute;inset:0 0 auto;height:calc(var(--oben,180px) + 30px);background:linear-gradient(#173a78d9,#173a7800);pointer-events:none}
+.dorf3 .strasse{width:max-content;margin:8px auto 0;padding:0 14px;min-height:34px;border-radius:99px;background:#0a1c4099;text-shadow:0 1px 2px #000}.dorf3 .strasse:empty{display:none}
+.dorf3 .dorfheute{top:calc(var(--oben,180px) + 8px)}.dorf3 .zoom3{top:calc(var(--oben,180px) + 8px)}.dorf3 #inselinfo{bottom:calc(var(--unten,70px) + 10px);z-index:1}
+@media (max-width:899px) and (min-height:560px){
+body[data-v=karte] #karte{animation:none}
+body[data-v=karte] #kopf,body[data-v=karte] #karte>*{position:relative;z-index:2}
+body[data-v=karte] #karte{display:flex;flex-direction:column;gap:7px}body[data-v=karte] #karte[hidden]{display:none}
+body[data-v=karte] #karte>#rahmen{position:fixed;z-index:0;inset:0;height:auto;min-height:0;border:0;border-radius:0;box-shadow:none;box-sizing:border-box;padding:calc(var(--oben,210px) + 6px) 0 calc(var(--unten,150px) + 6px);scrollbar-width:none;background:linear-gradient(#9cc8ff,#dcecff 50%,#4f9a4a 50%)}
+#rahmen::-webkit-scrollbar{display:none}
+body[data-v=karte] main::before{content:"";position:fixed;z-index:1;inset:0 0 auto;height:calc(var(--oben,210px) + 26px);background:linear-gradient(#173a78f2 45%,#173a7800);pointer-events:none}
+body[data-v=karte] #karte>#startzeile{position:fixed;left:10px;right:10px;bottom:calc(var(--leiste,68px) + 12px);margin:0}
+body[data-v=karte] #karte #startzeile button{padding:6px 11px}
+/* Rangliste, Duell, Einladen und Event in einer Reihe */
+.kurzreihe{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.kurzreihe>#start-online{display:contents}
+.kurzreihe #start-online button,.kurzreihe #event{position:relative;display:block;width:auto;min-width:0;min-height:50px;margin:0;padding:4px 2px 5px;border:0;border-radius:14px;font-size:.74rem;line-height:1.15;text-align:center;white-space:nowrap;overflow:hidden}
+.kurzreihe #start-online span,.kurzreihe #event>span{display:block;font-size:1.3rem;line-height:1.2;animation:none}
+.kurzreihe #event{box-shadow:0 5px 0 #3a1470,inset 0 2px 0 #fff6}.kurzreihe #event div{display:none}.kurzreihe #event::after{content:attr(data-n)}
+/* Level */
+.spielt main{padding-top:calc(6px + env(safe-area-inset-top,0px)*0)}
+.spielt #kopf{position:relative;z-index:3}
+.spielt #spiel{position:fixed;inset:0;margin:0;min-height:0;animation:none}
+.spielt #buehne{border-radius:0}.spielt #buehne::after{display:none}
+.spielt #pult{padding-bottom:calc(9px + env(safe-area-inset-bottom,0px))}
+.spielt #buehne #titel{top:calc(var(--oben,56px) + 6px)}.spielt #buehne #leben{top:calc(var(--oben,56px) + 40px)}.spielt #buehne #blitz{top:calc(var(--oben,56px) + 59px)}.spielt #buehne #combo{top:calc(var(--oben,56px) + 63px)}.spielt #buehne #boss{top:calc(var(--oben,56px) + 6px)}
+}
+.spielt #laut,.dorf3 #laut{background:#0a1c4099}.kurzreihe #start-online button{letter-spacing:-.01em}
+#dorfback{position:fixed;z-index:9;left:50%;bottom:calc(var(--leiste,68px) + 12px);transform:translateX(-50%);min-height:46px;padding:8px 20px;border:2px solid #fff;border-radius:99px;font-weight:bold;white-space:nowrap;color:#fff;background:linear-gradient(#5fd07a,#1f8a45);box-shadow:0 5px 12px #0007}#dorfback[hidden]{display:none}
+.ortwahl{display:grid;gap:9px;margin:12px 0 4px}.ortwahl button{min-height:56px;padding:8px 14px;border:0;border-radius:16px;text-align:left;color:#fff;background:#ffffff24;box-shadow:inset 0 0 0 1.5px #ffffff50}.ortwahl b,.ortwahl small{display:block}.ortwahl b{font-size:1.08rem}.ortwahl small{opacity:.9;font-size:.86rem}
+</style>
+<style>
+/* Katze direkt bei den Leveln wählen */
+#startzeile{grid-template-columns:62px 1.35fr 1fr}
+#startzeile button.katzeknopf,.katzeknopf{position:relative;display:block;width:62px;min-height:54px;padding:2px 2px 4px;border:0;border-radius:17px;text-align:center;color:#4a2d10;background:linear-gradient(#ffe9a8,#ffb83f);box-shadow:0 5px 0 #a8660f,inset 0 3px 0 #fff8;overflow:visible}
+body[data-v=karte] #karte #startzeile button.katzeknopf{padding:2px 2px 4px}
+.katzeknopf svg{display:block;width:46px;height:42px;margin:0 auto -3px;pointer-events:none}
+.katzeknopf small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.72rem!important;font-weight:bold!important;line-height:1.1}
+.katzeknopf::after{content:"⇄";position:absolute;right:-4px;top:-6px;width:21px;height:21px;border-radius:50%;background:#23407f;color:#fff;font-size:.85rem;line-height:21px;font-weight:bold}
+.mondzeile{display:grid;grid-template-columns:62px 1fr;gap:9px}.mondzeile #mondweiter{min-width:0;margin:0;width:auto}
+.katzenreihe{display:grid;gap:9px;margin:12px 0 4px}
+.katzenreihe button{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;padding:8px 12px;border:0;border-radius:16px;text-align:left;color:#fff;background:#ffffff1f;box-shadow:inset 0 0 0 1.5px #ffffff45}
+.katzenreihe button[aria-pressed=true]{background:#3fb53a66;box-shadow:inset 0 0 0 3px #a6f57a}
+.katzenreihe svg{width:72px;height:72px}.katzenreihe b{display:block;font-size:1.08rem}.katzenreihe small{display:block;font-size:.84rem}.katzenreihe p{margin:3px 0 0;font-size:.82rem;line-height:1.25;text-align:left}.katzenreihe p b{display:inline;font-size:inherit}.katzenreihe p b::after{content:" "}
+.katzenwahl .radkasten>.reihe{position:sticky;bottom:-16px;margin:10px -16px -16px;padding:10px 16px 16px;background:#261a63}
+@media (max-width:599px){
+#startzeile{grid-template-columns:62px 1fr 78px}
+body[data-v=karte] #karte #startzeile #thema{display:block;padding:4px 4px 5px;text-align:center}
+#thema span{display:block;font-size:1.5rem;line-height:1.25}#thema small{display:none}
+#startzeile #thema b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.72rem!important;letter-spacing:-.02em}
+}
+</style>
 </head>
 <body>
 <main>
@@ -2478,7 +2533,7 @@ function katzendorf(){
   const belegen=()=>{strasse=Math.min(strasse,strassen()-1);const l=nachbarn.slice(strasse*(PLAETZE-1),(strasse+1)*(PLAETZE-1));reihe=[ich(),...Array.from({length:PLAETZE-1},(_,i)=>l[i]||null)];
     leiste.textContent="";const n=strassen(),w=d=>()=>{ton([660]);strasse=(strasse+d+n)%n;belegen();dorfHaus=0;if(drei)drei.neu();else hinstellen(0)};const t=document.createElement("b");t.textContent=["Schnurrgasse","Pfotenweg","Samtstraße","Wollknäuelallee","Fischgasse","Mondscheinweg","Kratzbaumplatz","Milchstraße"][strasse%8]+(n>1?" · "+(strasse+1)+" von "+n:"");
     if(n>1)leiste.append(knopfDorf("‹",w(-1)),t,knopfDorf("›",w(1)));else leiste.append(t)};
-  const begruessen=()=>sag("Willkommen im Katzendorf",nachbarn.length?"Tippe ein Haus an, dann läuft deine Katze hin und geht hinein."+(drei?" Ziehen steuert sie selbst, zwei Finger zoomen.":" Ziehen dreht das Dorf."):"Hier wohnen bald deine Mitspieler. Tippe dein Haus an!");
+  const begruessen=()=>sag("Willkommen im Katzendorf",nachbarn.length?"Tippe ein Haus an, dann läuft deine Katze hin und geht hinein."+(drei?" Ziehen steuert sie selbst, zwei Finger zoomen. 📍 bringt dich zu Laden, Nest, Zelt und Halle.":" Ziehen dreht das Dorf."):"Hier wohnen bald deine Mitspieler. Tippe dein Haus an!");
   /* Die eigene Katze: Ort auf dem Boden, Wegpunkte und was am Ziel passiert */
   const TUER=113,RING=78,du={x:0,z:0,weg:[],ziel:null,rein:0,tempo:1,links:false,hop:0},auf={platz:-1,q:0},cam={q:1.5,x:0,y:0,ziel:null};let blende=1;
   const ort=(a,r)=>({x:r*Math.sin(a),z:r*Math.cos(a)});
@@ -2498,7 +2553,7 @@ function katzendorf(){
     laufen(a,x?TUER:100,()=>{if(!x){du.hop=1;miau(600);return}auf.platz=i;du.rein=.01;du.hin=ort(a,TUER+8);dorfHaus=i;ton([392,523]);if(!x.ich)x.freut=1.5});
   }
   let dreh=0,schwung=0,zieht=null,weg=0,alt=performance.now(),br=0,ho=0,s=1,cx=0,cy=0,teile=[],treffer=[],geladen=S.kiste!==heute();
-  belegen();begruessen();if(!reihe[dorfHaus])dorfHaus=0;hinstellen(dorfHaus);
+  belegen();begruessen();if(!reihe[dorfHaus]&&dorfHaus<8)dorfHaus=0;hinstellen(dorfHaus>7?0:dorfHaus);
   neueWelt(0,2);nacht=nachtZeit();const wald=[];zufall=777;for(let i=0;i<46;i++){const a=zuf()*6.283,r=i<14?44+zuf()*22:150+zuf()*60;wald.push({a,r,art:i<14?["blume","gras"][i%2]:["blume","gras","busch","blume","pilz","gras"][i%6],q:.75+zuf()*.5,f:["#ff6fae","#ffd23f","#ffffff","#b98cff"][i%4],p:zuf()*6})}
   const katzen=FIGUREN.filter(f=>(!f[0]||S.kauf?.includes(f[1]))&&f[0]!==(S.figur||"")).slice(0,6).map((f,i)=>({f:f[0],n:f[1].split(" ")[1],a:i*1.7,r:40+i*11%26,za:i*1.7,zr:50,warte:i*.8,hop:0,herz:0,links:false}));
   const P=(a,r,h=0)=>{const x=r*Math.sin(a+dreh),z=r*Math.cos(a+dreh);return{x:cx+x*s*(1+z*.0012),y:cy+(z*.56-h)*s,z,f:(1+z*.0022)*s}};
@@ -2579,7 +2634,8 @@ function katzendorf(){
   box.stand=()=>({treffer,antippen,reihe,du,cam,drehe:x=>dreh=x});
   /* Mit WebGL übernimmt das 3D-Dorf, sonst bleibt diese gezeichnete Ansicht */
   drei=typeof dorf3d==="function"?dorf3d({box,info,reihe:()=>reihe,sag,geladen:()=>geladen,kiste:kisteAuf}):null;
-  if(drei){box.stand=drei.stand;drei.sagen("Willkommen im Katzendorf","Oben siehst du, was es heute zu tun gibt. Tippe irgendwohin, dann läuft deine Katze los.",9)}else requestAnimationFrame(bild);
+  if(!drei&&typeof ortWahl==="function"){/* ohne 3D: die besonderen Orte über den Knopf 📍 */const z=document.createElement("div"),b=knopfDorf("📍",()=>{const o=orteHeute3();ortWahl(o,i=>{inselLauf++;ortBetreten(o[i])})});z.className="zoom3";b.setAttribute("aria-label","Wohin möchtest du?");z.append(b);box.append(z)}
+  if(drei){box.stand=drei.stand;drei.sagen("Willkommen im Katzendorf","Oben siehst du, was es heute zu tun gibt. Tippe irgendwohin, dann läuft deine Katze los. 📍 bringt dich in den Laden, zum Nest und mehr.",9)}else requestAnimationFrame(bild);
   /* Mitspieler kommen aus der Rangliste, wenn sie eingebaut ist */
   window.dorfNachbarn?.().then(l=>{if(nr!==inselLauf||!box.isConnected)return;const leer=!nachbarn.length;const gleich=JSON.stringify(nachbarn)===JSON.stringify(l);nachbarn=l;belegen();if(!gleich)drei?.dazu();if(leer&&!drei)begruessen();const post=()=>setTimeout(()=>{if(nr!==inselLauf||!box.isConnected)return;if(document.getElementById("rad"))post();else gabenAuspacken()},1500);post()}).catch(()=>{});
 }
@@ -6740,7 +6796,7 @@ function boden3(J){
     g.fillStyle=J.gras;g.fillRect(0,0,B*P,H*P);g.fillStyle=J.gras2;for(let y=0,i=0;y<H*P;y+=26,i++)for(let x=i%2*17;x<B*P;x+=34){g.globalAlpha=.35+z()*.3;g.beginPath();g.moveTo(x,y);g.lineTo(x+9,y);g.lineTo(x+4.500,y+8);g.fill()}g.globalAlpha=1;
     /* weiche helle und dunkle Flecken */
     for(let i=0;i<60;i++){const x=z()*B*P,y=z()*H*P,r=60+z()*150,v=g.createRadialGradient(x,y,0,x,y,r);v.addColorStop(0,(i%2?"#ffffff":J.gras2)+"40");v.addColorStop(1,"#ffffff00");g.fillStyle=v;g.fillRect(x-r,y-r,2*r,2*r)}
-    const wege=()=>{g.beginPath();for(const l of[[[-23,-5.6],[23,-5.6]],[[-23,13.4],[23,13.4]],[[0,-5.6],[0,30]],[[-11.500,29.6],[11.500,29.6]]]){g.moveTo(X(l[0][0]),Z(l[0][1]));g.lineTo(X(l[1][0]),Z(l[1][1]))}for(const[x,y]of PLATZ3){g.moveTo(X(x),Z(y+2.4));g.lineTo(X(x),Z(y<0?-5.6:y<20?13.4:29.6))}g.stroke()};
+    const wege=()=>{g.beginPath();for(const l of[[[-23,-5.6],[23,-5.6]],[[-23,13.4],[23,13.4]],[[0,-5.6],[0,30]],[[-11.500,29.6],[11.500,29.6]],...ORTWEGE3.slice(0,mondOffen()?undefined:-2)]){g.moveTo(X(l[0][0]),Z(l[0][1]));g.lineTo(X(l[1][0]),Z(l[1][1]))}for(const[x,y]of PLATZ3){g.moveTo(X(x),Z(y+2.4));g.lineTo(X(x),Z(y<0?-5.6:y<20?13.4:29.6))}g.stroke()};
     g.lineCap=g.lineJoin="round";g.strokeStyle=mix(J.weg,"#8a6a3a",.35);g.lineWidth=3.25*P;wege();g.strokeStyle=J.weg;g.lineWidth=2.75*P;wege();
     for(let i=0;i<900;i++){g.fillStyle=i%2?"#ffffff40":"#8a6a3a2a";const w=[[-23+z()*46,-5.6+z()*2-1],[-23+z()*46,13.4+z()*2-1],[z()*2-1,-5+z()*34]][i%3];g.beginPath();g.ellipse(X(w[0]),Z(w[1]),2+z()*3,1.500+z()*2,0,0,7);g.fill()}
     /* Dorfplatz */
@@ -6782,9 +6838,40 @@ function emo3(z,gr=1,blase){
 /* ---- Alles Feste im Dorf ---- Wird nur neu gebaut, wenn sich Jahreszeit, Tageszeit oder Fortschritt ändert.
    So öffnet sich das Dorf nach einem Besuch sofort wieder */
 let UMG3=null;
+/* ---- Besondere Orte ---- Häuser, die zu anderen Seiten des Spiels führen. Neuer Ort: Zeile hier, Aussehen in ort3, Weg in ORTWEGE3 */
+const ORTE3=[
+  {id:"laden",x:-14.5,z:-1.2,r:3.6,name:"🛍️ Laden",text:"Katzen und Kostüme aussuchen.",los:()=>laden()},
+  {id:"nest",x:11,z:-1.4,r:3.2,name:"🧺 Kuschelnest",text:"Katzenpaare, Nachwuchs und alle Steckbriefe.",los:()=>familie()},
+  {id:"zelt",x:22.5,z:21.5,r:4.6,name:"🎪 Spielezelt",text:"Bonusspiele, Glücksrad und Tagesrätsel.",los:()=>document.querySelector('#leiste [data-v="spielarten"]').click()},
+  {id:"halle",x:-22.5,z:21.5,r:4.8,name:"🏆 Ruhmeshalle",text:"Ranglisten und Duelle.",los:()=>{const b=document.querySelector(".liga-rang");b?b.click():erfolge()}},
+  {id:"rakete",x:21,z:-1.7,r:2.2,name:"🚀 Zum Mond",text:"Einsteigen und losfliegen!",wenn:()=>mondOffen(),los:()=>mondKarte()}];
+function ortWahl(orte,dann){ton([660]);const w=fenster("Wohin?",`<div class="ortwahl">${orte.map((o,i)=>`<button data-o="${i}"><b>${o.name}</b><small>${o.text}</small></button>`).join("")}</div>`);w.querySelector(".zu").textContent="Hier bleiben";w.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{w.remove();dann(+b.dataset.o)})}
+const orteHeute3=()=>ORTE3.filter(o=>!o.wenn||o.wenn());
+const ORTWEGE3=[[[-14.5,1.6],[-10.4,1.6]],[[-10.4,1.6],[-10.4,-5.6]],[[11,1.3],[6.9,1.3]],[[6.9,1.3],[6.9,-5.6]],[[22.5,25.6],[17,28]],[[17,28],[11.5,29.6]],[[-22.5,25.6],[-17,28]],[[-17,28],[-11.5,29.6]],[[21,.6],[18.2,.6]],[[18.2,.6],[18.2,-5.6]]];
+function ort3(id,n){
+  const T=DREI,g=new T.Group,b=bau3(),l=bau3(),hell=n?"#ffd97a":"#bfeaff",gold="#ffc93f";let br,ti,vorn,hoch,tb=1.3,th=2.1,tf="#8a4f2c",tx=0;
+  const herz=(x,y,z,s,f)=>{for(const q of[-1,1])b.kugel(.5*s,f,[x+q*.36*s,y+.22*s,z],[1,1,.55],14);b.kegel(.8*s,1.1*s,f,[x,y-.42*s,z],[Math.PI,0,0],[1,1,.45],20)};
+  if(id==="laden"){br=5.4;ti=3.2;vorn=1.6;hoch=4.7;tx=1.5;tf="#d2553f";b.kasten(5.4,3.1,3.2,"#ffe6c2",[0,1.55,0]);b.kasten(5.6,.4,3.4,"#c98d58",[0,.2,0]);b.kasten(5.8,.35,3.6,"#e2625a",[0,3.2,0]);b.kasten(4.4,1.05,.3,"#fff6e0",[0,3.85,1.35]);b.kasten(4.7,1.3,.2,"#e2625a",[0,3.85,1.25]);
+    for(let i=0;i<9;i++){b.kasten(.6,.1,1.5,i%2?"#ffffff":"#ff6f8f",[-2.4+i*.6,2.62,2.2],[.38,0,0],.04);b.kugel(.3,i%2?"#ffffff":"#ff6f8f",[-2.4+i*.6,2.34,2.88],[1,.6,.3],8)}
+    b.kasten(2.9,1.7,.14,"#fffaf0",[-1.05,1.5,1.62]);l.kasten(2.6,1.4,.1,hell,[-1.05,1.5,1.67],[0,0,0],.04);for(let i=0;i<4;i++){const x=-1.95+i*.6;b.kugel(.2,["#ff9fc4","#8fd0ff","#ffd84a","#9fe08a"][i],[x,1.1,1.78],[1,1.1,.5],10);b.kasten(.34,.34,.16,["#8fd0ff","#ffd84a","#c9a8ff","#ff8f6a"][i],[x,1.75,1.77],[0,0,0],.05)}
+    b.kasten(.8,.6,.7,"#b97b49",[3.05,.3,1.5]);for(let i=0;i<4;i++)b.kugel(.17,i%2?"#ff9f4a":"#e2483d",[2.85+(i%2)*.35,.68,1.35+(i>>1)*.3],[1,1,1],8);
+    for(let i=0;i<3;i++)b.kugel(.15,["#ff6f8f",gold,"#4f9fe8"][i],[-1.2+i*1.2,3.85,1.55],[1,1,.5],8)}
+  else if(id==="nest"){br=4.6;ti=4.4;vorn=2.15;hoch=6.3;tf="#e0608f";th=1.9;b.rohr(2.15,2.3,2.4,"#fff0e4",[0,1.2,0],[0,0,0],[1,1,1],28);b.rohr(2.36,2.42,.4,"#e7b277",[0,.2,0],[0,0,0],[1,1,1],28);b.kugel(2.75,"#ff9fc0",[0,2.35,0],[1,.72,1],26);b.ring(2.66,.2,"#ffffff",[0,2.42,0],[1.571,0,0]);b.rohr(.5,.6,.5,"#ffd0e0",[0,4.25,0]);herz(0,5.3,0,1.15,"#ff4f7f");
+    for(let i=0;i<9;i++){const w=i*.7;herz(Math.sin(w)*2.1,3.3+(i%2)*.35,Math.cos(w)*2.1,.24,i%2?"#ffffff":"#ff6f9f")}for(const q of[-1,1]){const x=q*1.35,z=1.72;l.rohr(.36,.36,.12,n?"#ffd97a":"#ffe3ee",[x,1.45,z],[1.571,0,-q*.66]);b.ring(.4,.08,"#e7b277",[x,1.45,z+.04],[0,q*.66,0])}
+    for(const q of[-1,1]){const x=q*2.5;b.rohr(.62,.45,.5,"#c98a4b",[x,.28,1.9]);b.kugel(.5,"#ffc2d8",[x,.52,1.9],[1,.35,1],10);for(const u of[-.2,.2])b.kegel(.12,.24,q>0?"#8d96a8":"#f0a860",[x+u,.84,1.9]);b.kugel(.27,q>0?"#a9b2c2":"#ffc98a",[x,.66,1.9],[1,.9,1],10)}}
+  else if(id==="zelt"){br=7;ti=6;vorn=3.02;hoch=7.6;tf="#3a2470";tb=1.5;th=2.3;for(let i=0;i<16;i++){const w=i/16*6.2832,f=i%2?"#fff6e6":"#e2483d";b.add(new T.CylinderGeometry(3.1,3.3,2.6,2,1,true,w,6.2832/16),f,[0,1.3,0]);b.add(new T.CylinderGeometry(.18,3.75,2.9,2,1,true,w,6.2832/16),i%2?"#fff6e6":"#4f6fe0",[0,4.05,0]);b.kugel(.36,i%2?"#fff6e6":"#4f6fe0",[Math.sin(w+.196)*3.65,2.55,Math.cos(w+.196)*3.65],[1,.75,1],8);l.kugel(.13,["#ffe27a","#7fe0ff","#ff9fc4"][i%3],[Math.sin(w)*3.5,2.95,Math.cos(w)*3.5],[1,1,1],6)}
+    b.rohr(.06,.06,1.7,"#8a5a34",[0,6.1,0]);b.kasten(1.1,.55,.06,gold,[.58,6.6,0],[0,0,.08],.03);for(const q of[-1,1]){b.kugel(.42,q>0?"#ffd84a":"#7fc8f0",[q*2.6,3.5,3.3],[1,1.2,1],12);b.rohr(.015,.015,2.8,"#ffffff",[q*2.6,1.8,3.3]);b.rohr(.5,.55,.6,q>0?"#4f9fe8":"#ff6f8f",[q*2.6,.3,3.3]);b.kugel(.3,"#fff",[q*2.6,.66,3.3],[1,.4,1],8)}}
+  else if(id==="halle"){br=7.2;ti=4.4;vorn=2.2;hoch=7.4;tf="#7a4a24";tb=1.5;th=2.4;const W="#f4ecdc";b.kasten(7.2,3.9,4.2,"#e9dcc2",[0,2.2,-.1]);for(let i=0;i<3;i++)b.kasten(7.8-i*.5,.2,1.3-i*.35,W,[0,.1+i*.02+i*.14,2.9-i*.2]);for(const x of[-3,-1.55,1.55,3]){b.rohr(.27,.32,3.5,W,[x,2.05,2.75],[0,0,0],[1,1,1],14);b.kasten(.85,.25,.85,W,[x,3.85,2.75]);b.kasten(.85,.25,.85,W,[x,.42,2.75])}b.kasten(7.7,.45,5.4,W,[0,4.2,.4]);giebel3(b,7.6,1.2,4.4,1.5,W);dach3(b,7.6,5.4,4.45,1.5,"#4f8fc4");
+    /* Pokal */b.rohr(.5,.6,.25,gold,[0,6.05,1.4]);b.rohr(.12,.2,.5,gold,[0,6.35,1.4]);b.kugel(.55,gold,[0,6.95,1.4],[1,.9,1],14);b.rohr(.62,.5,.35,"#ffe08a",[0,7.2,1.4]);for(const q of[-1,1])b.ring(.26,.07,gold,[q*.68,6.98,1.4]);
+    for(const q of[-1,1]){b.kasten(.95,2,.08,q>0?"#4f6fe0":"#e2483d",[q*2.28,2.6,2.08]);b.kugel(.24,gold,[q*2.28,2.8,2.14],[1,1,.4],10)}}
+  else{br=2.6;ti=2.6;vorn=1.05;hoch=6.6;tf="#4f9fe8";tb=.9;th=1.6;b.rohr(1,1.1,3.2,"#ffffff",[0,2,0],[0,0,0],[1,1,1],22);b.kegel(1,1.7,"#e2483d",[0,4.45,0],[0,0,0],[1,1,1],22);b.ring(1.02,.1,"#e2483d",[0,3.5,0],[1.571,0,0]);for(let i=0;i<4;i++){const w=i*1.571+.785;b.kasten(.2,1.5,1,"#e2483d",[Math.sin(w)*1.3,.9,Math.cos(w)*1.3],[.25,w,0])}b.rohr(.6,.8,.4,"#8a94a6",[0,.3,0]);l.rohr(.34,.34,.1,hell,[0,2.9,1],[1.571,0,0]);b.ring(.38,.09,"#8a94a6",[0,2.9,1.03]);b.rohr(1.7,1.8,.12,"#c3ccd8",[0,.06,0],[0,0,0],[1,1,1],26)}
+  b.kasten(tb+.32,th+.2,.16,"#fffaf0",[tx,(th+.18)/2,vorn+.02]);l.kasten(tb,th,.1,"#ffe3a0",[tx,th/2,vorn+.08],[0,0,0],.04);b.kasten(tb+.5,.08,.7,"#d2694a",[tx,.07,vorn+(id==="halle"?1.9:.7)]);
+  const angel=new T.Group,t=bau3();t.kasten(tb,th,.12,tf,[tb/2,th/2,0],[0,0,0],.06);t.kasten(tb*.6,th*.3,.06,mix(tf,"#ffffff",.35),[tb/2,th*.68,.06],[0,0,0],.04);t.kugel(.08,gold,[tb*.84,th*.46,.1],[1,1,1],8);{const m=t.netz();m.castShadow=false;angel.add(m)}angel.position.set(tx-tb/2,.02,vorn+.16);
+  g.add(b.netz(),new T.Mesh(l.geo(),LEUCHT3),angel);if(tx)g.children.forEach(m=>m.position.x-=tx);g.userData={angel,vorn:id==="halle"?3.2:vorn,br,ti,hoch,mx:-tx};return g;
+}
 function wegwerfen3(g){g.traverse(o=>{if(!o.isSprite)o.geometry?.dispose();if(o.material)for(const m of[].concat(o.material)){if(m.userData.bleibt)continue;if(m.map&&!Object.values(GESICHT3).includes(m.map)&&!Object.values(EMO3).includes(m.map))m.map.dispose();m.dispose()}});g.removeFromParent()}
 function umgebung3(J,jz,n){
-  const key=[jz,n,S.sterne.length,Math.min(60,S.gerettet||0)].join();if(UMG3?.key===key)return UMG3;if(UMG3)wegwerfen3(UMG3.fest);
+  const key=[jz,n,mondOffen(),S.sterne.length,Math.min(60,S.gerettet||0)].join();if(UMG3?.key===key)return UMG3;if(UMG3)wegwerfen3(UMG3.fest);
   const T=DREI,fest=new T.Group;
   const bo=new T.PlaneGeometry(130,110,50,44);bo.rotateX(-Math.PI/2);const bm=new T.Mesh(bo,stoff3({map:boden3(J)}));bm.position.z=-2;bm.receiveShadow=true;fest.add(bm);
   const eis=jz==="winter",wm=gebogen(new T.MeshBasicMaterial({color:n?"#3f7fc0":eis?"#b9e6f8":"#5fcdf2"})),wasser=new T.Mesh(new T.CircleGeometry(1,40),wm);wasser.rotation.x=-Math.PI/2;wasser.scale.set(TEICH3[2],TEICH3[3],1);wasser.position.set(TEICH3[0],.03,TEICH3[1]);fest.add(wasser);
@@ -6792,9 +6879,9 @@ function umgebung3(J,jz,n){
   /* Hindernisse: Kreise [x,z,r] und Kästen [x1,z1,x2,z2] */
   const kreise=[[BRUNNEN3[0],BRUNNEN3[1],1.5],[KISTE3[0],KISTE3[1],.8]];for(let i=-2;i<3;i++)kreise.push([TEICH3[0]+i*.95,TEICH3[1],2.5-Math.abs(i)*.4]);
   let zs=9973;const z=()=>(zs=zs*16807%2147483647)/2147483647,[gl,gt,gs,gr]=baumarten3(J),liste=[[],[],[],[]],busch=[];
-  const frei=(x,y,r)=>PLATZ3.every(([a,b])=>Math.abs(x-a)>8+r||y<b-5-r||y>b+7+r)&&Math.abs(x)>3+r&&Math.abs(y+5.6)>2.6+r&&Math.abs(y-13.4)>2.6+r&&Math.hypot(x,y-4)>7+r&&Math.hypot(x-TEICH3[0],y-TEICH3[1])>5+r&&Math.hypot(x-ERINNERN3[0],y-ERINNERN3[1])>6.5+r;
+  const frei=(x,y,r)=>PLATZ3.every(([a,b])=>Math.abs(x-a)>8+r||y<b-5-r||y>b+7+r)&&Math.abs(x)>3+r&&Math.abs(y+5.6)>2.6+r&&Math.abs(y-13.4)>2.6+r&&Math.hypot(x,y-4)>7+r&&Math.hypot(x-TEICH3[0],y-TEICH3[1])>5+r&&Math.hypot(x-ERINNERN3[0],y-ERINNERN3[1])>6.5+r&&ORTE3.every(o=>Math.abs(x-o.x)>o.r+r||y<o.z-3-r||y>o.z+11+r);
   /* Der Waldrand steht weit weg und ist einfacher gebaut */
-  for(let i=0;i<112;i++){const w=i/112*6.283,x=Math.sin(w)*(35+z()*8),y=8+Math.cos(w)*(29+z()*7);if(y<34)liste[i%3?3:1].push([x,y,1.1+z()*.5])}
+  for(let i=0;i<112;i++){const w=i/112*6.283,x=Math.sin(w)*(35+z()*8),y=8+Math.cos(w)*(29+z()*7);if(y<34&&!ORTE3.some(o=>Math.abs(x-o.x)<6&&y>o.z+2&&y<o.z+13))liste[i%3?3:1].push([x,y,1.1+z()*.5])}
   for(let i=0,v=0;i<20&&v<900;v++){const x=-28+z()*56,y=-15+z()*46;if(!frei(x,y,.6))continue;const a=i<9?i%2:2;if(a<2&&((y>-6&&y<3)||(y>13&&y<22)))continue;if(kreise.some(([p,q,r])=>Math.hypot(p-x,q-y)<r+1.6))continue;liste[a].push([x,y,a===2?1:.85+z()*.2]);kreise.push([x,y,a===2?.85:.7]);busch.push([x,y]);i++}
   const m4=new T.Matrix4,qu=new T.Quaternion,ac=new T.Vector3(0,1,0),viele=(g,l,f)=>{const m=new T.InstancedMesh(g,BUNT3,l.length);l.forEach(([x,y,s],k)=>{m.setMatrixAt(k,m4.compose(new T.Vector3(x,0,y),qu.setFromAxisAngle(ac,f?0:z()*6.28),new T.Vector3(s,s*(.95+z()*.15),s)))});m.frustumCulled=false;fest.add(m);return m};
   [gl,gt,gs,gr].forEach((g,i)=>{const m=viele(g,liste[i]);m.receiveShadow=i<3;m.castShadow=i<3});
@@ -6862,18 +6949,19 @@ function umgebung3(J,jz,n){
 /* ---- Die Szene ---- d: {box, info, reihe(), sag(titel,text,...), geladen(), kiste()} */
 function dorf3d(d){
   const R=maler3();if(!R)return null;stoffe3();
-  const T=DREI,box=d.box,n=nacht,jz=jahr3(),J=JAHR3[jz],nr=inselLauf,szene=new T.Scene,kam=new T.PerspectiveCamera(40,1,.5,220),el=R.domElement;box.querySelector("canvas").replaceWith(el);el.style.touchAction="none";document.body.classList.add("dorf3");
+  const T=DREI,box=d.box,n=nacht,jz=jahr3(),J=JAHR3[jz],nr=inselLauf,szene=new T.Scene,kam=new T.PerspectiveCamera(40,1,.5,220),el=R.domElement;box.querySelector("canvas").replaceWith(el);el.style.touchAction="none";document.body.classList.add("dorf3");document.body.dataset.dorfnr=nr;
   const himmel=n?"#2b2f6b":jz==="winter"?"#cfe4f5":"#a9e0ff";szene.background=flaeche3(8,256,g=>{const v=g.createLinearGradient(0,0,0,256);v.addColorStop(0,n?"#10143c":jz==="winter"?"#8fbfe6":"#58b8f5");v.addColorStop(.55,himmel);v.addColorStop(1,n?"#6a4a8a":"#fff1dc");g.fillStyle=v;g.fillRect(0,0,8,256)});szene.fog=new T.Fog(himmel,34,78);
   const hl=new T.HemisphereLight(n?"#8f9cff":"#ffffff",n?"#3a4a6a":jz==="winter"?"#c9c6e0":"#b8d890",n?1.6:jz==="winter"?1.65:2),so=new T.DirectionalLight(n?"#b8c4ff":"#ffeccb",n?1.1:jz==="winter"?1.75:2.1);
   /* Nichts, was Schatten wirft, bewegt sich: Der Schatten wird nur einmal gemalt. Katzen haben einen weichen Fleck */
   so.castShadow=true;so.shadow.mapSize.set(2048,2048);Object.assign(so.shadow.camera,{left:-38,right:38,top:38,bottom:-38,near:1,far:110});so.shadow.bias=-.0008;so.shadow.normalBias=.06;so.shadow.autoUpdate=false;so.position.set(-22,48,24);so.target.position.set(0,0,6);szene.add(hl,so,so.target);
   const{fest,kreise,busch,kiste,deckel,erinnern,frei,ANGEL,eis}=umgebung3(J,jz,n);let kaesten=[];szene.add(fest);
   /* ---- Bewohner und Häuser ---- Es wird nur neu gebaut, was sich geändert hat, höchstens ein Haus je Bild */
-  const kaputt=new Set;let haeuser=Array(8).fill(null),leute=[],bauen=[],bereit=false;
+  const kaputt=new Set;const orte=orteHeute3();let haeuser=Array(8+orte.length).fill(null),leute=[],bauen=[],bereit=false;
   const weg=wegwerfen3;
   const figur=(f,hut,x,y,extra)=>{const k=katze3(f,hut,extra.kind);k.position.set(x,0,y);szene.add(k);R.initTexture(k.userData.offen);R.initTexture(k.userData.zu);const l={k,x,z:y,zx:x,zz:y,warte:Math.random()*4,herz:0,rich:0,lust:3+Math.random()*9,...extra};leute.push(l);return l};
   const schluessel=x=>x?JSON.stringify([x.ich,x.i,x.n,x.k,x.hut,x.h.gr,x.h.dach,x.h.wand,x.h.garten]):"frei";
   function hausBauen3(i){
+    if(i>7){const o=orte[i-8],g=ort3(o.id,n),u=g.userData,s=schild3(o.name);g.position.set(o.x,0,o.z);s.position.set(o.x+u.mx,u.hoch+.9,o.z);const gr=new T.Group;gr.add(g,s);szene.add(gr);haeuser[i]={key:o.id,ort:o,gruppe:gr,g,x:o.x,z:o.z,tz:o.z+u.vorn+1.1,br:u.br,hoch:u.hoch,q:0,s,kasten:[o.x+u.mx-u.br/2-.3,o.z-u.ti/2-.3,o.x+u.mx+u.br/2+.3,o.z+u.vorn+.3]};return}
     const x=kaputt.has(d.reihe()[i])?null:d.reihe()[i],[hx,hz]=PLATZ3[i],alt=haeuser[i],gr=new T.Group,key=schluessel(x);if(alt){weg(alt.gruppe);leute=leute.filter(l=>l.platz!==i||(weg(l.k),false))}szene.add(gr);
     if(!x){const b=bau3();b.rohr(.1,.12,1.8,"#8a5a2c",[0,.9,0]);b.kasten(2.6,1.15,.16,"#d9a566",[0,1.75,.06]);b.kasten(2.75,.14,.2,"#8a5a2c",[0,2.35,.06]);const g=b.netz(),s=new T.Mesh(new T.PlaneGeometry(2.3,.9),gebogen(new T.MeshBasicMaterial({map:flaeche3(256,100,g=>{g.fillStyle="#d9a566";g.fillRect(0,0,256,100);g.fillStyle="#4a2d10";g.font="bold 64px Inter,sans-serif";g.textAlign="center";g.fillText("FREI",128,73)})})));s.position.set(0,1.75,.16);g.add(s);g.position.set(hx,0,hz);gr.add(g);haeuser[i]={key,gruppe:gr,x:hx,z:hz,tz:hz+2.6,br:6,hoch:2.6,leer:1,mitte:kreise.length};return}
     const h=haus3(x.h,n),u=h.userData;h.position.set(hx,0,hz);gr.add(h);const s=schild3(x.ich?"Dein Haus":x.n,x.ich);s.position.set(hx,u.hoch+1.1,hz);gr.add(s);
@@ -6881,7 +6969,7 @@ function dorf3d(d){
     if(u.rauch){const r=[];for(let k=0;k<3;k++){const m=new T.Sprite(RAUCH3);m.position.set(hx+u.rauch[0],u.rauch[1],hz+u.rauch[2]);gr.add(m);r.push(m)}e.rauch=r}
     if(!x.ich)figur(x.k,x.hut,hx-u.br/2+.4,hz+u.vorn+2.4,{heim:[hx,hz+u.vorn+3],name:x.n,platz:i,id:x.i});
   }
-  function bewohnen(){bauen=[];for(let i=0;i<8;i++)if(haeuser[i]?.key!==schluessel(d.reihe()[i]))bauen.push(i)}
+  function bewohnen(){bauen=[];for(let i=0;i<8;i++)if(haeuser[i]?.key!==schluessel(d.reihe()[i]))bauen.push(i);orte.forEach((o,i)=>{if(!haeuser[8+i])bauen.push(8+i)})}
   /* Raster für die Wegsuche: einmal rechnen, danach nur noch nachschlagen */
   const Q=.6,GB=97,GH=86,raster=new Uint8Array(GB*GH),ix=v=>Math.round((v+29)/Q),iz=v=>Math.round((v+17.4)/Q),wx=i=>i*Q-29,wz=i=>i*Q-17.4;
   const frei3=(x,y,r=.55)=>Math.abs(x)<RAND3[0]&&y>RAND3[1]&&y<RAND3[2]&&kreise.every(([a,b,c])=>Math.hypot(x-a,y-b)>c+r-.12)&&kaesten.every(([a,b,c,e])=>x<a-r+.4||x>c+r-.4||y<b-r+.4||y>e+r-.4);
@@ -6933,6 +7021,7 @@ function dorf3d(d){
   function eintreten(i){if(du.rein||spiel?.art==="fangen")return;du.weg=[];du.rein=.01;du.ziel=i;stab.an=false;dorfHaus=i;ton([392,523]);const l=leute.find(l=>l.platz===i);if(l)l.herz=1.5}
   function hingehen(i){
     if(du.rein)return;const x=d.reihe()[i],h=haeuser[i];if(du.ziel===i&&du.weg.length){du.tempo=1.8;return}du.ziel=i;
+    if(h.ort){if(!spiel)sagen(h.ort.name,h.ort.text);return gehZu(h.x,h.tz+.5,()=>eintreten(i))}
     if(!x){sagen("Freies Grundstück",meinName()+" schaut sich um. Lade Freunde ein, dann ziehen sie hier ein.");return gehZu(h.x,h.tz+1,()=>{du.froh=.9;miau(600)})}
     if(!spiel){if(x.ich)sagen("Dein Haus: "+HAEUSER[dorf().gr][0],meinName()+" läuft nach Hause.",7,knopfDorf("🔨 Ausbauen",()=>hausBauen()));else sagen("Hier wohnt "+x.n,HAEUSER[x.h.gr][0]+(x.l?", Level "+x.l:"")+(window.freundText?.(x.i)||"")+". Geh hinein, es gibt etwas zu erleben!")}
     gehZu(h.x,h.tz+.9,()=>eintreten(i));
@@ -7005,10 +7094,12 @@ function dorf3d(d){
   const v1=new T.Vector3,zeigen=(x,y,z)=>{v1.set(x,y,z).applyMatrix4(kam.matrixWorldInverse);const w=Math.max(0,-v1.z-ab3.value);v1.y-=bieg3.value*w*w;const tief=-v1.z;v1.applyMatrix4(kam.projectionMatrix);return{x:(v1.x+1)/2*box.clientWidth,y:(1-v1.y)/2*box.clientHeight,tief}};
   const bodenPunkt=(px,py)=>{const ty=Math.tan(kam.fov*Math.PI/360),dx=(px/box.clientWidth*2-1)*ty*kam.aspect,dy=(1-py/box.clientHeight*2)*ty;for(let t=2;t<200;t+=.2){const w=Math.max(0,t-ab3.value);v1.set(dx*t,dy*t+bieg3.value*w*w,-t).applyMatrix4(kam.matrixWorld);if(v1.y<=0)return[v1.x,v1.z]}return null};
   const treffen=(px,py)=>{const l=[];const prf=(x,z,b,h,o)=>{const u=zeigen(x,0,z),q=zeigen(x+b/2,0,z),w=zeigen(x,h,z);if(u.tief>1&&Math.abs(px-u.x)<Math.max(18,q.x-u.x)&&py<u.y+10&&py>w.y-6)l.push([u.tief,o])};
-    prf(KISTE3[0],KISTE3[1],2,1.6,{kiste:1});prf(ERINNERN3[0],ERINNERN3[1],5,8,{erinnern:1});/* Von weit weg zählen nur Häuser */if(zoomIst<2.2)for(const q of leute)if(!q.versteckt)prf(q.x,q.z,1.8,q.kind?2.9:2.4,{l:q});if(zoomIst<2.2&&!du.geht)prf(du.x,du.z,1.6,2.2,{ich:1});haeuser.forEach((h,i)=>prf(h.x,h.leer?h.z:h.tz-1.3,h.br,h.hoch,{platz:i+1}));const t=l.sort((a,b)=>a[0]-b[0])[0]?.[1];if(t)return t;const b=bodenPunkt(px,py);if(b&&((b[0]-TEICH3[0])/TEICH3[2])**2+((b[1]-TEICH3[1])/TEICH3[3])**2<1.15)return{teich:1}};
+    prf(KISTE3[0],KISTE3[1],2,1.6,{kiste:1});prf(ERINNERN3[0],ERINNERN3[1],5,8,{erinnern:1});/* Von weit weg zählen nur Häuser */if(zoomIst<2.2)for(const q of leute)if(!q.versteckt)prf(q.x,q.z,1.8,q.kind?2.9:2.4,{l:q});if(zoomIst<2.2&&!du.geht)prf(du.x,du.z,1.6,2.2,{ich:1});haeuser.forEach((h,i)=>prf(h.x+(h.g?.userData.mx||0),h.leer?h.z:h.tz-1.3,h.br,h.hoch,{platz:i+1}));const t=l.sort((a,b)=>a[0]-b[0])[0]?.[1];if(t)return t;const b=bodenPunkt(px,py);if(b&&((b[0]-TEICH3[0])/TEICH3[2])**2+((b[1]-TEICH3[1])/TEICH3[3])**2<1.15)return{teich:1}};
   const knauf=document.createElement("div");knauf.className="stab";knauf.innerHTML="<i></i>";const dunkel=document.createElement("div");dunkel.className="blende3";box.append(knauf,dunkel);let runter=null;
   /* Zoomen: zwei Finger, Mausrad oder die Knöpfe. S.dzoom merkt sich die Einstellung */
-  let zoom=klemm(S.dzoom||1.4,...ZOOM3),zoomIst=zoom,zange=0;const finger=new Map,zoomen=z=>{zoom=klemm(z,...ZOOM3);S.dzoom=+zoom.toFixed(2);plus.disabled=zoom<=ZOOM3[0]+.01;minus.disabled=zoom>=ZOOM3[1]-.01},zk=(t,n,q)=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-label",n);b.onclick=()=>{ton([q]);zoomen(zoom*(q>600?.72:1.4));sichern()};return b},plus=zk("+","Näher heran",700),minus=zk("−","Weiter weg",500),zb=document.createElement("div");zb.className="zoom3";zb.append(plus,minus);box.append(zb);zoomen(zoom);
+  let zoom=klemm(S.dzoom||1.4,...ZOOM3),zoomIst=zoom,zange=0;const finger=new Map,zoomen=z=>{zoom=klemm(z,...ZOOM3);S.dzoom=+zoom.toFixed(2);plus.disabled=zoom<=ZOOM3[0]+.01;minus.disabled=zoom>=ZOOM3[1]-.01},zk=(t,n,q)=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-label",n);b.onclick=()=>{ton([q]);zoomen(zoom*(q>600?.72:1.4));sichern()};return b},plus=zk("+","Näher heran",700),minus=zk("−","Weiter weg",500),zb=document.createElement("div");zb.className="zoom3";zb.append(plus,minus);const wege=document.createElement("button");wege.textContent="📍";wege.className="orte3";wege.setAttribute("aria-label","Wohin möchtest du?");
+  wege.onclick=()=>ortWahl(orte,i=>{if(!bereit||du.rein)return;abbrechen();stab.an=false;du.ziel=null;hingehen(8+i);du.tempo=1.8});
+  zb.append(wege);box.append(zb);zoomen(zoom);
   const abstand=()=>{const[a,b]=[...finger.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1};
   el.onwheel=e=>{e.preventDefault();zoomen(zoom*(e.deltaY>0?1.12:.89))};
   el.onpointerdown=e=>{finger.set(e.pointerId,[e.clientX,e.clientY]);if(finger.size>1){runter=null;stab.an=false;knauf.style.display="none";zange=abstand()*zoom;return}const b=el.getBoundingClientRect();runter={x:e.clientX-b.x,y:e.clientY-b.y,bx:b.x,by:b.y};if(spiel?.art==="angeln"){runter=null;einholen();return}el.setPointerCapture?.(e.pointerId)};
@@ -7019,13 +7110,13 @@ function dorf3d(d){
 
   /* ---- Bild für Bild ---- höchstens 60 je Sekunde, auch wenn das Handy 120 könnte */
   let br=0,ho=0,dichte=klemm(S.dguete||1.5,.8,Math.min(1.5,devicePixelRatio||1)),alt=performance.now(),langsam=.016,bilder=0;
-  const mass=()=>{if(!box.isConnected)return;br=box.clientWidth;ho=box.clientHeight;if(!br||!ho)return;R.setPixelRatio(dichte);R.setSize(br,ho,false);kam.aspect=br/ho;kam.fov=br/ho<.8?46:38;kam.updateProjectionMatrix()};const ro=new ResizeObserver(mass);ro.observe(box);mass();
-  function aufhoeren(){ro.disconnect();clearTimeout(infoUhr);document.body.classList.remove("dorf3");if(fest.parent===szene)fest.removeFromParent();weg(szene);szene.background?.dispose?.();so.shadow.map?.dispose();R.renderLists.dispose()}
+  const mass=()=>{if(!box.isConnected)return;br=box.clientWidth;ho=box.clientHeight;if(!br||!ho)return;R.setPixelRatio(Math.min(dichte,Math.max(.8,Math.sqrt(48e4/(br*ho)))));R.setSize(br,ho,false);kam.aspect=br/ho;/* hohes Bild: gleich breiter Blick, dafür mehr oben und unten */kam.fov=br/ho<.95?klemm(Math.atan(.34/(br/ho))*360/Math.PI,38,70):38;kam.updateProjectionMatrix()};const ro=new ResizeObserver(mass);ro.observe(box);mass();
+  function aufhoeren(){ro.disconnect();clearTimeout(infoUhr);/* ein neu geöffnetes Dorf behält sein großes Bild */if(document.body.dataset.dorfnr===String(nr))document.body.classList.remove("dorf3");if(fest.parent===szene)fest.removeFromParent();weg(szene);szene.background?.dispose?.();so.shadow.map?.dispose();R.renderLists.dispose()}
   const drehen=(von,zu,q)=>von+wickel(zu-von)*q;
   function bild(jetzt){
     if(!box.isConnected||haus.hidden||nr!==inselLauf||dreiMaler!==R)return aufhoeren();requestAnimationFrame(bild);if(jetzt-alt<14.500)return;const roh=(jetzt-alt)/1000,dt=klemm(roh,0,.05);alt=jetzt;
     /* Erst alles aufbauen, ein Haus je Bild, dann aufblenden */
-    if(bauen.length){const i=bauen.shift();try{hausBauen3(i)}catch(e){/* Ein kaputtes Haus darf nie das ganze Dorf aufhalten: Dann bleibt das Grundstück frei */console.warn("Haus",i,e);kaputt.add(d.reihe()[i]);haeuser[i]?.gruppe&&weg(haeuser[i].gruppe);hausBauen3(i)}if(!bauen.length){rastern();so.shadow.needsUpdate=true;baumStellen();if(!bereit){hinstellen(dorfHaus);R.compile(szene,kam);bereit=true}}if(!bereit)return}
+    if(bauen.length){const i=bauen.shift();try{hausBauen3(i)}catch(e){/* Ein kaputtes Haus darf nie das ganze Dorf aufhalten: Dann bleibt das Grundstück frei */console.warn("Haus",i,e);kaputt.add(d.reihe()[i]);haeuser[i]?.gruppe&&weg(haeuser[i].gruppe);if(i>7){const o=orte[i-8];haeuser[i]={key:o.id,ort:o,leer:1,x:o.x,z:o.z,tz:o.z+3,br:3,hoch:2}}else hausBauen3(i)}if(!bauen.length){rastern();so.shadow.needsUpdate=true;baumStellen();if(!bereit){hinstellen(dorfHaus);R.compile(szene,kam);bereit=true}}if(!bereit)return}
     if(!RUHIG)B.t+=dt;const t=B.t;
     /* Ruckelt es, wird das Bild etwas gröber. Das Handy merkt sich das fürs nächste Mal */
     if(roh<.3&&++bilder>40){langsam=langsam*.96+roh*.04;if(langsam>.024&&bilder>120&&dichte>.8){bilder=0;langsam=.016;dichte=Math.max(.8,dichte-.25);S.dguete=dichte;mass()}}
@@ -7038,7 +7129,7 @@ function dorf3d(d){
     else if(du.weg.length){let r=(RUHIG?300:v)*dt;du.geht=true;while(du.weg.length&&r>0){const[a,b]=du.weg[0],l=Math.hypot(a-du.x,b-du.z);if(l>.01)du.rich=drehen(du.rich,Math.atan2(a-du.x,b-du.z),Math.min(1,dt*12));if(l<=r){du.x=a;du.z=b;r-=l;du.weg.shift();if(!du.weg.length){ziel.visible=false;du.geht=false;const f=du.dann;du.dann=null;f?.()}}else{du.x+=(a-du.x)/l*r;du.z+=(b-du.z)/l*r;r=0}}}
     else du.geht=false;
     /* leise Schritte */if(du.geht){du.takt=(du.takt||0)+dt*(du.tempo>1?1.3:1);if(du.takt>.23){du.takt=0;tapp(eis)}}du.froh=Math.max(0,du.froh-dt);ich.position.set(du.x,0,du.z);ich.rotation.y=du.rich;katzeRegt3(ich,t,du.geht?1:0,du.froh>0,du.angelt?"sitzt":"",dt);pfeil.position.set(du.x,3.05+Math.abs(Math.sin(t*3))*.22,du.z);pfeil.rotation.y=t;pfeil.visible=!du.geht&&!du.rein&&!spiel&&amBaum<.1;ziel.scale.setScalar(1+.18*Math.sin(t*8));
-    if(du.rein>=1.05){const x=d.reihe()[du.ziel];abbrechen();aufhoeren();inselLauf++;if(x.ich)zuhause();else besuchen(x);return}
+    if(du.rein>=1.05){const x=d.reihe()[du.ziel];abbrechen();aufhoeren();inselLauf++;const o=haeuser[du.ziel].ort;if(o)ortBetreten(o);else if(x.ich)zuhause();else besuchen(x);return}
     if(!du.rein)treiben(dt,t);
     /* Türen, Rauch; ein Haus zwischen Kamera und Katze wird ausgeblendet */
     haeuser.forEach((h,i)=>{if(!h||h.leer)return;{const z=Math.max(1,zoomIst*.72);h.s.scale.set(4.6*z,z,1);h.s.visible=amBaum<.1&&(zoomIst>2.2||h.z<du.z+1.5)}if(!(du.rein&&du.ziel===i))h.q=Math.max(0,h.q-dt*(rausAus===i&&du.weg.length?0:1.6));const u=h.g.userData;u.angel.rotation.y=-h.q*1.9;
@@ -7185,7 +7276,7 @@ function ansicht(v){
   document.body.dataset.v=v;document.body.classList.toggle("spielt",v==="spiel");buehneAn(v==="spiel");
   const tab={liga:"karte"}[v]||v;document.querySelectorAll("#leiste button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===tab?"page":"false"));
 }
-function zeigeKarte(){ende=true;ansicht("karte");karte();scrollTo(0,0);const f=$("rahmen");f.scrollTop=pos(position)[1]*f.clientWidth/340-f.clientHeight*.6}
+function zeigeKarte(){ende=true;ansicht("karte");karte();scrollTo(0,0);kartenZiel()}
 let timer;
 function gehe(i){
   clearTimeout(timer);const weg=i!==position;position=i;if(weg){$("figur").classList.remove("hop");void $("figur").getBBox();$("figur").classList.add("hop")}setzen(i);
@@ -7784,7 +7875,9 @@ function albumZeigen(o){
   d.innerHTML=`<h2>📖 Sammelalbum ${S.album.length}/${ALBUM.length*5}</h2>`+ALBUM.map(([n,l],w)=>`<span class="albumname">${w>S.tor&&!S.album.some(x=>x.startsWith(w+"-"))?`Welt ${w+1} ist noch verborgen`:n}${S.albumlohn.includes(w)?" <small>✅ Belohnung abgeholt</small>":""}</span><div class="album${frei.includes(w)?" voll":""}">${l.map((b,i)=>S.album.includes(w+"-"+i)?`<div>${b}</div>`:'<div class="fehlt">?</div>').join("")}</div>${frei.includes(w)?`<button class="albumlohn" data-w="${w}">🎁 Belohnung abholen: +50 💎</button>`:""}`).join("")+`<h2>⚔️ Besiegte Bosse ${(S.bosse||[]).length}/${BOSSE.length}</h2><div class="album bosse">${BOSSE.map((b,i)=>(S.bosse||[]).includes(i)?`<div>${b[1]}<small>${b[2]}</small></div>`:'<div class="fehlt">?</div>').join("")}</div><h2>🏅 Medaillen</h2><p>${(S.medaillen||[]).join("<br>")||"Noch keine. Schaffe das aktuelle Event!"}</p>`;
   d.querySelectorAll(".albumlohn").forEach(b=>b.onclick=()=>albumHolen(+b.dataset.w));o.append(d);
 }
-function karteMitte(){const f=$("rahmen");f.scrollTop=pos(position)[1]*f.clientWidth/340-f.clientHeight*.6}
+/* Karte so schieben, dass die Katze im freien Teil etwas unter der Mitte sitzt */
+function kartenZiel(){const f=$("rahmen"),c=getComputedStyle(f),o=parseFloat(c.paddingTop)||0,u=parseFloat(c.paddingBottom)||0;f.scrollTop=pos(position)[1]*f.clientWidth/340-(f.clientHeight-o-u)*.6}
+function karteMitte(){kartenZiel()}
 new ResizeObserver(()=>{if(!$("karte").hidden)karteMitte()}).observe($("rahmen"));
 kleiden();kategorieZeigen();
 buehneBauen();
@@ -8061,11 +8154,13 @@ RAETSEL.gitter={zeit:true,info:"Wisch über das gesuchte Wort!",hilfe:"1. Buchst
 };
 
 /* ---- Pfotenspur: Die Katze läuft über die Steine, danach denselben Weg antippen ---- */
+const spurSteine=(w,r,kind)=>w<8?[2,3,3,4][r]:w<17||kind?2+r:3+Math.min(2,Math.floor((w-16)/3))+r;
 RAETSEL.spur={zeit:false,info:"Schau genau zu und merk dir den Weg!",hilfe:"Noch mal zeigen",schritte:()=>4,
   neu(w){
-    const kind=S.stufe==="kinder",n=(kind?2:3)+Math.min(kind?1:3,Math.floor(w/5))+[...wort].filter(c=>geraten.has(c)).length,g=!kind&&w>=8?4:3,weg=[];
+    /* Bis etwa Level 100 kurze Wege auf neun Steinen, erst danach lange Wege, schneller und auf 16 Steinen */
+    const kind=S.stufe==="kinder",r=Math.min(3,[...wort].filter(c=>geraten.has(c)).length),n=spurSteine(w,r,kind),g=!kind&&w>=19?4:3,weg=[];
     while(weg.length<n){const p=ganzzahl(0,g*g-1);if(!weg.slice(-2).includes(p))weg.push(p)}
-    frage={art,weg,n:0,zeigt:true,zu:false,zeit:99,max:99,tempo:Math.max(330,620-w*18),loesung:"Der Weg war "+n+" Steine lang."};
+    frage={art,weg,n:0,zeigt:true,zu:false,zeit:99,max:99,tempo:kind?800:w<17?780-w*8:Math.max(430,620-(w-17)*28),loesung:"Der Weg war "+n+" Steine lang."};
     const box=raetselBau("rspur","",Array.from({length:g*g},(_,i)=>`<button data-i="${i}" aria-label="Stein ${i+1}"><span>🐾</span></button>`).join(""));box.style.setProperty("--g",g);
     box.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>this.tipp(i,b));this.zeigen();
   },
@@ -9188,7 +9283,7 @@ weltNeu=function(k){
   weltGruss({titel:"Neue Welt: "+ALBUM[k][0],bild:d,katze:katzenBild(S.figur||"",S.hut||""),text:`Du hast Welt ${k+1} von ${MAX/6} erreicht. ${katzenName()} ist stolz auf dich!`,lohn:["💎 +40","😺 Leben voll"],los:()=>gehe(6*k)});
   karteMitte2(k);
 };
-function karteMitte2(k){position=6*k;setzen(position);const f=$("rahmen");f.scrollTop=pos(position)[1]*f.clientWidth/340-f.clientHeight*.6}
+function karteMitte2(k){position=6*k;setzen(position);kartenZiel()}
 /* Wer mit genug Sternen zur Karte kommt, wird dort empfangen */
 let karteSeit=0;
 setInterval(()=>{
@@ -9220,9 +9315,52 @@ const mondKarteTor=mondKarte;mondKarte=function(){
 };
 karte();
 </script>
+<script>
+/* ---- Großes Bild ---- Misst, wie viel Kopfzeile und Knöpfe verdecken, damit Karte, Level und Dorf darunter frei bleiben (gross.css) */
+const kurzreihe=document.createElement("div");kurzreihe.className="kurzreihe";$("start-online").before(kurzreihe);kurzreihe.append($("start-online"),eventKnopf);
+const eventGross=eventZeigen;eventZeigen=function(){eventGross();const e=eventJetzt();eventKnopf.dataset.n=Math.min(eventStand(e).n,e.ziel)+"/"+e.ziel;eventKnopf.setAttribute("aria-label",e.name+", "+eventKnopf.dataset.n)};eventZeigen();
+function grossMessen(){
+  const v=document.body.dataset.v,setz=(n,w)=>{const t=Math.round(w)+"px",s=document.body.style;if(s.getPropertyValue(n)!==t)s.setProperty(n,t)},ende_=e=>e&&!e.hidden&&e.offsetHeight?e.getBoundingClientRect().bottom:0;
+  if(scrollY>0&&(v==="karte"||v==="spiel"))scrollTo(0,0);
+  const leiste_=$("leiste").offsetHeight;if(leiste_)setz("--leiste",leiste_);
+  if(v==="karte"){setz("--oben",ende_(leiste2));setz("--unten",innerHeight-$("startzeile").getBoundingClientRect().top)}
+  else if(v==="spiel")setz("--oben",ende_($("kopf")));
+  else if(v==="haus"&&document.body.classList.contains("dorf3")){setz("--oben",Math.max(ende_(haus.querySelector(".strasse")),ende_(haus.querySelector(".reiter"))));setz("--unten",leiste_)}
+}
+const grossWaechter=new ResizeObserver(grossMessen);for(const e of[$("kopf"),$("karte"),leiste2,$("startzeile"),$("leiste"),document.body])grossWaechter.observe(e);
+const ansichtGross=ansicht;ansicht=function(v){ansichtGross(v);grossMessen();if(v==="karte")kartenZiel()};
+const dorfGross=katzendorf;katzendorf=function(){dorfGross();scrollTo(0,0);grossMessen();setTimeout(grossMessen,300)};
+/* Wer aus dem Dorf in den Laden, das Zelt oder die Halle geht, kommt mit einem Tipp zurück vor die Tür */
+const dorfBack=document.createElement("button");dorfBack.id="dorfback";dorfBack.hidden=true;dorfBack.textContent="🏘️ Zurück ins Dorf";document.body.append(dorfBack);let dorfBackV="";
+dorfBack.onclick=()=>{ton([660]);katzendorf()};
+function ortBetreten(o){dorfBackV="";o.los();scrollTo(0,0);const v=document.body.dataset.v;dorfBackV=v;dorfBack.hidden=v==="haus"||v==="mond"}
+const ansichtOrt=ansicht;ansicht=function(v){ansichtOrt(v);if(v!==dorfBackV)dorfBack.hidden=true};
+grossMessen();zeigeKarte();
+</script>
+<script>
+/* ---- Mit welcher Katze spielst du? ---- Knopf neben „Start“ auf der Levelkarte und auf dem Mond, damit niemand dafür in den Shop muss */
+function katzenKnopf(danach){
+  const b=document.createElement("button");b.className="katzeknopf";b.type="button";b.onclick=()=>{ton([660]);katzenWahl(danach)};
+  b.neu=()=>{const w=(S.figur||"")+"|"+(S.hut||"");if(b.dataset.w===w)return;b.dataset.w=w;b.textContent="";const n=document.createElement("small");n.textContent=katzenName();b.append(katzenBild(S.figur||"",S.hut||""),n);b.setAttribute("aria-label","Katze wechseln, gerade spielst du mit "+katzenName())};b.neu();return b;
+}
+function katzenWahl(danach){
+  const o=fenster("Wer spielt mit?",'<div class="katzenreihe"></div>'),r=o.querySelector(".katzenreihe"),ist=S.figur||"";o.classList.add("katzenwahl");o.querySelector(".zu").textContent="Fertig";
+  const fuss=document.createElement("button");fuss.textContent="🛍️ Neue Katzen";fuss.onclick=()=>{o.remove();ton([660]);laden();scrollTo(0,0)};o.querySelector(".zu").before(fuss);
+  /* die gewählte zuerst, dann nach Katzenlevel */
+  for(const k of eigeneKatzen().sort((a,b)=>(b===ist)-(a===ist)||katzenStand(b).level-katzenStand(a).level)){
+    const s=katzenStand(k),b=document.createElement("button"),t=document.createElement("div"),n=document.createElement("b"),l=document.createElement("small"),f=document.createElement("p");
+    b.type="button";b.dataset.k=k;b.className="r-"+rangVon(k)[1];b.setAttribute("aria-pressed",k===ist);n.textContent=(k===ist?"✔ ":"")+nameVon(k);l.textContent=`${launeBild(s.laune)} Katzenlevel ${s.level}`;f.innerHTML=s.aktiv?faehigHtml(k):"Braucht erst etwas Zuwendung. Die Fähigkeit macht Pause.";t.append(n,l,f);b.append(katzenBild(k,k===ist?S.hut||"":""),t);
+    b.onclick=()=>{o.remove();if(k===ist)return;S.figur=k;pflegeDaten();kleiden();sichern();ton([784,1047]);miau(600);danach()};r.append(b);
+  }
+}
+const katzeErde=katzenKnopf(()=>zeigeKarte());$("startzeile").prepend(katzeErde);
+const karteKatze=karte;karte=function(){karteKatze();katzeErde.neu()};
+const mondKatze=mondKarte;mondKarte=function(){mondKatze();const w=mondSeite.querySelector("#mondweiter");if(!w||document.body.dataset.v!=="mond")return;const z=document.createElement("div");z.className="mondzeile";w.before(z);z.append(katzenKnopf(()=>mondKarte()),w)};
+zeigeKarte();
+</script>
 <script>/* rangliste.js, eingebaut */
 window.CAT_ONLINE={"projekt":"cat-rescue-27f73","key":"AIzaSyBAk-VeYp1Eq5fZsB5w3b1vigec0Eyhg3c"};
-window.CAT_APP={"code":26,"name":"1.24","neu":["🏆 Rangliste: Level und Sterne jetzt auch getrennt nach Erde und Mond","🎁 Belohnungen für Erfolge und volle Albumseiten holst du dir jetzt in der Sammlung ab","🧺 Ein Nest für Kitten kostet jetzt mehr, je seltener die Eltern sind, und beide brauchen Katzenlevel 3","💡 „Hinweis ansehen“ lässt sich wieder antippen","🛍️ Streichle deine Katze direkt aus dem Shop","🔔 Meldungen bringen dich mit einem Tipp ans Ziel","🔒 Seltene Katzen gibt es ab Spielerlevel 5, epische ab 10 und legendäre ab 15. Deine Katzen behältst du","☁️ Neue Welten liegen jetzt unter Wolken. Erreichst du eine, ziehen die Wolken auf und deine Katze feiert mit dir","🌙 Was dich auf dem Mond erwartet, erfährst du erst dort","📱 Für iPhone und iPad: Das Spiel lässt sich aus Safari auf den Home-Bildschirm legen und startet dann wie eine App","🏆 Mondlevel und Mondsterne zählen jetzt in der Rangliste mit","🌙 Warst du auf dem Mond? Dann gehört dir der Mond-Rahmen fürs Profil. Du kannst ihn wählen, musst aber nicht","⏳ Was für heute erledigt ist, wird grau und zeigt, wann es wieder geht"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
+window.CAT_APP={"code":27,"name":"1.25","neu":["🐈 Wähle deine Katze direkt auf der Levelkarte und auf dem Mond, links neben Start","🛍️ Im Dorf stehen neue Häuser: Laden, Kuschelnest, Spielezelt und Ruhmeshalle. Mit 📍 läuft deine Katze gleich hin","🐾 Pfotenspuren sind jetzt leichter: kurze Wege, mehr Zeit zum Merken. Richtig knifflig wird es erst nach Level 100","🏘️ Dorf, Levelkarte und Level füllen jetzt den ganzen Bildschirm","🏆 Rangliste: Level und Sterne jetzt auch getrennt nach Erde und Mond","🎁 Belohnungen für Erfolge und volle Albumseiten holst du dir jetzt in der Sammlung ab","🧺 Ein Nest für Kitten kostet jetzt mehr, je seltener die Eltern sind, und beide brauchen Katzenlevel 3","💡 „Hinweis ansehen“ lässt sich wieder antippen","🛍️ Streichle deine Katze direkt aus dem Shop","🔔 Meldungen bringen dich mit einem Tipp ans Ziel","🔒 Seltene Katzen gibt es ab Spielerlevel 5, epische ab 10 und legendäre ab 15. Deine Katzen behältst du","☁️ Neue Welten liegen jetzt unter Wolken. Erreichst du eine, ziehen die Wolken auf und deine Katze feiert mit dir","🌙 Was dich auf dem Mond erwartet, erfährst du erst dort","📱 Für iPhone und iPad: Das Spiel lässt sich aus Safari auf den Home-Bildschirm legen und startet dann wie eine App","🏆 Mondlevel und Mondsterne zählen jetzt in der Rangliste mit","🌙 Warst du auf dem Mond? Dann gehört dir der Mond-Rahmen fürs Profil. Du kannst ihn wählen, musst aber nicht"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
 /* Cat Rescue: Rangliste, Erfolgsvergleich, Spielstand-Sicherung, Online-Bestenliste.
    Eigenes Skript, wird NACH dem Spielskript geladen. Nutzt aus dem Spiel nur:
    S, ERF, FIGUREN, $, sichern, ansicht, zeigeKarte, #modi, #haus.
@@ -9936,7 +10074,7 @@ kachel("🏆","Rangliste",oeffnen).classList.add("liga-rang");
 const zuDuell=tun=>()=>{clearTimeout(timer);ende=true;ansicht("liga");scrollTo(0,0);tun()};
 if(ON){
   kachel("⚔️","Online-Duell",zuDuell(()=>{duellMenue();erklaereNeu("duell")})).classList.add("liga-duellstart");
-  kachel("👋","Freund einladen",zuDuell(()=>duellMenue(true))).classList.add("liga-einladen");
+  kachel("👋","Einladen",zuDuell(()=>duellMenue(true))).classList.add("liga-einladen");
 }
 /* Das Duell an einem Gerät deutlich vom Online-Duell unterscheiden */
 for(const b of $("modi").children)if(b.lastChild.nodeValue==="Duell")b.lastChild.nodeValue="Zu zweit hier";
