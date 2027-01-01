@@ -925,6 +925,15 @@ body[data-v=karte] #karte #startzeile #thema{display:block;padding:4px 4px 5px;t
 #startzeile #thema b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.72rem!important;letter-spacing:-.02em}
 }
 </style>
+<style>
+/* Katzenplätze und Verkaufen im Shop */
+.plaetze{margin:8px 0 12px;padding:10px 12px 14px;border-radius:16px;text-align:left;background:#0a1c4099;box-shadow:inset 0 0 0 1.5px #ffffff38}
+.plaetze>div>b{display:block;font-size:1.05rem}.plaetze>div>small{display:block;opacity:.92;font-size:.82rem}
+.plaetze .reihe{margin-top:9px}.plaetze button{padding:8px 6px;font-size:1rem;line-height:1.2}.plaetze button small{display:block;font-size:.78rem;font-weight:normal}
+.vkbild svg{width:120px;height:120px}.vkja{line-height:1.2}
+.katzenreihe button:disabled{opacity:.62;filter:grayscale(.4)}
+.platzfenster .reihe{flex-wrap:wrap}.platzfenster .reihe button{line-height:1.2}
+</style>
 </head>
 <body>
 <main>
@@ -9358,9 +9367,57 @@ const karteKatze=karte;karte=function(){karteKatze();katzeErde.neu()};
 const mondKatze=mondKarte;mondKarte=function(){mondKatze();const w=mondSeite.querySelector("#mondweiter");if(!w||document.body.dataset.v!=="mond")return;const z=document.createElement("div");z.className="mondzeile";w.before(z);z.append(katzenKnopf(()=>mondKarte()),w)};
 zeigeKarte();
 </script>
+<script>
+/* ---- Katzenplätze und Verkaufen ---- Im Shop gekaufte Katzen brauchen einen Platz. Mimi, Geschenke (Login-Serie, Mond) und Kitten nicht.
+   S.plaetze = Zahl der Plätze. Wer schon mehr Katzen hat, behält alle: Die Plätze wachsen beim ersten Start mit. S.platzkauf zählt die gekauften */
+const PLATZFREI=5,PLATZPREIS=250,BLEIBT=["mia","lucy","strolch"];
+const ladenkatze=f=>!!f&&!!f[2]&&!f[4]&&!kittenVon(f[0]),platzKatzen=()=>FIGUREN.filter(f=>ladenkatze(f)&&S.kauf?.includes(f[1]));
+function katzenPlaetze(){if(!Number.isInteger(S.plaetze))S.plaetze=Math.max(PLATZFREI,platzKatzen().length);return S.plaetze}
+const platzKosten=()=>PLATZPREIS*((S.platzkauf|0)+1),platzMax=()=>FIGUREN.filter(ladenkatze).length;
+const platzVoll=k=>{const f=FIGUREN.find(x=>x[0]===k);return ladenkatze(f)&&!S.kauf?.includes(f[1])&&platzKatzen().length>=katzenPlaetze()};
+/* Die Hälfte des Preises. Goldpfoten-Katzen werden wie in der Wechselstube umgerechnet, damit Kaufen und Verkaufen nie Gewinn bringt */
+const verkaufWert=f=>Math.round((f[2].g?f[2].g*KURS.zurueck:f[2])/2);
+/* Warum eine Katze nicht verkauft werden kann, sonst "" */
+function verkaufGrund(k){
+  const f=FIGUREN.find(x=>x[0]===k);if(!f||!f[2]||!S.kauf?.includes(f[1])||kittenVon(k))return"gehört immer zu dir";
+  if(f[4])return"war ein Geschenk";if(BLEIBT.includes(k))return"bleibt für immer bei dir";if(S.korb&&(S.korb.m===k||S.korb.v===k))return"baut gerade ein Nest";return"";
+}
+function platzKaufen(danach){
+  const p=platzKosten();if(S.gems<p||katzenPlaetze()>=platzMax())return false;S.gems-=p;S.plaetze=katzenPlaetze()+1;S.platzkauf=(S.platzkauf|0)+1;sichern();zeigGems();ton([523,659,784,1047]);konfetti();danach?.();return true;
+}
+function verkaufFragen(k,danach){
+  const f=FIGUREN.find(x=>x[0]===k);if(!f||verkaufGrund(k))return;const wert=verkaufWert(f),n=nameVon(k);
+  const o=fenster(n+" verkaufen?",`<div class="vkbild"></div><p>${n} zieht zu einer lieben Familie. Du bekommst dafür <b>${wert} 💎</b> und einen freien Katzenplatz.</p><p class="klein">Holst du ${n} später wieder, zahlst du den vollen Preis. Katzenlevel und Laune bleiben gespeichert.</p><div class="reihe"><button class="vkja">Für ${wert} 💎 verkaufen</button></div>`);
+  o.classList.add("epauf","verkauf");o.querySelector(".vkbild").append(katzenBild(k,""));o.querySelector(".zu").textContent="Behalten";
+  o.querySelector(".vkja").onclick=()=>{o.remove();if(verkaufGrund(k))return;S.kauf=S.kauf.filter(x=>x!==f[1]);S.gems+=wert;if(S.figur===k){S.figur="";pflegeDaten()}kleiden();sichern();zeigGems();ton([784,988,1175]);meldung(`👋 ${n} ist umgezogen: +${wert} 💎`);danach?.()};
+}
+function verkaufListe(){
+  const o=fenster("Katze verkaufen",'<p>Du bekommst die Hälfte des Preises in Diamanten.</p><div class="katzenreihe"></div>'),r=o.querySelector(".katzenreihe");o.classList.add("katzenwahl");
+  for(const k of eigeneKatzen().filter(k=>k&&!kittenVon(k)).sort((a,b)=>!!verkaufGrund(a)-!!verkaufGrund(b))){
+    const g=verkaufGrund(k),b=document.createElement("button"),t=document.createElement("div"),n=document.createElement("b"),s=document.createElement("small");b.type="button";b.dataset.k=k;b.disabled=!!g;n.textContent=nameVon(k);s.textContent=g?nameVon(k)+" "+g:`+${verkaufWert(FIGUREN.find(f=>f[0]===k))} 💎 · Katzenlevel ${katzenStand(k).level}`;t.append(n,s);b.append(katzenBild(k,""),t);b.onclick=()=>{o.remove();verkaufFragen(k,()=>{const y=scrollY;laden();scrollTo(0,y)})};r.append(b)}
+  if(!r.children.length)r.outerHTML="<p>Mimi bleibt immer bei dir. Andere Katzen hast du noch nicht.</p>";
+}
+/* Kein Platz mehr frei: Platz kaufen oder eine Katze verkaufen */
+function platzFenster(name){
+  const p=platzKosten(),o=fenster("Alle Katzenplätze sind belegt",`<p>Für ${name} brauchst du einen freien Platz. Du hast ${platzKatzen().length} von ${katzenPlaetze()} belegt.</p><div class="reihe"><button class="pkauf">➕ Platz für ${p} 💎</button><button class="pweg">🏷️ Katze verkaufen</button></div>${S.gems<p?`<p class="klein">Für einen neuen Platz fehlen dir noch ${p-S.gems} 💎.</p>`:""}`);
+  o.classList.add("platzfenster");const k=o.querySelector(".pkauf");k.disabled=S.gems<p;k.onclick=()=>{o.remove();platzKaufen(()=>{const y=scrollY;laden();scrollTo(0,y)})};o.querySelector(".pweg").onclick=()=>{o.remove();verkaufListe()};o.querySelector(".zu").textContent="Später";
+}
+const ladenPlatz=laden;laden=function(){
+  ladenPlatz();const r=document.querySelector("#shop .regal"),n=platzKatzen().length,z=katzenPlaetze(),p=platzKosten(),d=document.createElement("div");if(!r)return;d.className="plaetze";
+  d.innerHTML=`<div><b>🏠 Katzenplätze: ${n} von ${z}</b><small>Mimi, geschenkte Katzen und Kitten brauchen keinen Platz.</small></div><div class="reihe"><button class="pkauf">➕ Platz<small>${z>=platzMax()?"alle frei":p+" 💎"}</small></button><button class="pweg">🏷️ Verkaufen<small>halber Preis zurück</small></button></div>`;
+  const k=d.querySelector(".pkauf"),t=k.querySelector("small");k.disabled=z>=platzMax()||S.gems<p;k.onclick=()=>{if(!k.dataset.ja){k.dataset.ja=1;t.textContent="Wirklich? "+p+" 💎";ton([440]);return}platzKaufen(()=>{const y=scrollY;laden();scrollTo(0,y)})};d.querySelector(".pweg").onclick=()=>{ton([660]);verkaufListe()};r.before(d);
+  [...r.children].forEach((b,i)=>{const f=FIGUREN[i];if(f&&platzVoll(f[0])&&!katzeZu(f[0])){b.classList.add("keinplatz");b.disabled=false;b.onclick=()=>{ton([440]);platzFenster(nameVon(f[0]))}}});
+};
+const steckbriefVk=steckbrief;steckbrief=function(k){
+  const o=steckbriefVk(k);if(verkaufGrund(k))return o;const d=document.createElement("div"),b=document.createElement("button");d.className="reihe sbklein";b.className="sbverkauf";b.textContent=`🏷️ Verkaufen für ${verkaufWert(FIGUREN.find(f=>f[0]===k))} 💎`;b.onclick=()=>{o.remove();verkaufFragen(k,()=>familie())};d.append(b);o.querySelector(".sbwahl").parentNode.after(d);return o;
+};
+/* „Diese Katze kannst du dir leisten“ nur, wenn auch ein Platz frei ist */
+const neueKatzenVk=neueKatzen;neueKatzen=function(){const l=neueKatzenVk();return platzKatzen().length>=katzenPlaetze()?[]:l};
+katzenPlaetze();
+</script>
 <script>/* rangliste.js, eingebaut */
 window.CAT_ONLINE={"projekt":"cat-rescue-27f73","key":"AIzaSyBAk-VeYp1Eq5fZsB5w3b1vigec0Eyhg3c"};
-window.CAT_APP={"code":27,"name":"1.25","neu":["🐈 Wähle deine Katze direkt auf der Levelkarte und auf dem Mond, links neben Start","🛍️ Im Dorf stehen neue Häuser: Laden, Kuschelnest, Spielezelt und Ruhmeshalle. Mit 📍 läuft deine Katze gleich hin","🐾 Pfotenspuren sind jetzt leichter: kurze Wege, mehr Zeit zum Merken. Richtig knifflig wird es erst nach Level 100","🏘️ Dorf, Levelkarte und Level füllen jetzt den ganzen Bildschirm","🏆 Rangliste: Level und Sterne jetzt auch getrennt nach Erde und Mond","🎁 Belohnungen für Erfolge und volle Albumseiten holst du dir jetzt in der Sammlung ab","🧺 Ein Nest für Kitten kostet jetzt mehr, je seltener die Eltern sind, und beide brauchen Katzenlevel 3","💡 „Hinweis ansehen“ lässt sich wieder antippen","🛍️ Streichle deine Katze direkt aus dem Shop","🔔 Meldungen bringen dich mit einem Tipp ans Ziel","🔒 Seltene Katzen gibt es ab Spielerlevel 5, epische ab 10 und legendäre ab 15. Deine Katzen behältst du","☁️ Neue Welten liegen jetzt unter Wolken. Erreichst du eine, ziehen die Wolken auf und deine Katze feiert mit dir","🌙 Was dich auf dem Mond erwartet, erfährst du erst dort","📱 Für iPhone und iPad: Das Spiel lässt sich aus Safari auf den Home-Bildschirm legen und startet dann wie eine App","🏆 Mondlevel und Mondsterne zählen jetzt in der Rangliste mit","🌙 Warst du auf dem Mond? Dann gehört dir der Mond-Rahmen fürs Profil. Du kannst ihn wählen, musst aber nicht"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
+window.CAT_APP={"code":28,"name":"1.26","neu":["🏷️ Du kannst Katzen wieder verkaufen und bekommst den halben Preis in Diamanten","🏠 Neu sind Katzenplätze: 5 sind frei, weitere schaltest du im Shop frei. Alle deine Katzen behältst du","🐈 Wähle deine Katze direkt auf der Levelkarte und auf dem Mond, links neben Start","🛍️ Im Dorf stehen neue Häuser: Laden, Kuschelnest, Spielezelt und Ruhmeshalle. Mit 📍 läuft deine Katze gleich hin","🐾 Pfotenspuren sind jetzt leichter: kurze Wege, mehr Zeit zum Merken. Richtig knifflig wird es erst nach Level 100","🏘️ Dorf, Levelkarte und Level füllen jetzt den ganzen Bildschirm","🏆 Rangliste: Level und Sterne jetzt auch getrennt nach Erde und Mond","🎁 Belohnungen für Erfolge und volle Albumseiten holst du dir jetzt in der Sammlung ab","🧺 Ein Nest für Kitten kostet jetzt mehr, je seltener die Eltern sind, und beide brauchen Katzenlevel 3","💡 „Hinweis ansehen“ lässt sich wieder antippen","🛍️ Streichle deine Katze direkt aus dem Shop","🔔 Meldungen bringen dich mit einem Tipp ans Ziel","🔒 Seltene Katzen gibt es ab Spielerlevel 5, epische ab 10 und legendäre ab 15. Deine Katzen behältst du","☁️ Neue Welten liegen jetzt unter Wolken. Erreichst du eine, ziehen die Wolken auf und deine Katze feiert mit dir","🌙 Was dich auf dem Mond erwartet, erfährst du erst dort","📱 Für iPhone und iPad: Das Spiel lässt sich aus Safari auf den Home-Bildschirm legen und startet dann wie eine App","🏆 Mondlevel und Mondsterne zählen jetzt in der Rangliste mit","🌙 Warst du auf dem Mond? Dann gehört dir der Mond-Rahmen fürs Profil. Du kannst ihn wählen, musst aber nicht"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
 /* Cat Rescue: Rangliste, Erfolgsvergleich, Spielstand-Sicherung, Online-Bestenliste.
    Eigenes Skript, wird NACH dem Spielskript geladen. Nutzt aus dem Spiel nur:
    S, ERF, FIGUREN, $, sichern, ansicht, zeigeKarte, #modi, #haus.
@@ -9820,7 +9877,7 @@ function gekauft(){
 /* Alles zur Auswahl eines Reiters: {v, name, da: gehört mir, offen: darf ich kaufen, preis, wie} */
 function auswahl(teil,w){
   const frei=gekauft(),kurz=t=>t.replace(/^\S+ /,"");
-  if(teil==="k")return FIGUREN.filter(f=>KATZEN.includes(f[0])).map(([v,n,preis,i,fest])=>[v,n,preis,i,fest||(katzeZu(v)?"🔒 Spielerlevel "+katzeZu(v):"")]).map(([v,n,preis,,wie])=>({v,name:kurz(n),da:!v||(S.kauf||[]).includes(n)||frei.includes("k"+v),offen:!wie,preis,wie:wie?wie.includes("Login-Serie")?"Login-Serie":wie.replace(/^\S+ /,""):"",kauf(){(S.kauf??=[]).push(n)}}));
+  if(teil==="k")return FIGUREN.filter(f=>KATZEN.includes(f[0])).map(([v,n,preis,i,fest])=>[v,n,preis,i,fest||(katzeZu(v)?"🔒 Spielerlevel "+katzeZu(v):platzVoll(v)?"🔒 Erst Katzenplatz im Shop freischalten":"")]).map(([v,n,preis,,wie])=>({v,name:kurz(n),da:!v||(S.kauf||[]).includes(n)||frei.includes("k"+v),offen:!wie,preis,wie:wie?wie.includes("Login-Serie")?"Login-Serie":wie.replace(/^\S+ /,""):"",kauf(){(S.kauf??=[]).push(n)}}));
   if(teil==="h")return HUETE.filter(h=>KOSTUEME.includes(h[0])).map(([v,name,preis,,wie])=>({v,name,da:!v||(S.huete||[]).includes(v)||frei.includes("h"+v),offen:!wie,preis,wie:wie?"Login-Serie":"",kauf(){(S.huete??=[]).push(v)}}));
   return{r:RAHMEN,c:FARBEN,t:TITEL}[teil].map(([name,preis,ok,wie],v)=>({v,name,da:!preis&&(!ok||ok(w))||frei.includes(teil+v),offen:!ok||ok(w),preis,wie,kauf(){frei.push(teil+v)}}))
     /* Den Mond-Rahmen verrät die Auswahl erst nach der ersten Landung */
