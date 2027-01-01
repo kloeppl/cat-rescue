@@ -280,10 +280,19 @@ select{font:inherit;color:#222;background:#fff;border:0;border-radius:10px;paddi
 .albumname{display:block;margin-top:12px;text-align:left;font-weight:bold}
 #meldungen{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 54px);left:50%;transform:translateX(-50%);width:min(92vw,380px);display:grid;gap:8px;pointer-events:none}
 #meldungen div{padding:11px 14px;border-radius:14px;font-weight:bold;color:#3a1c00;background:linear-gradient(#fff6c8,#ffd45e);box-shadow:0 5px 0 #a87400,0 12px 20px #0007;animation:rein .35s}
+#meldungen .mitziel{pointer-events:auto}
+#meldungen .mziel{display:flex;gap:8px;margin-top:9px}
+#meldungen .mziel button{flex:1;min-height:44px;padding:8px 6px;border:0;border-radius:12px;font-weight:bold;color:#3a1c00;background:#0002}
+#meldungen .mziel .hin{color:#fff;background:linear-gradient(#8a5be0,#5b2fb0);box-shadow:0 3px 0 #3a1a7c}
 #modi button{position:relative}
 #modi .punkt::after{content:"";position:absolute;top:-4px;right:-3px;width:15px;height:15px;border-radius:50%;background:#ffe27a;border:3px solid #c92a74}
 /* Shop */
 .vitrine{position:relative;height:190px;margin-top:14px;border-radius:22px;background:radial-gradient(ellipse 34% 13% at 50% 84%,#ffe9a8,#c98a16 88%,transparent 90%),radial-gradient(ellipse 34% 13% at 50% 90%,#7a4d06 88%,transparent 90%),radial-gradient(circle at 50% 30%,#fff7,transparent 60%),linear-gradient(#7a4bd0,#33206e);box-shadow:0 12px 22px #0007,inset 0 3px 0 #fff5}
+.vitrine{cursor:pointer}
+.vitrine .vweg{position:absolute;top:50%;transform:translateY(-50%);width:76px;min-height:72px;padding:7px 2px;border:0;border-radius:18px;background:#1b1145b8;color:#fff;font-size:.8rem;font-weight:bold;line-height:1.25;box-shadow:0 4px 0 #0006,inset 0 2px 0 #fff4}
+.vitrine .vweg:active{transform:translateY(calc(-50% + 3px));box-shadow:0 1px 0 #0006}
+.vitrine .vweg span{display:block;font-size:1.6rem}
+.vitrine .vweg.li{left:10px}.vitrine .vweg.re{right:10px}
 .vitrine .kbild{height:158px;margin-top:7px;filter:drop-shadow(0 8px 5px #0006)}
 .regal{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:10px}
 .regal .ware{margin:0;padding:8px 4px;border-radius:16px;border-color:#fff4;background:linear-gradient(#ffffff2e,#0004);box-shadow:0 5px 0 #0005,inset 0 2px 0 #fff4}
@@ -758,7 +767,7 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 .torlevel{display:flex;justify-content:center;gap:9px;margin:10px 0}.torlevel button{flex:1 1 0;max-width:86px;padding:8px 2px;border:0;border-radius:15px;color:#46290c;background:linear-gradient(#ffe9a8,#ffc24d);box-shadow:0 4px 0 #a8651a}.torlevel b{display:block;font-size:1.25rem}.torlevel small{letter-spacing:.05em}
 .tor{cursor:pointer}.tor rect{fill:#4a2a86;stroke:#ffe27a;stroke-width:3}#map .tor text{fill:#fff;font-size:15px;font-weight:bold;text-anchor:middle}
 #blitz{position:absolute;z-index:3;left:9px;top:62px;padding:3px 10px;border-radius:99px;font-size:.9rem;font-weight:bold;font-variant-numeric:tabular-nums;color:#3c2800;background:linear-gradient(#fff0a0,#ffc928);box-shadow:0 2px 6px #0006}#blitz[hidden]{display:none}#blitz.knapp{color:#fff;background:linear-gradient(#ff8a6b,#d43a2a)}
-#hinweisauf{width:auto;min-height:0;padding:5px 14px;border:0;border-radius:99px;font-size:.9rem;font-weight:bold;color:#46290c;background:linear-gradient(#ffe9a8,#ffc24d);box-shadow:0 3px 0 #a8651a}#hinweisauf small{font-weight:normal}
+#hinweisauf{pointer-events:auto;width:auto;min-height:0;padding:5px 14px;border:0;border-radius:99px;font-size:.9rem;font-weight:bold;color:#46290c;background:linear-gradient(#ffe9a8,#ffc24d);box-shadow:0 3px 0 #a8651a}#hinweisauf small{font-weight:normal}
 
 #spiel:is([data-art=salat],[data-art=gitter],[data-art=spur]) :is(#wort,#tasten,#hinweis,[data-j=loesen]){display:none!important}
 #spiel:is([data-art=salat],[data-art=gitter],[data-art=spur]) #joker{grid-template-columns:repeat(3,1fr)}#spiel:is([data-art=salat],[data-art=gitter],[data-art=spur]) #joker.duell{display:none}
@@ -796,6 +805,9 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 #rad.epauf .liga-gaben{justify-content:center;margin:8px 0}
 /* Notch und untere Leiste (iPhone vom Home-Bildschirm) */
 :root{--rand:calc(env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px))}#rad{padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+/* Volle Albumseite */
+.albumname small{font-weight:normal;opacity:.85}.album.voll div{box-shadow:0 4px 0 #0005,0 0 12px #ffd54ab0,inset 0 0 0 2px #ffd54a}.albumlohn{display:block;width:100%;min-height:48px;margin:10px 0 4px;border:0;border-radius:16px;font-weight:bold;font-size:1rem;color:#432100;background:linear-gradient(#ffc93d,#e58a10);box-shadow:0 5px 0 #8f5200,inset 0 2px 0 #fff9}
+#erf .e:has(.erflohn){border-color:#ffd54a;box-shadow:0 0 12px #ffd54a90}.erflohn{flex:none;margin-left:auto;min-height:44px;padding:8px 12px;border:0;border-radius:14px;font-weight:bold;color:#432100;background:linear-gradient(#ffc93d,#e58a10);box-shadow:0 4px 0 #8f5200}
 </style>
 <style>
 /* ===== Familie, Körbchen, Steckbrief ===== */
@@ -2337,12 +2349,12 @@ function serieHeute(){
 }
 const serienLohn=n=>WOCHENLOHN[(n-1)%7]+Math.min(4,Math.floor((n-1)/7))*5;
 function serieHolen(){
-  const h=serieHeute();if(!h)return null;const alt=S.login||{best:0,schutz:1},extra=[],lohn=serienLohn(h.n);
+  const h=serieHeute();if(!h)return null;const vorher=(S.kauf?.length||0)+(S.huete?.length||0),alt=S.login||{best:0,schutz:1},extra=[],lohn=serienLohn(h.n);
   S.login={tag:heute(),n:h.n,best:Math.max(alt.best||0,h.n),schutz:h.schutz?0:alt.schutz??1};S.gems=(S.gems??30)+lohn;
   if((h.n-1)%7===3){S.bonus=(S.bonus||0)-1;extra.push("🎮 Ein Bonusspiel gratis")}
   if(h.n%7===0){S.gold=goldStand()+2;extra.push("🐾 +2 Goldpfoten");if(!S.login.schutz)extra.push("🐾 Neue Schutzpfote");S.login.schutz=1}
   for(const[t,art,key,name]of SERIENPREISE)if(h.n>=t){if(art==="hut"){S.huete??=[];if(!S.huete.includes(key)){S.huete.push(key);extra.push(name)}}else{const n=FIGUREN.find(f=>f[0]===key)[1];S.kauf??=[];if(!S.kauf.includes(n)){S.kauf.push(n);extra.push(name)}}}
-  if(h.n>=7)erfolg("treu");if(h.n>=30)erfolg("treu30");sichern();zeigGems();bonusFrei=Math.floor(S.sterne.length/3)-(S.bonus||0);eventZeigen();return{lohn,extra,n:h.n};
+  if(h.n>=7)erfolg("treu");if(h.n>=30)erfolg("treu30");sichern();zeigGems();bonusFrei=Math.floor(S.sterne.length/3)-(S.bonus||0);eventZeigen();return{lohn,extra,n:h.n,neu:(S.kauf?.length||0)+(S.huete?.length||0)>vorher};
 }
 function serieZeigen(){
   if($("rad"))return;const h=serieHeute(),l=S.login,n=h?h.n:l.n,start=n-1-(n-1)%7,naechst=SERIENPREISE.find(p=>p[0]>(h?n-1:n));
@@ -2350,7 +2362,7 @@ function serieZeigen(){
   const satz=!h?"Heute schon abgeholt. Die nächste Belohnung gibt es in "+bisText()+".":h.schutz?"🐾 Deine Schutzpfote hat die Serie gerettet!":h.neu?"Eine neue Serie beginnt. Diesmal schaffst du mehr!":n===1?"Komm jeden Tag vorbei, die Belohnung wächst.":"Schön, dass du wieder da bist!";
   const o=fenster("🔥 Login-Serie: "+(n===1?"Tag 1":n+" Tage"),`<p class="ssatz">${satz}</p><div class="swoche">${kaertchen}</div><p class="sziel">${naechst?`Tag ${naechst[0]}: ${naechst[3]}${balken(h?n-1:n,naechst[0])}`:"Alle Sonderpreise gewonnen!"}</p><p class="spfote">🐾 Schutzpfote: ${(l?.schutz??1)&&!h?.schutz?"bereit. Fehlt mal ein Tag, bleibt die Serie.":"verbraucht. Am 7. Tag jeder Woche gibt es eine neue."}</p>`);
   o.classList.add("serie");const zu=o.querySelector(".zu");if(!h)return o;zu.textContent=`Abholen: +${serienLohn(n)} 💎`;
-  zu.onclick=()=>{const r=serieHolen();if(!r)return o.remove();ton([523,659,784,1047,1319]);konfetti();const t=o.querySelector(".jetzt");t.className=t.className.replace("jetzt","da neu");t.querySelector("span").textContent="✅";o.querySelector(".ssatz").innerHTML=`+${r.lohn} 💎${r.extra.map(e=>"<br>"+e).join("")}`;zu.textContent="Weiter";zu.onclick=()=>o.remove()};
+  zu.onclick=()=>{const r=serieHolen();if(!r)return o.remove();ton([523,659,784,1047,1319]);konfetti();const t=o.querySelector(".jetzt");t.className=t.className.replace("jetzt","da neu");t.querySelector("span").textContent="✅";o.querySelector(".ssatz").innerHTML=`+${r.lohn} 💎${r.extra.map(e=>"<br>"+e).join("")}`;zu.textContent=r.neu?"Später":"Weiter";zu.onclick=()=>o.remove();if(r.neu){const b=document.createElement("button");b.textContent="🛍️ Ansehen";b.onclick=()=>{o.remove();ton([660]);laden();scrollTo(0,0)};zu.before(b)}};
   return o;
 }
 /* Einmal je Öffnen anbieten, sobald die Karte frei zu sehen ist */
@@ -7305,10 +7317,15 @@ function kleiden(){
 function laden(){
   clearTimeout(timer);ende=true;ansicht("shop");kleiden();zeigGems();S.huete??=[];
   const box=$("shop");box.textContent="";
-  const buehne=document.createElement("div");buehne.className="vitrine";buehne.append(katzenBild(S.figur,S.hut||""));box.append(buehne,wechselstube());
+  const buehne=document.createElement("div");buehne.className="vitrine";buehne.append(katzenBild(S.figur,S.hut||""));
+  /* Von der Katze im Shop direkt zum Streicheln oder nach Hause */
+  const hin=f=>e=>{e.stopPropagation();ton([660]);f();scrollTo(0,0)};buehne.onclick=hin(()=>pflegen());
+  for(const[k,bild,name,f]of[["li","🤚","Streicheln",()=>pflegen()],["re","🏠","Zuhause",()=>zuhause()]]){const b=document.createElement("button");b.type="button";b.className="vweg "+k;b.innerHTML=`<span aria-hidden="true">${bild}</span>${name}`;b.onclick=hin(f);buehne.append(b)}
+  box.append(buehne,wechselstube());
   const regal=(titel,liste,besitz,ist,waehlen,bildVon)=>{
     const h=document.createElement("h2"),r=document.createElement("div");h.textContent=titel;r.className="regal";box.append(h,r);
-    for(const[wert,name,preis,info,sperre]of liste){
+    for(const[wert,name,preis,info,fest]of liste){
+      const ab=liste===FIGUREN?katzeZu(wert):0,sperre=fest||(ab?`🔒 ab Spielerlevel ${ab}<br>${preisHtml(preis)}`:"");
       const b=document.createElement("button"),hat=!preis||besitz(wert,name),an=ist===wert,t=document.createElement("b"),u=document.createElement("small");
       b.className="ware"+(an?" an":"");t.textContent=name;u.innerHTML=an?"✔ gewählt":hat?"wählen":sperre||preisHtml(preis);b.append(bildVon(wert),t);if(info){const i=document.createElement("em");i.textContent=info;b.append(i)}b.append(u);
       b.disabled=!hat&&(!!sperre||!reicht(preis));
@@ -7360,10 +7377,10 @@ function fertig(sieg){
   goldStand();S.sterne[level]=Math.max(S.sterne[level]||0,n);S.serie++;
   const gw=Math.floor(level/6);if(weltPerfekt(gw)&&!S.goldwelt.includes(gw)){S.goldwelt.push(gw);goldDazu(2,"alle Sterne in "+ALBUM[gw][0])}
   const neu=[];
-  const hol=(id,ok)=>{if(ok&&!S.erf.includes(id)){S.erf.push(id);neu.push(ERF.find(e=>e[0]===id)[1])}};
+  const hol=(id,ok)=>{if(ok&&!S.erf.includes(id)){erfolg(id);neu.push(ERF.find(e=>e[0]===id)[1])}};
   hol("start",true);hol("perfekt",!patzer);hol("knapp",fehler===5);hol("serie",S.serie>=3);
   hol("mitte",level>=14);hol("ziel",S.sterne.filter(Boolean).length>=30);hol("sterne",S.sterne.reduce((a,b)=>a+b,0)>=90);{const da=S.sterne.filter(Boolean).length;hol("welten",da>=60);hol("lvl100",da>=100);hol("lvl150",da>=MAX)}
-  lohn+=neu.length*10;S.gems+=lohn;konfetti();ton([523,659,784,1047,784,1047]);zeigGems();$("gems").classList.remove("pop");void $("gems").offsetWidth;$("gems").classList.add("pop");
+  S.gems+=lohn;konfetti();ton([523,659,784,1047,784,1047]);zeigGems();$("gems").classList.remove("pop");void $("gems").offsetWidth;$("gems").classList.add("pop");
   sichern();$("neu").textContent=level<MAX-1?"Weiter zum nächsten Level":"Zur Karte";
   $("info").textContent="Geschafft! "+"★".repeat(n)+" +"+lohn+" 💎"+(neu.length?" Neuer Erfolg: "+neu.join(", "):"");
 }
@@ -7392,8 +7409,9 @@ $("neu").onclick=()=>{
 $("zurKarte").onclick=()=>{clearTimeout(timer);zeigeKarte()};
 function erfolge(){
   clearTimeout(timer);ende=true;ansicht("erf");const o=$("erf");o.textContent="";o.append(reiter("erf"));
-  const n=document.createElement("p");n.className="zaehler";n.textContent=`${ERF.filter(e=>S.erf.includes(e[0])).length} von ${ERF.length} Erfolgen`;o.append(n);
-  for(const[id,n,t] of ERF){const d=document.createElement("div"),da=S.erf.includes(id),b=document.createElement("b"),k=document.createElement("small"),i=document.createElement("span"),v=document.createElement("div");d.className="e"+(da?" da":"");i.textContent=da?"🏆":"🔒";b.textContent=n;k.textContent=t;v.append(b,k);d.append(i,v);o.append(d)}
+  const n=document.createElement("p");n.className="zaehler";n.textContent=`${ERF.filter(e=>S.erf.includes(e[0])).length} von ${ERF.length} Erfolgen`;o.append(n);const frei=erfFrei();
+  if(frei.length>1){const b=document.createElement("button");b.className="albumlohn";b.textContent=`🎁 Alle ${frei.length} abholen: +${frei.length*10} 💎`;b.onclick=()=>erfHolen(frei);o.append(b)}
+  for(const[id,n,t] of[...ERF].sort((a,b)=>frei.includes(b[0])-frei.includes(a[0]))){const d=document.createElement("div"),da=S.erf.includes(id),b=document.createElement("b"),k=document.createElement("small"),i=document.createElement("span"),v=document.createElement("div");d.className="e"+(da?" da":"");i.textContent=da?"🏆":"🔒";b.textContent=n;k.textContent=t;v.append(b,k);d.append(i,v);if(frei.includes(id)){const h=document.createElement("button");h.className="erflohn";h.textContent="🎁 +10 💎";h.setAttribute("aria-label",n+": 10 Diamanten abholen");h.onclick=()=>erfHolen([id]);d.append(h)}o.append(d)}
 }
 function album(){clearTimeout(timer);ende=true;ansicht("erf");$("erf").textContent="";$("erf").append(reiter("album"));albumZeigen($("erf"))}
 $("los").onclick=()=>{
@@ -7565,7 +7583,7 @@ function bossEnde(sieg){
 /* Reiter in der Sammlung */
 function reiter(an){
   const d=document.createElement("div");d.className="reiter";
-  for(const[id,t,f]of[["erf","🏆 Erfolge",erfolge],["album","📖 Album",album]]){const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-pressed",id===an);b.onclick=()=>{ton([660]);f();scrollTo(0,0)};d.append(b)}
+  for(const[id,t,f]of[["erf","🏆 Erfolge",erfolge],["album","📖 Album",album]]){const b=document.createElement("button");b.textContent=t;if((id==="album"?albumFrei():erfFrei()).length)b.className="punkt";b.setAttribute("aria-pressed",id===an);b.onclick=()=>{ton([660]);f();scrollTo(0,0)};d.append(b)}
   return d;
 }
 document.querySelectorAll("#leiste button").forEach(b=>b.onclick=()=>{ton([660]);({karte:zeigeKarte,spielarten(){clearTimeout(timer);ende=true;karte();ansicht("spielarten")},shop:laden,haus:zuhause,erf:erfolge})[b.dataset.v]();scrollTo(0,0)});
@@ -7688,7 +7706,10 @@ function gluecksrad(){
 /* Meldungen oben im Bild */
 const meldungen=document.createElement("div");meldungen.id="meldungen";meldungen.setAttribute("aria-live","polite");document.body.append(meldungen);
 function meldung(t){const d=document.createElement("div");d.textContent=t;meldungen.append(d);setTimeout(()=>d.remove(),4200)}
-function erfolg(id){if(S.erf.includes(id))return;S.erf.push(id);S.gems+=10;meldung("🏆 Neuer Erfolg: "+ERF.find(e=>e[0]===id)[1]+" · +10 💎")}
+/* Die 10 Diamanten je Erfolg holt man unter „Erfolge“ ab. S.erflohn = schon abgeholt, alte Erfolge gelten als abgeholt */
+function erfFrei(){if(!Array.isArray(S.erflohn))S.erflohn=[...S.erf];return S.erf.filter(id=>!S.erflohn.includes(id)&&ERF.some(e=>e[0]===id))}
+function erfHolen(ids){const l=erfFrei().filter(id=>ids.includes(id));if(!l.length)return;S.erflohn.push(...l);S.gems+=10*l.length;sichern();zeigGems();eventZeigen();ton([523,659,784,1047]);konfetti();const y=scrollY;erfolge();scrollTo(0,y)}
+function erfolg(id){if(S.erf.includes(id))return;erfFrei();S.erf.push(id);meldung("🏆 Neuer Erfolg: "+ERF.find(e=>e[0]===id)[1]+" · Hol dir 10 💎 ab");eventZeigen()}
 
 /* Tagesaufgaben: jeden Tag drei andere, ganz ohne Internet */
 const AUFGABEN=[["sieg","🐾","Rette 3 Katzen",3],["perfekt","✨","Gewinne ein Level ohne Fehler",1],["mutig","🧠","Löse ein ganzes Wort auf einmal",1],["serie","🔥","Triff 3-mal eine Dreierserie",3],["tag","📅","Löse das Tagesrätsel",1],["zeit","⏱","Gewinne im Zeitmodus",1],["futter","🐟","Füttere deine Katzen",1],["quiz","❓","Beantworte 5 Quizfragen richtig",5],["mathe","🧮","Löse 6 Rechenaufgaben",6],["spruch","💬","Ergänze ein Sprichwort",1]];
@@ -7736,6 +7757,7 @@ function eventZeigen(){
   document.querySelector('[data-m="Glücksrad"]').classList.toggle("punkt",S.rad!==heute());
   document.querySelector('[data-m="Aufgaben"]').classList.toggle("punkt",l.some(x=>(S.auf.n[x[0]]||0)<x[3]));
   document.querySelector('[data-m="Tagesrätsel"]').classList.toggle("punkt",S.tag!==heute());
+  document.querySelector('#leiste [data-v="erf"]').classList.toggle("punkt",albumFrei().length+erfFrei().length>0);
   document.querySelector('#leiste [data-v="haus"]').classList.toggle("punkt",S.kiste!==heute());
   document.querySelector('#leiste [data-v="spielarten"]').classList.toggle("punkt",S.rad!==heute()||S.tag!==heute()||bonusFrei>0||!!serieHeute());
 }
@@ -7750,14 +7772,17 @@ function geschafft(){
   if(s.n===e.ziel){S.gems+=e.lohn;(S.medaillen??=[]).push(e.bild+" "+e.name+" "+new Date().getFullYear());meldung(e.bild+" Event geschafft! Medaille und +"+e.lohn+" 💎");goldDazu(3,"Event geschafft");erfolg("event")}
   S.album??=[];const w=B.w,fehlt=[0,1,2,3,4].filter(i=>!S.album.includes(w+"-"+i));
   if(fehlt.length&&Math.random()<(kann("monty")&&!modus?.65:.45)){const i=fehlt[Math.random()*fehlt.length|0];S.album.push(w+"-"+i);meldung("📖 Neues Sammelbild: "+ALBUM[w][1][i]+" ("+ALBUM[w][0]+")");
-    if(fehlt.length===1){S.gems+=50;meldung("📖 Albumseite "+ALBUM[w][0]+" ist voll! +50 💎")}if(S.album.length>=25)erfolg("album");if(S.album.length>=50)erfolg("album50");if(S.album.length===ALBUM.length*5)erfolg("album125")}
-  wortGemerkt();inselMelden();
+    if(fehlt.length===1)meldung("📖 Albumseite "+ALBUM[w][0]+" ist voll! Hol dir deine Belohnung ab.");if(S.album.length>=25)erfolg("album");if(S.album.length>=50)erfolg("album50");if(S.album.length===ALBUM.length*5)erfolg("album125")}
+  wortGemerkt();inselMelden();eventZeigen();
   if(S.gerettet>=50)erfolg("retter");
 }
+/* Volle Albumseiten: S.albumlohn merkt sich, wofür es die 50 Diamanten schon gab. Früher kamen sie von selbst, alte volle Seiten gelten als abgeholt */
+function albumFrei(){const voll=ALBUM.map((_,w)=>w).filter(w=>[0,1,2,3,4].every(i=>S.album?.includes(w+"-"+i)));if(!Array.isArray(S.albumlohn))S.albumlohn=voll;return voll.filter(w=>!S.albumlohn.includes(w))}
+function albumHolen(w){if(!albumFrei().includes(w))return;S.albumlohn.push(w);S.gems+=50;sichern();zeigGems();eventZeigen();ton([523,659,784,1047]);konfetti();const y=scrollY;album();scrollTo(0,y)}
 function albumZeigen(o){
-  S.album??=[];const d=document.createElement("div");
-  d.innerHTML=`<h2>📖 Sammelalbum ${S.album.length}/${ALBUM.length*5}</h2>`+ALBUM.map(([n,l],w)=>`<span class="albumname">${w>S.tor&&!S.album.some(x=>x.startsWith(w+"-"))?`Welt ${w+1} ist noch verborgen`:n}</span><div class="album">${l.map((b,i)=>S.album.includes(w+"-"+i)?`<div>${b}</div>`:'<div class="fehlt">?</div>').join("")}</div>`).join("")+`<h2>⚔️ Besiegte Bosse ${(S.bosse||[]).length}/${BOSSE.length}</h2><div class="album bosse">${BOSSE.map((b,i)=>(S.bosse||[]).includes(i)?`<div>${b[1]}<small>${b[2]}</small></div>`:'<div class="fehlt">?</div>').join("")}</div><h2>🏅 Medaillen</h2><p>${(S.medaillen||[]).join("<br>")||"Noch keine. Schaffe das aktuelle Event!"}</p>`;
-  o.append(d);
+  S.album??=[];const d=document.createElement("div"),frei=albumFrei();
+  d.innerHTML=`<h2>📖 Sammelalbum ${S.album.length}/${ALBUM.length*5}</h2>`+ALBUM.map(([n,l],w)=>`<span class="albumname">${w>S.tor&&!S.album.some(x=>x.startsWith(w+"-"))?`Welt ${w+1} ist noch verborgen`:n}${S.albumlohn.includes(w)?" <small>✅ Belohnung abgeholt</small>":""}</span><div class="album${frei.includes(w)?" voll":""}">${l.map((b,i)=>S.album.includes(w+"-"+i)?`<div>${b}</div>`:'<div class="fehlt">?</div>').join("")}</div>${frei.includes(w)?`<button class="albumlohn" data-w="${w}">🎁 Belohnung abholen: +50 💎</button>`:""}`).join("")+`<h2>⚔️ Besiegte Bosse ${(S.bosse||[]).length}/${BOSSE.length}</h2><div class="album bosse">${BOSSE.map((b,i)=>(S.bosse||[]).includes(i)?`<div>${b[1]}<small>${b[2]}</small></div>`:'<div class="fehlt">?</div>').join("")}</div><h2>🏅 Medaillen</h2><p>${(S.medaillen||[]).join("<br>")||"Noch keine. Schaffe das aktuelle Event!"}</p>`;
+  d.querySelectorAll(".albumlohn").forEach(b=>b.onclick=()=>albumHolen(+b.dataset.w));o.append(d);
 }
 function karteMitte(){const f=$("rahmen");f.scrollTop=pos(position)[1]*f.clientWidth/340-f.clientHeight*.6}
 new ResizeObserver(()=>{if(!$("karte").hidden)karteMitte()}).observe($("rahmen"));
@@ -8126,7 +8151,7 @@ karteKnopf("So geht’s","❔","Alle Erklärungen zum Nachlesen",()=>{
 /* ---- Neue Katze bezahlbar ---- S.katzentipp merkt sich, welche schon gemeldet wurden.
    Sinken die Diamanten deutlich unter den Preis, darf die Katze später wieder gemeldet werden */
 function neueKatzen(){
-  const da=FIGUREN.filter(([,n,p,,sperre])=>p&&!sperre&&!S.kauf.includes(n));
+  const da=FIGUREN.filter(([k,n,p,,sperre])=>p&&!sperre&&!S.kauf.includes(n)&&!katzeZu(k));
   S.katzentipp=(S.katzentipp||[]).filter(w=>{const f=da.find(x=>x[0]===w);return f&&(f[2].g?goldStand()>=f[2].g:S.gems>=f[2]*.9)});
   return da.filter(f=>reicht(f[2])&&!S.katzentipp.includes(f[0])).sort((a,b)=>preisWert(b[2])-preisWert(a[2]));
 }
@@ -8421,6 +8446,9 @@ setInterval(()=>{
    S.ep = alle Punkte. Level n braucht 100 + 50·(n-1) Punkte bis zum nächsten.
    Gutschreiben überall mit epDazu(punkte, grund), Stand mit spielerLevel(). */
 if(!Number.isFinite(S.ep)||S.ep<0)S.ep=S.sterne.reduce((a,b)=>a+(b||0),0)*20+(S.gerettet||0)*10+S.erf.length*50+(S.bosse||[]).length*40;
+/* Bessere Katzen gibt es erst ab diesem Spielerlevel: gewöhnlich, selten, episch, legendär. Wer eine schon hat, behält sie */
+const KATZENAB=[1,5,10,15];
+function katzeZu(k){const f=FIGUREN.find(x=>x[0]===k),ab=KATZENAB[rangNr(k)];return!f||!f[2]||f[4]||kittenVon(k)||S.kauf?.includes(f[1])||spielerLevel().l>=ab?0:ab}
 function spielerLevel(ep=S.ep){let l=1,r=Math.max(0,Math.floor(ep)||0);while(r>=100+50*(l-1)){r-=100+50*(l-1);l++}return{l,hat:r,braucht:100+50*(l-1)}}
 if(!Number.isFinite(S.eplevel))S.eplevel=spielerLevel().l;
 let aufstieg=[];
@@ -8431,9 +8459,10 @@ function epDazu(n,grund){
   sichern();zeigGems();window.leisteZeigen?.();return n;
 }
 function aufstiegZeigen(){
-  const l=aufstieg[aufstieg.length-1];let g=0,p=0;for(const x of aufstieg){const r=aufstiegLohn(x);g+=r.gems;p+=r.gold}aufstieg=[];
-  const o=fenster("Level aufgestiegen!",`<div class="epbild"><b>${l}</b></div><p>Du bist jetzt <b>Spielerlevel ${l}</b>.</p><div class="eplohn"><span>💎 +${g}</span>${p?`<span>${GPF} +${p}</span>`:""}${lebenAktiv()?"<span>😺 Leben voll</span>":""}</div>`);
-  o.classList.add("epauf");o.querySelector(".epbild").prepend(katzenBild(S.figur||"",S.hut||""));o.querySelector(".zu").textContent="Super!";ton([523,659,784,1047,1319]);konfetti();
+  const l=aufstieg[aufstieg.length-1];let g=0,p=0;for(const x of aufstieg){const r=aufstiegLohn(x);g+=r.gems;p+=r.gold}const frei=[3,2,1].find(i=>aufstieg.includes(KATZENAB[i]))||-1,neuKatzen=frei<0?[]:FIGUREN.filter(f=>f[2]&&!f[4]&&!kittenVon(f[0])&&rangNr(f[0])===frei&&!S.kauf?.includes(f[1]));aufstieg=[];
+  const o=fenster("Level aufgestiegen!",`<div class="epbild"><b>${l}</b></div><p>Du bist jetzt <b>Spielerlevel ${l}</b>.</p><div class="eplohn"><span>💎 +${g}</span>${p?`<span>${GPF} +${p}</span>`:""}${lebenAktiv()?"<span>😺 Leben voll</span>":""}</div>${neuKatzen.length?`<p>🔓 ${rangHtml(neuKatzen[0][0])} Diese Katzen kannst du jetzt kaufen: <b>${neuKatzen.map(f=>f[1].replace(/^\S+ /,"")).join(", ")}</b></p><div class="reihe"><button class="hin">🛍️ Ansehen</button></div>`:""}`);
+  o.classList.add("epauf");o.querySelector(".epbild").prepend(katzenBild(S.figur||"",S.hut||""));o.querySelector(".zu").textContent=neuKatzen.length?"Später":"Super!";ton([523,659,784,1047,1319]);konfetti();
+  if(neuKatzen.length)o.querySelector(".hin").onclick=()=>{o.remove();zurKatze(neuKatzen[0][0])};
 }
 /* Das Fenster kommt erst, wenn gerade kein Level läuft */
 setInterval(()=>{if(aufstieg.length&&ende&&!document.hidden&&!besetzt()&&modus!=="online"&&performance.now()-gehtLos>2000&&performance.now()-epZeit>1400)aufstiegZeigen()},400);
@@ -8580,6 +8609,25 @@ leisteZeigen();zeigeKarte();
 const meldungSofort=meldung,meldeSchlange=[];
 meldung=function(t){if(!meldeSchlange.includes(t))meldeSchlange.push(t);if(meldeSchlange.length>8)meldeSchlange.shift();meldungPumpe()};
 function meldungPumpe(){while(meldeSchlange.length&&meldungen.childElementCount<2&&!document.querySelector(".mondspiel.laeuft")&&($("spiel").hidden||ende))meldungSofort(meldeSchlange.shift())}
+/* Meldungen mit Ziel: „Hin“ oder „Später“. Neue Meldung mit Ziel: hier eine Zeile anlegen.
+   Sie warten, solange ein Level oder ein Fenster offen ist, damit „Hin“ nie ein Leben kostet */
+const MELDEZIEL=[[/^🏘️ .* fertig! Schau/,"🏘️ Zum Dorf",()=>katzendorf()],[/ist jetzt Katzenlevel/,"🐈 Zur Katze",()=>pflegen()],[/ist jetzt eine Jungkatze|ist erwachsen!$/,"🐾 Zur Katze",()=>pflegen()],
+  [/^🏆 (Neuer Erfolg|\d+ Erfolge warten)/,"🏆 Abholen",()=>erfolge()],[/^📖 Albumseite/,"📖 Abholen",()=>{album();setTimeout(()=>document.querySelector(".albumlohn")?.scrollIntoView({block:"center"}),50)}],[/^🎨 Neu für dein Profil/,"🎨 Zum Profil",()=>$("liga-ich").click()]];
+const zielWarten=[],zielFrei=()=>($("spiel").hidden||ende&&!duell&&modus!=="online")&&!besetzt()&&!document.hidden;
+const meldungOhne=meldung;meldung=function(t){if(!MELDEZIEL.some(z=>z[0].test(t)))return meldungOhne(t);if(!zielWarten.includes(t))zielWarten.push(t);if(zielWarten.length>6)zielWarten.shift();zielPumpe()};
+function zielPumpe(){
+  const da=meldungen.querySelector(".mitziel"),frei=zielFrei();
+  if(da){if(!frei){zielWarten.unshift(da.dataset.t);da.remove()}return}
+  if(!frei||!zielWarten.length)return;
+  let t=zielWarten.shift();
+  /* Mehrere Erfolge kommen als eine Meldung. Wer schon bei den Erfolgen ist, sieht sie dort */
+  if(t.startsWith("🏆")){for(let i;(i=zielWarten.findIndex(x=>x.startsWith("🏆")))>=0;)zielWarten.splice(i,1);const n=erfFrei().length;if(!n||!$("erf").hidden)return;if(n>1)t=`🏆 ${n} Erfolge warten · Hol dir ${n*10} 💎 ab`}
+  const[,name,los]=MELDEZIEL.find(z=>z[0].test(t)),d=document.createElement("div"),r=document.createElement("span"),hin=document.createElement("button"),zu=document.createElement("button");
+  d.className="mitziel";d.dataset.t=t;d.textContent=t;r.className="mziel";hin.className="hin";hin.type=zu.type="button";hin.textContent=name;zu.textContent="Später";
+  hin.onclick=()=>{d.remove();if(t.startsWith("🏆"))zielWarten.splice(0,zielWarten.length,...zielWarten.filter(x=>!x.startsWith("🏆")));if(!zielFrei())return;ton([660,880]);los();scrollTo(0,0)};zu.onclick=()=>{d.remove();ton([440])};
+  r.append(hin,zu);d.append(r);meldungen.append(d);setTimeout(()=>d.remove(),12000);
+}
+setInterval(zielPumpe,400);
 setInterval(meldungPumpe,400);
 </script>
 <script>
@@ -8721,7 +8769,8 @@ const zuhausePflege=zuhause;zuhause=function(){zuhausePflege();haus.querySelecto
 <script>
 /* ---- Familie: Körbchen, Kitten und Steckbrief ---- Ein Reiter unter Zuhause.
    S.korb = {m, v, t, bis}, S.korbpause[katze] = ab wann wieder Nachwuchs geht. Vererbung steht in nachwuchs.js */
-const KORBPREIS={gems:200,gold:1},KORBZEIT=8*36e5,KORBPAUSE=24*36e5;
+/* Was ein Nest kostet: seltene Eltern kosten mehr, jedes weitere Kitten eine Goldpfote extra (höchstens 5) */
+const korbPreis=(m,v)=>{const a=rangNr(m),b=rangNr(v);return{gems:300+150*(a+b),gold:1+Math.max(a,b)+Math.min(5,S.kittennr||0)}},KORBLEVEL=3,KORBZEIT=8*36e5,KORBPAUSE=24*36e5;
 S.kitten.forEach(kittenZeigen);
 const eigeneKatzen=()=>FIGUREN.filter(f=>!f[0]||kittenVon(f[0])||S.kauf?.includes(f[1])).map(f=>f[0]);
 const nameVon=k=>FIGUREN.find(f=>f[0]===k)?.[1].split(" ")[1]||"Unbekannt";
@@ -8731,7 +8780,7 @@ if(S.korb&&S.korb.bis>Date.now()+KORBZEIT)S.korb.bis=Date.now()+KORBZEIT;
 /* Warum eine Katze gerade keinen Nachwuchs bekommen kann, leer heißt: geht */
 function korbGrund(k){
   const s=katzenStand(k),p=S.korbpause?.[k]||0;
-  if(kittenVon(k)&&kittenStufe(k)<2)return"noch zu klein";if(s.level<2)return"erst ab Katzenlevel 2";if(s.laune<60)return"erst mit guter Laune";
+  if(kittenVon(k)&&kittenStufe(k)<2)return"noch zu klein";if(s.level<KORBLEVEL)return"erst ab Katzenlevel "+KORBLEVEL;if(s.laune<60)return"erst mit guter Laune";
   if(p>Date.now())return"ruht sich noch "+Math.ceil((Math.min(p,Date.now()+KORBPAUSE)-Date.now())/36e5)+" Std. aus";return"";
 }
 const zeitText=ms=>{const m=Math.max(1,Math.ceil(ms/6e4));return m>=60?Math.floor(m/60)+" Std. "+(m%60?m%60+" Min.":""):m+" Min."};
@@ -8751,16 +8800,17 @@ function familie(){
 /* ---- Paar aussuchen ---- */
 function paarWaehlen(){
   if(S.korb)return;if(S.kitten.length>=KITTENMAX){fenster("Das Zuhause ist voll",`<p>Du hast schon ${KITTENMAX} Kitten. Im Steckbrief kannst du für eines eine liebe Familie finden.</p>`);return}
-  const alle=eigeneKatzen(),w={m:null,v:null},preisGut=()=>S.gems>=KORBPREIS.gems&&goldStand()>=KORBPREIS.gold;
-  const o=fenster("Wer hat sich lieb?",`<h3>Mama ♀</h3><div class="paar" data-p="m"></div><h3>Papa ♂</h3><div class="paar" data-p="v"></div><p class="paartext"></p><div class="reihe"><button class="ja">🧺 Nest bauen · 💎 ${KORBPREIS.gems} ${GPF} ${KORBPREIS.gold}</button></div>`);o.classList.add("paarwahl");
+  const alle=eigeneKatzen(),w={m:null,v:null},preis=()=>korbPreis(w.m,w.v),preisGut=()=>S.gems>=preis().gems&&goldStand()>=preis().gold;
+  const o=fenster("Wer hat sich lieb?",`<h3>Mama ♀</h3><div class="paar" data-p="m"></div><h3>Papa ♂</h3><div class="paar" data-p="v"></div><p class="paartext"></p><div class="reihe"><button class="ja">🧺 Nest bauen</button></div>`);o.classList.add("paarwahl");
   const ja=o.querySelector(".ja"),text=o.querySelector(".paartext"),stand=()=>{
+    const zwei=w.m!==null&&w.v!==null;ja.innerHTML="🧺 Nest bauen"+(zwei?` · 💎 ${preis().gems} ${GPF} ${preis().gold}`:"");
     const nah=w.m!==null&&w.v!==null&&verwandt(w.m,w.v);ja.disabled=w.m===null||w.v===null||nah||!preisGut();
-    text.textContent=nah?"Die beiden sind Familie und bleiben beste Freunde.":w.m!==null&&w.v!==null?preisGut()?`${nameVon(w.m)} und ${nameVon(w.v)} schmusen schon.`:`Für das Nest brauchst du ${KORBPREIS.gems} Diamanten und ${goldText(KORBPREIS.gold)}.`:"Wähle eine Mama und einen Papa.";
+    text.textContent=nah?"Die beiden sind Familie und bleiben beste Freunde.":w.m!==null&&w.v!==null?preisGut()?`${nameVon(w.m)} und ${nameVon(w.v)} schmusen schon.`:`Für das Nest brauchst du ${preis().gems} Diamanten und ${goldText(preis().gold)}. Du hast ${S.gems} und ${goldStand()}.`:"Wähle eine Mama und einen Papa. Je seltener die beiden sind, desto mehr kostet das Nest.";
     o.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",w[b.parentNode.dataset.p]===b.dataset.k))};
   for(const p of["m","v"]){const box=o.querySelector(`[data-p=${p}]`),l=alle.filter(k=>istKater(k)===(p==="v"));if(!l.length)box.innerHTML="<p>"+(p==="v"?"Du hast noch keinen Kater. Nebel gibt es im Shop schon für 400 💎.":"Du hast noch keine Kätzin.")+"</p>";
     for(const k of l.sort((a,b)=>!!korbGrund(a)-!!korbGrund(b))){const g=korbGrund(k),b=document.createElement("button"),n=document.createElement("b"),s=document.createElement("small");b.dataset.k=k;b.disabled=!!g;n.textContent=nameVon(k);s.textContent=g||rangVon(k)[0];b.append(katzenBild(k,""),n,s);b.onclick=()=>{w[p]=k;ton([p==="m"?784:523]);stand()};box.append(b)}}
   stand();
-  ja.onclick=()=>{if(ja.disabled||S.korb)return;S.gems-=KORBPREIS.gems;S.gold=goldStand()-KORBPREIS.gold;const t=Date.now(),erst=!S.kittennr;S.korb={m:w.m,v:w.v,t,bis:t+(erst?36e5:KORBZEIT)};S.korbpause={...S.korbpause,[w.m]:t+KORBPAUSE,[w.v]:t+KORBPAUSE};sichern();ton([523,659,784,1047]);o.remove();familie()};
+  ja.onclick=()=>{if(ja.disabled||S.korb)return;if(!preisGut())return;{const p=preis();S.gems-=p.gems;S.gold=goldStand()-p.gold}const t=Date.now(),erst=!S.kittennr;S.korb={m:w.m,v:w.v,t,bis:t+(erst?36e5:KORBZEIT)};S.korbpause={...S.korbpause,[w.m]:t+KORBPAUSE,[w.v]:t+KORBPAUSE};sichern();ton([523,659,784,1047]);o.remove();familie()};
 }
 /* ---- Das Kitten ist da ---- */
 const NAMENMUSTER={m:["Mogli","Keks","Simba","Balu","Krümel","Oskar","Findus","Pumuckl","Teddy","Filou"],w:["Nala","Lotte","Mimiko","Flöckchen","Zimt","Cleo","Mona","Tinka","Honey","Peaches"]};
@@ -8808,7 +8858,7 @@ setInterval(()=>{
   korbGemeldet=true;const o=fenster("Im Körbchen raschelt es!",`<div class="wach">${korbBild(true)}</div><p>${nameVon(S.korb.m)} und ${nameVon(S.korb.v)} haben eine Überraschung für dich.</p><div class="reihe"><button class="hin">🧺 Nachschauen</button></div>`);o.classList.add("epauf");o.querySelector(".zu").textContent="Später";o.querySelector(".hin").onclick=()=>{o.remove();familie()};
 },1300);
 ERF.push(["familie","Kleine Familie","Begrüße dein erstes Kitten."],["grossgezogen","Groß geworden","Ziehe ein Kitten groß."],["kittenleg","Seltener Schatz","Bekomme ein legendäres Kitten."]);
-HILFE.familie=["🧺","Neu: Deine Katzenfamilie",[["💞","Such eine Kätzin und einen Kater mit guter Laune und Katzenlevel 2 aus. Sie bauen ein Nest."],["🎲","Das Kitten kommt nach beiden. Fell, Seltenheit und Fähigkeiten sind jedes Mal eine Überraschung."],["🐾","Pflege das Kitten und spiel mit ihm, dann wird es groß. Im Steckbrief stehen seine Eltern."]]];
+HILFE.familie=["🧺","Neu: Deine Katzenfamilie",[["💞","Such eine Kätzin und einen Kater mit guter Laune und Katzenlevel 3 aus. Ein Nest kostet Diamanten und Goldpfoten."],["🎲","Das Kitten kommt nach beiden. Fell, Seltenheit und Fähigkeiten sind jedes Mal eine Überraschung."],["🐾","Pflege das Kitten und spiel mit ihm, dann wird es groß. Im Steckbrief stehen seine Eltern."]]];
 </script>
 <script>
 /* ---- Wörter und Fragen für den Mond ---- WORT:Hinweis, Frage|richtig|falsch|falsch|falsch */
@@ -9051,7 +9101,7 @@ function mondAus(sieg){
     if(!S.erf.includes("mondflug"))erfolg("mondflug");epDazu(ep);sichern();zeigGems();o.classList.add("sieg");ton([523,659,784,1047,1319]);konfetti();
     html=`<h2>${boss?MONDBOSSE[M.g][0]+" ist besiegt!":"Der Tank ist voll!"}</h2><div class="msterne">${[1,2,3].map(x=>`<i class="${x<=n?"da":""}" style="--i:${x}">★</i>`).join("")}</div><div class="eplohn"><span>💎 +${gems}</span><span>✨ +${ep} EP</span></div>${katzenBalken(undefined,10)}${katze?`<div class="mneu" data-k="${katze}"></div><p><b>${nameVon(katze)}</b> ${zeichen(katze)} zieht bei dir ein!</p><div class="faehig">${faehigHtml(katze)}</div>`:n<3?`<p class="klein">Mehr Luft am Ende bringt mehr Sterne.</p>`:""}`;
   }
-  setTimeout(()=>{if(!o.isConnected)return;const e=document.createElement("div");e.className="mende";e.innerHTML=html+`<div class="mknoepfe"><button class="mkarte">🌙 Karte</button><button class="mweiter">${sieg?i+1<MONDMAX?"Weiter ▶":"Fertig":"Nochmal"}</button></div>`;const k=e.querySelector(".mneu");if(k)k.append(katzenBild(k.dataset.k,""));o.append(e);
+  setTimeout(()=>{if(!o.isConnected)return;const e=document.createElement("div");e.className="mende";e.innerHTML=html+`<div class="mknoepfe"><button class="mkarte">🌙 Karte</button><button class="mweiter">${sieg?i+1<MONDMAX?"Weiter ▶":"Fertig":"Nochmal"}</button></div>`;const k=e.querySelector(".mneu");if(k){k.append(katzenBild(k.dataset.k,""));const b=document.createElement("button");b.textContent="🐈 Zur Katze";b.onclick=()=>{mondZu();zurKatze(k.dataset.k)};e.querySelector(".mknoepfe").prepend(b)}o.append(e);
     e.querySelector(".mkarte").onclick=()=>{mondZu();mondKarte()};e.querySelector(".mweiter").onclick=()=>{mondZu();if(sieg&&(i+1>=MONDMAX||(i+1)%JEGEBIET===0)||lebenAktiv()&&!lebenStand())mondKarte();if(sieg?i+1<MONDMAX&&(i+1)%JEGEBIET:true)mondStart(sieg?i+1:i)}},sieg?1500:700);
 }
 ERF.push(["mondflug","Ein kleiner Schritt","Gewinne dein erstes Mondlevel."],["mondboss","Alienbezwinger","Besiege einen Mondboss."],["mondkoenig","König des Mondes","Besiege alle zehn Mondbosse."]);
@@ -9172,7 +9222,7 @@ karte();
 </script>
 <script>/* rangliste.js, eingebaut */
 window.CAT_ONLINE={"projekt":"cat-rescue-27f73","key":"AIzaSyBAk-VeYp1Eq5fZsB5w3b1vigec0Eyhg3c"};
-window.CAT_APP={"code":25,"name":"1.23","neu":["☁️ Neue Welten liegen jetzt unter Wolken. Erreichst du eine, ziehen die Wolken auf und deine Katze feiert mit dir","🌙 Was dich auf dem Mond erwartet, erfährst du erst dort","📱 Für iPhone und iPad: Das Spiel lässt sich aus Safari auf den Home-Bildschirm legen und startet dann wie eine App","🏆 Mondlevel und Mondsterne zählen jetzt in der Rangliste mit","🌙 Warst du auf dem Mond? Dann gehört dir der Mond-Rahmen fürs Profil. Du kannst ihn wählen, musst aber nicht","⏳ Was für heute erledigt ist, wird grau und zeigt, wann es wieder geht","🐾 Neuer Balken: Du siehst jetzt genau, wie weit es bis zum nächsten Katzenlevel ist","⭐ Auch beim Spielerlevel stehen jetzt Zahlen im Balken","🚀 Ab Level 80 fliegt deine Katze mit der Rakete zum Mond: 150 neue Level warten","🫧 Schwebende Buchstaben, Sternbilder, Kratermemo und Meteore. Achte auf deinen Sauerstoff!","👾 Zehn Mondbosse bewachen ihre Gebiete","🌙 Fünf neue Katzen gibt es nur auf dem Mond","🧺 Deine Katzen können Kitten bekommen! Bau ihnen unter Zuhause bei „Familie“ ein Nest"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
+window.CAT_APP={"code":26,"name":"1.24","neu":["🏆 Rangliste: Level und Sterne jetzt auch getrennt nach Erde und Mond","🎁 Belohnungen für Erfolge und volle Albumseiten holst du dir jetzt in der Sammlung ab","🧺 Ein Nest für Kitten kostet jetzt mehr, je seltener die Eltern sind, und beide brauchen Katzenlevel 3","💡 „Hinweis ansehen“ lässt sich wieder antippen","🛍️ Streichle deine Katze direkt aus dem Shop","🔔 Meldungen bringen dich mit einem Tipp ans Ziel","🔒 Seltene Katzen gibt es ab Spielerlevel 5, epische ab 10 und legendäre ab 15. Deine Katzen behältst du","☁️ Neue Welten liegen jetzt unter Wolken. Erreichst du eine, ziehen die Wolken auf und deine Katze feiert mit dir","🌙 Was dich auf dem Mond erwartet, erfährst du erst dort","📱 Für iPhone und iPad: Das Spiel lässt sich aus Safari auf den Home-Bildschirm legen und startet dann wie eine App","🏆 Mondlevel und Mondsterne zählen jetzt in der Rangliste mit","🌙 Warst du auf dem Mond? Dann gehört dir der Mond-Rahmen fürs Profil. Du kannst ihn wählen, musst aber nicht","⏳ Was für heute erledigt ist, wird grau und zeigt, wann es wieder geht"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
 /* Cat Rescue: Rangliste, Erfolgsvergleich, Spielstand-Sicherung, Online-Bestenliste.
    Eigenes Skript, wird NACH dem Spielskript geladen. Nutzt aus dem Spiel nur:
    S, ERF, FIGUREN, $, sichern, ansicht, zeigeKarte, #modi, #haus.
@@ -9207,6 +9257,7 @@ stil.textContent=`
 #liga .liga-unter:has(:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
 #liga .liga-unter button{min-height:40px;padding:8px 4px;font-size:.9rem;background:none;box-shadow:none}
 #liga .liga-unter [aria-selected=true]{background:#fff;color:#3a1c80}
+#liga .liga-ort{margin-top:-4px;background:none;border:2px solid #ffffff2e}#liga .liga-ort [aria-selected=true]{background:#ffd968;color:#3a1c00}
 #liga .liga-tabs button{padding:10px 2px;font-size:.92rem}
 #liga .liga-kasten{background:#0a1c40b0;border:2px solid #fff4;border-radius:18px;padding:12px;margin-top:12px;box-shadow:0 10px 20px #0005,inset 0 2px 0 #fff3}
 #liga p{margin:6px 0;line-height:1.4}
@@ -9467,14 +9518,18 @@ const LISTEN={
   b3:["b","🌙 Mondsprung","b3",pkt,"Dein Rekord im Mondsprung."],
   b4:["b","🎵 Konzert","b4",pkt,"Dein Rekord im Katzenkonzert."]};
 const GRUPPEN=[["p","🏆 Punkte"],["l","🗺️ Level"],["b","🎮 Bonusspiele"]];
-const wert=x=>reiter==="w"?wochenwert(x):x[reiter];
+/* Level und Sterne lassen sich nach Gesamt, Erde und Mond trennen */
+let ort="a";
+const ORTE=[["a","✨ Gesamt"],["e","🌍 Erde"],["m","🌙 Mond"]],ORTTEXT={l:{e:"Geschaffte Level auf der Erde, höchstens 150.",m:"Geschaffte Level auf dem Mond, höchstens 150."},s:{e:"Alle Sterne aus den Levels auf der Erde.",m:"Alle Sterne aus den Levels auf dem Mond."}};
+const mitOrt=()=>reiter==="l"||reiter==="s",nachOrt=(x,f)=>ort==="a"?x[f]:ort==="m"?mondLesen(x)[f]:x[f]-mondLesen(x)[f];
+const wert=x=>reiter==="w"?wochenwert(x):mitOrt()?nachOrt(x,reiter):x[reiter];
 const zeigWert=x=>LISTEN[reiter][3](wert(x));
 function alleSpieler(){
   const m=new Map(liga().freunde.map(f=>[f.i,f]));
   if(liga().online)for(const x of online.spieler.values())m.set(x.i,x);
   const selbst=ich();m.set(selbst.i,selbst);
   const rang=x=>reiter==="d"?-(wert(x)||1e9):wert(x),leerOk=reiter==="w"||reiter==="p";
-  return[...m.values()].filter(x=>leerOk||wert(x)>0).sort((a,b)=>rang(b)-rang(a)||(reiter==="l"?b.s-a.s:0)||b.p-a.p||a.n.localeCompare(b.n));
+  return[...m.values()].filter(x=>leerOk||wert(x)>0).sort((a,b)=>rang(b)-rang(a)||(reiter==="l"?nachOrt(b,"s")-nachOrt(a,"s"):0)||b.p-a.p||a.n.localeCompare(b.n));
 }
 function kasten(titel,...kinder){const k=neu("div",null,"liga-kasten");if(titel)k.append(neu("b",titel));k.append(...kinder);return k}
 function sagen(t){meldung=t;const e=box.querySelector(".liga-meldung");if(e)e.textContent=t}
@@ -9496,6 +9551,8 @@ function zeige(){
   for(const[g,n] of GRUPPEN)wahl(tabs,g===grp?reiter:Object.keys(LISTEN).find(k=>LISTEN[k][0]===g),n,g===grp);
   for(const[k,x] of Object.entries(LISTEN))if(x[0]===grp)wahl(unter,k,x[1],k===reiter);
   box.append(tabs,unter);
+  if(mitOrt()){const o=neu("div",null,"liga-unter liga-ort");o.setAttribute("role","tablist");o.setAttribute("aria-label","Erde oder Mond");
+    for(const[k,n] of ORTE){const b=knopf(n,()=>{ton([660]);ort=k;zeige()});b.setAttribute("role","tab");b.setAttribute("aria-selected",k===ort);o.append(b)}box.append(o)}
   const m=neu("p",meldung,"liga-meldung");m.setAttribute("aria-live","polite");meldung="";
   const a=alleSpieler(),oben=a.slice(0,3),podest=neu("div",null,"liga-podest"),liste=neu("div");
   for(const pl of[1,0,2]){
@@ -9512,7 +9569,7 @@ function zeige(){
   box.append(...(a.length?[podest,liste]:[]),m);
   if(!a.some(x=>x.i===mich))box.append(neu("p",a.length?"Du stehst hier noch nicht drin. Hol dir einen Platz! 🐾":"Hier steht noch niemand. Sei die Nummer 1! 🐾","liga-gross"));
   if(a.length===1&&a[0].i===mich)box.append(neu("p","Noch bist du allein hier. Schick deine Karte an Freunde und füge ihre ein."));
-  box.append(neu("p",LISTEN[reiter][4]));
+  box.append(neu("p",mitOrt()&&ORTTEXT[reiter][ort]||LISTEN[reiter][4]));if(mitOrt()&&ort==="m"&&!S.mond?.da)box.append(neu("p","🚀 Zum Mond fliegst du ab Level 80."));
 
   const k=neu("div",null,"liga-knoepfe");
   k.append(knopf("📤 Meine Karte teilen",async()=>{
@@ -9625,7 +9682,7 @@ function gekauft(){
 /* Alles zur Auswahl eines Reiters: {v, name, da: gehört mir, offen: darf ich kaufen, preis, wie} */
 function auswahl(teil,w){
   const frei=gekauft(),kurz=t=>t.replace(/^\S+ /,"");
-  if(teil==="k")return FIGUREN.filter(f=>KATZEN.includes(f[0])).map(([v,n,preis,,wie])=>({v,name:kurz(n),da:!v||(S.kauf||[]).includes(n)||frei.includes("k"+v),offen:!wie,preis,wie:wie?wie.includes("Login-Serie")?"Login-Serie":wie.replace(/^\S+ /,""):"",kauf(){(S.kauf??=[]).push(n)}}));
+  if(teil==="k")return FIGUREN.filter(f=>KATZEN.includes(f[0])).map(([v,n,preis,i,fest])=>[v,n,preis,i,fest||(katzeZu(v)?"🔒 Spielerlevel "+katzeZu(v):"")]).map(([v,n,preis,,wie])=>({v,name:kurz(n),da:!v||(S.kauf||[]).includes(n)||frei.includes("k"+v),offen:!wie,preis,wie:wie?wie.includes("Login-Serie")?"Login-Serie":wie.replace(/^\S+ /,""):"",kauf(){(S.kauf??=[]).push(n)}}));
   if(teil==="h")return HUETE.filter(h=>KOSTUEME.includes(h[0])).map(([v,name,preis,,wie])=>({v,name,da:!v||(S.huete||[]).includes(v)||frei.includes("h"+v),offen:!wie,preis,wie:wie?"Login-Serie":"",kauf(){(S.huete??=[]).push(v)}}));
   return{r:RAHMEN,c:FARBEN,t:TITEL}[teil].map(([name,preis,ok,wie],v)=>({v,name,da:!preis&&(!ok||ok(w))||frei.includes(teil+v),offen:!ok||ok(w),preis,wie,kauf(){frei.push(teil+v)}}))
     /* Den Mond-Rahmen verrät die Auswahl erst nach der ersten Landung */
@@ -9849,7 +9906,7 @@ function duellErgebnis(){
     if(s.n<RUNDEN){m.textContent=d.g.n+" spielt noch (Wort "+(s.n+1)+" von "+RUNDEN+"). Du findest das Ergebnis später auch unter Online-Duell.";return false}
     const ich=d.s-s.s||(d.s?Math.sign(Math.round(s.ms/1000)-Math.round(d.ms/1000)):0),lohn=ich>0?15:5;
     d.fertig=true;S.gems+=lohn;let neuErf=false;if(typeof epDazu==="function")epDazu(ich>0?60:25,"Online-Duell");
-    if(ich>0){l.siege=(l.siege||0)+1;if(!S.erf.includes("duell")){S.erf.push("duell");neuErf=true}}
+    if(ich>0){l.siege=(l.siege||0)+1;if(!S.erf.includes("duell")){erfolg("duell");neuErf=true}}
     sichern();zeigGems();
     oben.textContent=ich>0?"🏆 Du hast gewonnen!":ich<0?d.g.n+" hat gewonnen. Gut gekämpft! 🐾":"Unentschieden! 🤝";
     m.textContent="+"+lohn+" 💎"+(neuErf?" Neuer Erfolg: Duellsieger":"");
