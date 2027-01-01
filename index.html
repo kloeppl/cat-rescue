@@ -686,7 +686,7 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 #insel{background:#8fcdf0;-webkit-user-select:none;user-select:none}
 .stab{display:none;position:absolute;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#ffffff38;border:3px solid #ffffff90;pointer-events:none}
 .stab i{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#fffffff0;box-shadow:0 3px 8px #0005}
-.blende3{display:none;position:absolute;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 2000px #14142e;pointer-events:none}
+.blende3{position:absolute;inset:0;background:#14142e;pointer-events:none}
 /* Neujahrs-Event */
 #njband{display:flex;align-items:center;gap:.7rem;width:100%;margin:.5rem 0;text-align:left;background:linear-gradient(120deg,#1b1f5e,#5a2a8f 60%,#b8336f);color:#fff;border:2px solid #ffd76a;box-shadow:0 5px 0 #12143f}
 #njband[hidden]{display:none}#njband span{font-size:1.8rem}#njband b{display:block;color:#ffe27a;font-variant-numeric:tabular-nums}
@@ -705,6 +705,28 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 .zoom3{position:absolute;right:10px;top:10px;display:grid;gap:8px}.zoom3 button{width:46px;height:46px;padding:0;border-radius:50%;border:2px solid #fff;background:#23407fd9;color:#fff;font-size:1.6rem;font-weight:bold;line-height:1;box-shadow:0 3px 8px #0005}.zoom3 button:disabled{opacity:.4}
 /* Tasten wie auf dem Handy: 11, 11 und 7 in der Mitte */
 #tasten{grid-template-columns:repeat(22,1fr);gap:6px 0}#tasten button{grid-column:span 2;margin:0 2px;min-width:0}#tasten button:nth-child(23){grid-column:5/span 2}
+
+/* ===== Dorf: Aufgaben und Besuche ===== */
+.dorf3 .licht{display:none}
+.dorfheute{position:absolute;left:10px;top:10px;display:flex;gap:9px;padding:9px 13px;border:2px solid #fff;border-radius:20px;background:#23407fd9;color:#fff;font-weight:bold;font-size:.9rem;box-shadow:0 3px 8px #0005}
+.dorfheute.fertig{background:#2f9e44e6}
+.besuchtun{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 4px}
+.besuchtun button{position:relative;padding:8px 2px 9px;border:0;border-radius:16px;color:#4a2500;background:linear-gradient(#fff3cf,#ffd27a);box-shadow:0 4px 0 #b9802f,inset 0 2px 0 #fff9;font-weight:bold;font-size:.82rem}
+.besuchtun button>span{display:block;font-size:1.8rem;line-height:1.25}
+.besuchtun .da::after{content:"✓";position:absolute;right:5px;top:4px;width:20px;height:20px;line-height:20px;border-radius:50%;background:#2f9e44;color:#fff;font-size:.8rem}
+.freundstand{display:flex;align-items:center;gap:10px;margin-top:10px;color:#ffe27a}.freundstand b{white-space:nowrap}.freundstand .balken{flex:1;margin:0}
+.besuchtext{min-height:2.7em;margin:6px 0;text-align:center}
+.tier.wirt{width:92px;margin-left:-46px}
+.tier.huepft .kbild{animation:freudenhupf .42s ease-in-out 3}
+.tier.schnurrt .kbild{animation:schnurren .12s linear infinite alternate}
+@keyframes freudenhupf{50%{transform:translateY(-24px) scale(.96,1.08)}}
+@keyframes schnurren{from{transform:rotate(-2.500deg)}to{transform:rotate(2.500deg)}}
+.blase{position:absolute;left:58%;top:-26px;padding:3px 9px;border-radius:16px 16px 16px 3px;background:#fff;font-style:normal;font-size:1.5rem;line-height:1.3;box-shadow:0 3px 6px #0004;animation:blaseauf .25s ease-out}
+@keyframes blaseauf{from{transform:scale(0)}}
+.fliegt{position:absolute;left:0;top:0;z-index:70;font-style:normal;font-size:2.1rem;pointer-events:none}
+#raum .zimmerfund{position:absolute;z-index:45;padding:6px;border:0;background:none;box-shadow:none;font-size:1.25rem;line-height:1;opacity:.85}
+.gaben{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.radkasten .gaben button{padding:10px 0;font-size:2rem;border:0;border-radius:16px;background:#ffffff22}
+.besuch+#hausbild{height:92px}
 </style>
 </head>
 <body>
@@ -2415,9 +2437,9 @@ function katzendorf(){
   box.stand=()=>({treffer,antippen,reihe,du,cam,drehe:x=>dreh=x});
   /* Mit WebGL übernimmt das 3D-Dorf, sonst bleibt diese gezeichnete Ansicht */
   drei=typeof dorf3d==="function"?dorf3d({box,info,reihe:()=>reihe,sag,geladen:()=>geladen,kiste:kisteAuf}):null;
-  if(drei){box.stand=drei.stand;begruessen()}else requestAnimationFrame(bild);
+  if(drei){box.stand=drei.stand;drei.sagen("Willkommen im Katzendorf","Oben siehst du, was es heute zu tun gibt. Tippe irgendwohin, dann läuft deine Katze los.",9)}else requestAnimationFrame(bild);
   /* Mitspieler kommen aus der Rangliste, wenn sie eingebaut ist */
-  window.dorfNachbarn?.().then(l=>{if(nr!==inselLauf||!box.isConnected)return;const leer=!nachbarn.length;const gleich=JSON.stringify(nachbarn)===JSON.stringify(l);nachbarn=l;belegen();if(!gleich)drei?.dazu();if(leer)begruessen()}).catch(()=>{});
+  window.dorfNachbarn?.().then(l=>{if(nr!==inselLauf||!box.isConnected)return;const leer=!nachbarn.length;const gleich=JSON.stringify(nachbarn)===JSON.stringify(l);nachbarn=l;belegen();if(!gleich)drei?.dazu();if(leer&&!drei)begruessen();const post=()=>setTimeout(()=>{if(nr!==inselLauf||!box.isConnected)return;if(document.getElementById("rad"))post();else gabenAuspacken()},1500);post()}).catch(()=>{});
 }
 
 /* ---- Reiter ---- */
@@ -2493,12 +2515,72 @@ function besuchen(x,z=0){
   const c=document.createElement("canvas");c.id="hausbild";c.className="flach";haus.append(kopf,c);hausVorschau(c,h);
   if(HAEUSER[h.gr][2]>1)haus.append(zimmerReiter(h,z,i=>besuchen(x,i)));
   const raum=zimmerBauen(h,z),reihe=document.createElement("div");reihe.id="tiere";
-  const wirt=hauskatze(x.k);wirt.replaceChildren(katzenBild(x.k,x.hut));const s=document.createElement("small");s.textContent="von "+x.n;wirt.append(s);const gast=hauskatze(S.figur||"");reihe.append(wirt,gast);raum.append(reihe);spazieren(reihe);
+  const wirt=hauskatze(x.k);wirt.classList.add("wirt");wirt.replaceChildren(katzenBild(x.k,x.hut));const s=document.createElement("small");s.textContent="von "+x.n;wirt.append(s);const gast=hauskatze(S.figur||"");reihe.append(wirt,gast);raum.append(reihe);spazieren(reihe);
   const t=document.createElement("p");t.textContent=h.leer?x.n+" hat noch die ältere App und konnte das Haus noch nicht einrichten.":Object.values(h.pos).some(p=>p[0]===z)?HAEUSER[h.gr][0]+", "+ZIMMER[z]+". Deine Katze ist mitgekommen.":"Hier stehen noch keine Möbel.";haus.append(raum,t);
   if(window.dorfVergleich)haus.append(knopfDorf("⚔️ Mit "+x.n+" vergleichen",()=>window.dorfVergleich(x.i),"zumshop"));
   if(S.besuche?.tag!==heute())S.besuche={tag:heute(),bei:[]};
-  if(S.besuche.bei.length<3&&!S.besuche.bei.includes(x.i)){S.besuche.bei.push(x.i);S.gems+=5;sichern();meldung("🚪 Besuch bei "+x.n+": +5 💎")}zeigGems();scrollTo(0,0);
+  if(S.besuche.bei.length<3&&!S.besuche.bei.includes(x.i)){S.besuche.bei.push(x.i);S.gems+=5;sichern();meldung("🚪 Besuch bei "+x.n+": +5 💎");if(typeof epDazu==="function")epDazu(10)}zeigGems();besuchSpiel(x,raum,wirt,gast);scrollTo(0,0);
 }
+</script>
+<script>
+/* ---- Besuche und Freundschaften ----
+   S.freunde = {id: {h: Herzen 0 bis 50, tag: Tag, tat: [heute erledigt], lohn: höchste belohnte Stufe}}
+   S.geschenke = [[an6, nr, tag], …] meine letzten acht Geschenke. Sie reisen als "G-…" in der eigenen Erfolgsliste mit,
+   die Empfänger finden sie dort. Es gibt nur feste Geschenke, keine freien Texte. S.bekommen = schon abgeholte */
+/* Nur hinten verlängern: Die Nummer steht im Code */
+const GABEN=[["🐟","einen Fisch"],["🧶","ein Wollknäuel"],["🌷","eine Blume"],["🍪","einen Keks"],["🎀","eine Schleife"],["⭐","einen Stern"],["🥛","eine Milch"],["💗","ein Herz"],["🎁","ein Päckchen"],["🦋","einen Schmetterling"]];
+const FREUND=[[0,"Noch unbekannt"],[5,"Bekannt"],[12,"Freunde"],[25,"Gute Freunde"],[45,"Beste Freunde"]],FREUNDLOHN=[0,20,40,80,0];
+const freundVon=i=>{if(!S.freunde||typeof S.freunde!=="object")S.freunde={};const f=S.freunde[i]??={h:0,tag:"",tat:[],lohn:0};if(f.tag!==heute()){f.tag=heute();f.tat=[]}return f};
+const freundStufe=h=>FREUND.reduce((a,x,i)=>h>=x[0]?i:a,0);
+window.freundText=i=>{const f=S.freunde?.[i];return f?.h?", "+FREUND[freundStufe(f.h)][1]+" 💗":""};
+const kurzId=i=>String(i).slice(0,6);
+/* Leben und Erfahrung gibt es nur, wenn die Dateien dafür dabei sind */
+const lebenDa=()=>typeof lebenDazu==="function"&&typeof lebenAktiv==="function"&&lebenAktiv();
+/* Höchstens drei Leben am Tag aus dem Dorf. Ist das Herzglas schon voll, gibt es Diamanten */
+function dorfLohn(grund,ep){
+  if(typeof epDazu==="function")epDazu(ep,grund);if(S.dorfleben?.tag!==heute())S.dorfleben={tag:heute(),n:0};
+  if(lebenDa()&&S.dorfleben.n<3&&lebenDazu(1,grund)>0)S.dorfleben.n++;else{S.gems+=10;meldung("🏘️ "+grund+": +10 💎")}sichern();zeigGems();
+}
+/* Geschenke als Code: je 6 Zeichen Empfänger, 1 Geschenk, 4 Tag */
+const gabenCode=()=>{const l=(Array.isArray(S.geschenke)?S.geschenke:[]).filter(g=>tagNr()-g[2]<8).slice(-8);return l.length?",G-"+l.map(([a,n,t])=>a+n.toString(36)+t.toString(36).padStart(4,"0")).join(""):""};
+window.geschenkCode=gabenCode;
+function gabenLesen(e){const c=String(e||"").split(",").find(x=>/^G-([0-9a-f]{6}[0-9a-z]{5}){1,8}$/.test(x));return c?c.slice(2).match(/.{11}/g).map(x=>[x.slice(0,6),parseInt(x[6],36),parseInt(x.slice(7),36)]).filter(x=>GABEN[x[1]]&&x[2]<=tagNr()+1&&tagNr()-x[2]<8):[]}
+/* Was die Nachbarn mir gebracht haben und noch nicht ausgepackt ist */
+function gabenOffen(){
+  const ich=window.dorfId?.();if(!ich)return[];const weg=new Set(Array.isArray(S.bekommen)?S.bekommen:[]);
+  return nachbarn.flatMap(x=>(x.g||[]).filter(g=>g[0]===kurzId(ich)).map(g=>({x,n:g[1],key:kurzId(x.i)+g[2]}))).filter(g=>!weg.has(g.key)).slice(0,10);
+}
+function gabenAuspacken(){
+  const l=gabenOffen();if(!l.length)return;S.bekommen=[...(Array.isArray(S.bekommen)?S.bekommen:[]),...l.map(g=>g.key)].slice(-150);S.gems+=l.length*5;
+  for(const g of l){const f=freundVon(g.x.i);f.h=Math.min(50,f.h+1)}sichern();zeigGems();ton([523,659,784,1047]);konfetti();
+  const o=fenster("🎁 Post für dich",l.map(g=>`<div class="aufgabe"><span>${GABEN[g.n][0]}</span><div></div><b>5 💎</b></div>`).join("")+"<p>Bedanke dich doch mit einem Gegenbesuch!</p>");
+  o.querySelectorAll(".aufgabe div").forEach((d,i)=>d.textContent=l[i].x.n+" hat dir "+GABEN[l[i].n][1]+" dagelassen.");
+}
+/* Der Besuch selbst: unten stehen vier Dinge, die man mit der Nachbarskatze tun kann */
+function besuchSpiel(x,raum,wirt,gast){
+  const f=freundVon(x.i),leiste=document.createElement("div"),stand=document.createElement("div"),n=x.n;leiste.className="besuchtun";stand.className="freundstand";
+  const blase=(b,z,ms=2200)=>{b.querySelector(".blase")?.remove();const q=document.createElement("i");q.className="blase";q.textContent=z;b.append(q);setTimeout(()=>q.remove(),ms)},huepf=b=>{b.classList.remove("huepft");b.offsetWidth;b.classList.add("huepft");setTimeout(()=>b.classList.remove("huepft"),1300)},regen=(z,m)=>{for(let i=0;i<m;i++)setTimeout(()=>{if(!wirt.isConnected)return;herz(wirt,z);wirt.lastChild.style.left=10+Math.random()*60+"%"},i*130)};
+  const zeigen=()=>{const s=freundStufe(f.h),nx=FREUND[s+1];stand.innerHTML=`<b>${"💗".repeat(s)}${"🤍".repeat(4-s)} ${FREUND[s][1]}</b>${nx?balken(f.h-FREUND[s][0],nx[0]-FREUND[s][0]):"<small>Mehr geht nicht!</small>"}`;leiste.querySelectorAll("button").forEach(b=>b.classList.toggle("da",f.tat.includes(b.dataset.t)))};
+  const tat=(t,h,text)=>{/* Herzen gibt es für jede Sache einmal am Tag */const neu=!f.tat.includes(t);if(neu){f.tat.push(t);f.h=Math.min(50,f.h+h);const s=freundStufe(f.h);if(s>f.lohn){for(let i=f.lohn+1;i<=s;i++){S.gems+=FREUNDLOHN[i];if(i===4)goldDazu(2,"beste Freunde")}f.lohn=s;konfetti();meldung("💗 "+n+" und du: "+FREUND[s][1]+(FREUNDLOHN[s]?" · +"+FREUNDLOHN[s]+" 💎":""));regen("💖",8)}
+      if(["streicheln","fuettern","spielen","geschenk"].every(t=>f.tat.includes(t))&&!f.tat.includes("alles")){f.tat.push("alles");if(S.besuche.ganz!==1){S.besuche.ganz=1;dorfLohn("Schöner Besuch",30)}else if(typeof epDazu==="function")epDazu(10,"Schöner Besuch")}}
+    if(text)stand.dataset.t=text;sichern();zeigGems();zeigen();hinweis.textContent=text||""};
+  const hinweis=document.createElement("p");hinweis.className="besuchtext";hinweis.setAttribute("aria-live","polite");
+  let strich=0,ruhe=false;const streichelt=()=>{strich++;miau(500+Math.random()*200);ton([180,200,180,200],"sine");regen(["💖","💗","✨"][strich%3],2);wirt.classList.add("schnurrt");clearTimeout(wirt._s);wirt._s=setTimeout(()=>wirt.classList.remove("schnurrt"),900);if(strich>=3)tat("streicheln",1,"Schnurr, schnurr! Die Katze von "+n+" kuschelt sich an dich.");else{hinweis.textContent="Noch "+(3-strich)+"-mal streicheln …"}};
+  wirt.onclick=streichelt;gast.onclick=()=>{huepf(gast);miau(640);blase(gast,"😸")};
+  const warten=(ms,f2)=>{if(ruhe)return;ruhe=true;setTimeout(()=>{ruhe=false;if(raum.isConnected)f2()},RUHIG?50:ms)},fliegen=(z,von,nach,ms)=>{const e=document.createElement("i");e.className="fliegt";e.textContent=z;raum.append(e);const r=raum.getBoundingClientRect(),p=b=>{const q=b.getBoundingClientRect();return[q.x-r.x+q.width/2-18,q.y-r.y+q.height*.45]},[a,b]=p(von),[c,d]=p(nach);e.animate?.([{transform:`translate(${a}px,${b}px) scale(.6)`},{transform:`translate(${(a+c)/2}px,${Math.min(b,d)-70}px) scale(1.3) rotate(180deg)`},{transform:`translate(${c}px,${d}px) scale(1) rotate(360deg)`}],{duration:ms,easing:"ease-in-out",fill:"forwards"});setTimeout(()=>e.remove(),ms)};
+  const TUN=[["streicheln","🤚","Streicheln",streichelt],
+    ["fuettern","🐟","Füttern",()=>{if(ruhe)return;if(f.tat.includes("fuettern")){blase(wirt,"😴");hinweis.textContent="Die Katze ist satt und zufrieden. Morgen hat sie wieder Hunger.";return}const eigen=(S.fische||0)>0;if(eigen)S.fische--;fliegen(eigen?"🐟":"🥣",gast,wirt,800);warten(850,()=>{blase(wirt,"😋");huepf(wirt);ton([392,440,523]);regen(eigen?"🐟":"💗",4);tat("fuettern",eigen?3:1,eigen?"Mjam! Selbst geangelter Fisch ist das Allerbeste. 3 Herzen!":"Lecker! Mit einem selbst geangelten Fisch aus dem Teich gibt es 3 Herzen.")})}],
+    ["spielen","🧶","Spielen",()=>{if(ruhe)return;let m=0;const wurf=()=>{const hin=m%2===0;fliegen("🧶",hin?gast:wirt,hin?wirt:gast,620);warten(640,()=>{huepf(hin?wirt:gast);ton([440+m*60]);if(++m<6)wurf();else{blase(wirt,"😹");blase(gast,"😹");regen("⭐",4);miau(700);tat("spielen",2,"Das Wollknäuel flog sechsmal hin und her. Das hat Spaß gemacht!")}})};wurf()}],
+    ["geschenk","🎁","Schenken",()=>{if(ruhe)return;if(f.tat.includes("geschenk")){hinweis.textContent=n+" findet dein Geschenk beim nächsten Besuch im Dorf. Morgen kannst du wieder etwas dalassen.";return}
+      const o=fenster("🎁 Was schenkst du?",'<div class="gaben"></div><p>'+(typeof x.i==="string"?"Dein Geschenk kostet nichts und wartet auf deinen Nachbarn.":"")+"</p>"),g=o.querySelector(".gaben");[0,1,2,3].map(i=>(tagNr()*3+i*3+kurzZahl(x.i))%GABEN.length).filter((v,i,a)=>a.indexOf(v)===i).forEach(i=>{const b=knopfDorf(GABEN[i][0],()=>{o.remove();S.geschenke=[...(Array.isArray(S.geschenke)?S.geschenke:[]),[kurzId(x.i),i,tagNr()]].slice(-8);fliegen(GABEN[i][0],gast,wirt,900);warten(950,()=>{blase(wirt,"😻");huepf(wirt);ton([523,659,784]);regen(GABEN[i][0],5);tat("geschenk",2,"Du hast "+GABEN[i][1]+" dagelassen. "+n+" sieht das beim nächsten Besuch im Dorf.");window.dorfGeaendert?.()})});b.setAttribute("aria-label",GABEN[i][1]);g.append(b)})}]];
+  for(const[t,z,name,fn]of TUN){const b=document.createElement("button");b.dataset.t=t;b.innerHTML=`<span>${z}</span>${name}`;b.onclick=fn;leiste.append(b)}
+  raum.after(stand,leiste,hinweis);zeigen();
+  /* Begrüßung: Die Nachbarskatze freut sich. Ein Fundstück liegt jeden Tag woanders im Zimmer */
+  setTimeout(()=>{if(!raum.isConnected)return;huepf(wirt);miau(560);blase(wirt,["👋","😺","💬"][tagNr()%3]);setTimeout(()=>raum.isConnected&&blase(gast,"😸"),900)},500);
+  hinweis.textContent=(x.g||[]).length?n+" verschenkt gerne etwas. Schau dich um!":"Die Katze von "+n+" freut sich, dass du da bist!";
+  if(!f.tat.includes("fund")){const b=document.createElement("button");b.className="zimmerfund";b.textContent=["🐁","🪶","🔔","🍬","🧦"][kurzZahl(x.i+tagNr())%5].replace("🪶","🎈");b.setAttribute("aria-label","Etwas gefunden");b.style.left=8+kurzZahl(x.i+"a"+tagNr())%80+"%";b.style.top=52+kurzZahl(x.i+"b"+tagNr())%34+"%";b.onclick=()=>{b.remove();f.tat.push("fund");S.gems+=2;ton([784,1047]);sichern();zeigGems();hinweis.textContent="Gut aufgepasst! Du hast etwas Verstecktes gefunden. +2 💎"};raum.append(b)}
+}
+const kurzZahl=t=>[...String(t)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
 </script>
 <script>
 /* three.js r170, MIT-Lizenz, Copyright 2010-2024 Three.js Authors, https://threejs.org */
@@ -6331,15 +6413,15 @@ void main() {
 /* ---- Katzendorf in 3D ---- drei.js ist three.js. Kann das Handy kein WebGL 2, zeigt dorf.js die gezeichnete Ansicht.
    Boden: x nach rechts, z zur Kamera. Alle Türen zeigen zur Kamera. Die Welt wölbt sich nach hinten weg (BIEGE). */
 const BIEGE=.0085,HOEHE3=9.6,WEIT3=13.6;
-const PLATZ3=[[-7.5,-12],[7.5,-12],[-22,-12],[22,-12],[-22,6],[22,6],[-10.5,23],[10.5,23]],BRUNNEN3=[0,4],TEICH3=[10.5,5.5,3.4,2.4],KISTE3=[3.4,1.2],RAND3=[29,-17,33],LAMPEN3=[[0,-8.6],[-14.75,-8.4],[14.75,-8.4],[-14.75,10.4],[14.75,10.4],[-4.9,-.6],[5.6,-.8],[0,20.5]];
+const PLATZ3=[[-7.5,-12],[7.5,-12],[-22,-12],[22,-12],[-22,6],[22,6],[-10.5,23],[10.5,23]],BRUNNEN3=[0,4],TEICH3=[10.5,5.5,3.4,2.4],KISTE3=[3.4,1.2],ERINNERN3=[-11.5,8.2],RAND3=[29,-17,33],LAMPEN3=[[0,-8.6],[-14.75,-8.4],[14.75,-8.4],[-14.75,10.4],[14.75,10.4],[-4.9,-.6],[5.6,-.8],[0,20.5]];
 const jahr3=()=>{const m=new Date().getMonth();return m===11||m<2?"winter":m<5?"fruehling":m<8?"sommer":"herbst"};
-const JAHR3={winter:{gras:"#e9f1f8",gras2:"#d3e2ef",blatt:["#5f9f86","#4d8a78"],tau:"#ffffff",weg:"#d9c6a4",fern:"#dfeaf4"},fruehling:{gras:"#93d667",gras2:"#7cc653",blatt:["#ffb7d2","#7ecb62"],weg:"#ecd29c",fern:"#86cc5c"},sommer:{gras:"#7fcf5b",gras2:"#69bd49",blatt:["#58b650","#45a34a"],weg:"#ecd29c",fern:"#74c553"},herbst:{gras:"#bccb5c",gras2:"#a7b84b",blatt:["#f0953a","#dc5f38"],weg:"#e6c893",fern:"#b1c053"}};
+const JAHR3={winter:{gras:"#dfe9f6",gras2:"#c6d8ec",blatt:["#5f9f86","#4d8a78"],tau:"#ffffff",weg:"#d9c6a4",fern:"#dfeaf4"},fruehling:{gras:"#93d667",gras2:"#7cc653",blatt:["#ffb7d2","#7ecb62"],weg:"#ecd29c",fern:"#86cc5c"},sommer:{gras:"#7fcf5b",gras2:"#69bd49",blatt:["#58b650","#45a34a"],weg:"#ecd29c",fern:"#74c553"},herbst:{gras:"#bccb5c",gras2:"#a7b84b",blatt:["#f0953a","#dc5f38"],weg:"#e6c893",fern:"#b1c053"}};
 let dreiMaler=null,dreiKaputt=false,dreiWeg=0;
 /* WebGL nur einmal anlegen und wiederverwenden */
 function maler3(){
   if(dreiMaler||dreiKaputt)return dreiMaler;
   try{if(typeof DREI==="undefined"||!document.createElement("canvas").getContext("webgl2"))throw 0;
-    dreiMaler=new DREI.WebGLRenderer({antialias:true,powerPreference:"high-performance"});dreiMaler.shadowMap.enabled=true;dreiMaler.shadowMap.type=DREI.PCFSoftShadowMap;
+    dreiMaler=new DREI.WebGLRenderer({antialias:true,powerPreference:"high-performance"});dreiMaler.shadowMap.enabled=true;dreiMaler.shadowMap.type=1/* PCF */;
     dreiMaler.domElement.addEventListener("webglcontextlost",e=>{e.preventDefault();/* Android räumt den Speicher auf: neu anlegen, nach dem vierten Mal gezeichnet weiter */dreiMaler=null;dreiKaputt=++dreiWeg>3;if($("insel")&&!haus.hidden)katzendorf()});
   }catch(e){dreiKaputt=true;dreiMaler=null}return dreiMaler;
 }
@@ -6351,19 +6433,26 @@ function gebogen(m){
     s.vertexShader=s.vertexShader.includes("#include <project_vertex>")?s.vertexShader.replace("#include <project_vertex>","#include <project_vertex>\n"+b+"gl_Position=projectionMatrix*mvPosition;"):s.vertexShader.replace("gl_Position = projectionMatrix * mvPosition;",b+"gl_Position=projectionMatrix*mvPosition;")};
   m.customProgramCacheKey=()=>"gebogen"+m.type;return m;
 }
-const stoff3=o=>gebogen(new DREI.MeshLambertMaterial(o)),bunt3=()=>stoff3({vertexColors:true});
+let BUNT3,LEUCHT3,RAUCH3,FLECK3,FLECKG3;
+/* Gemeinsame Stoffe bleiben bestehen, sonst müsste die Grafikkarte sie ständig neu übersetzen und das Bild hinge */
+function stoffe3(){
+  if(BUNT3)return;const T=DREI,b=m=>{m.userData.bleibt=true;return gebogen(m)},rund=(f,n=64)=>flaeche3(n,n,g=>{const v=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);v.addColorStop(0,f+"ff");v.addColorStop(.5,f+"aa");v.addColorStop(1,f+"00");g.fillStyle=v;g.fillRect(0,0,n,n)});
+  BUNT3=b(new T.MeshLambertMaterial({vertexColors:true}));LEUCHT3=b(new T.MeshBasicMaterial({vertexColors:true}));
+  RAUCH3=b(new T.SpriteMaterial({map:rund("#ffffff"),transparent:true,opacity:.55,depthWrite:false}));FLECK3=b(new T.MeshBasicMaterial({map:rund("#1a2440"),transparent:true,opacity:.42,depthWrite:false}));FLECKG3=new T.CircleGeometry(.62,16);
+}
+const stoff3=o=>gebogen(new DREI.MeshLambertMaterial(o));
 /* Baukasten: sammelt eingefärbte Körper und verschmilzt sie zu einem einzigen */
 function bau3(){
   const T=DREI,teile=[],q=new T.Quaternion,e=new T.Euler,m4=new T.Matrix4;
   const b={add(geo,farbe,p=[0,0,0],r=[0,0,0],s=[1,1,1]){let g=geo.index?geo.toNonIndexed():geo.clone();for(const k of Object.keys(g.attributes))if(k!=="position"&&k!=="normal")g.deleteAttribute(k);
       m4.compose(new T.Vector3(...p),q.setFromEuler(e.set(...r)),new T.Vector3(...(typeof s==="number"?[s,s,s]:s)));g.applyMatrix4(m4);const c=new T.Color(farbe),n=g.attributes.position.count,f=new Float32Array(n*3);for(let i=0;i<n;i++){f[3*i]=c.r;f[3*i+1]=c.g;f[3*i+2]=c.b}g.setAttribute("color",new T.Float32BufferAttribute(f,3));teile.push(g);geo.dispose();return b},
     kugel:(r,f,p,s,fein=18)=>b.add(new T.SphereGeometry(r,fein,Math.round(fein*.7)),f,p,[0,0,0],s),
-    kasten:(x,y,z,f,p,r,ru=.12)=>b.add(new T.RoundedBoxGeometry(x,y,z,2,Math.min(ru,x/2.1,y/2.1,z/2.1)),f,p,r),
+    kasten:(x,y,z,f,p,r,ru=.12)=>b.add(new T.RoundedBoxGeometry(x,y,z,1,Math.min(ru,x/2.1,y/2.1,z/2.1)),f,p,r),
     rohr:(o,u,h,f,p,r,s,n=18)=>b.add(new T.CylinderGeometry(o,u,h,n),f,p,r,s),
     kegel:(r,h,f,p,ro,s,n=18)=>b.add(new T.ConeGeometry(r,h,n),f,p,ro,s),
     ring:(r,d,f,p,ro,s)=>b.add(new T.TorusGeometry(r,d,8,24),f,p,ro,s),
     geo:()=>teile.length?T.mergeGeometries(teile):new T.BufferGeometry,
-    netz(stoff){const m=new T.Mesh(b.geo(),stoff||bunt3());m.castShadow=m.receiveShadow=true;return m}};
+    netz(stoff){const m=new T.Mesh(b.geo(),stoff||BUNT3);m.castShadow=m.receiveShadow=true;return m}};
   return b;
 }
 const flaeche3=(b,h,mal)=>{const c=document.createElement("canvas");c.width=b;c.height=h;mal(c.getContext("2d"),b,h);const t=new DREI.CanvasTexture(c);t.colorSpace=DREI.SRGBColorSpace;t.anisotropy=4;return t};
@@ -6374,25 +6463,26 @@ const IRIS3={"":"#6fbf6a",grau:"#6db7d8",schwarz:"#f2c53d",weiss:"#6fb3f0",rosa:
 function kopfBild3(figur,zu){
   const key=figur+(zu?"|zu":"");if(GESICHT3[key])return GESICHT3[key];
   const[h,d]=FELL[figur]||FELL[""],a=ART[figur]||{},st=a.strich||mix(d,"#3a1a08",.4),iris=a.auge||IRIS3[figur]||"#7ab86a",schn=a.schn||"#ffffff";
-  return GESICHT3[key]=flaeche3(1024,512,g=>{
+  return GESICHT3[key]=flaeche3(768,384,g=>{g.scale(.75,.75);
     const X=256,o=(x,y,rx,ry,f,w=0)=>{g.fillStyle=f;g.beginPath();g.ellipse(x,y,rx,ry,w,0,7);g.fill()},strich=(p,b,f,al=1)=>{g.globalAlpha=al;g.strokeStyle=f;g.lineWidth=b;g.lineCap="round";g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.stroke();g.globalAlpha=1};
     const v=g.createLinearGradient(0,0,0,512);v.addColorStop(0,mix(h,d,.28));v.addColorStop(.45,h);v.addColorStop(1,mix(h,"#ffffff",.25));g.fillStyle=v;g.fillRect(0,0,1024,512);
     if(a.flecken){o(X+100,170,95,95,a.flecken);o(X-120,130,75,80,a.fleck2||a.flecken);o(700,220,110,90,a.flecken);o(860,300,70,70,a.fleck2||a.flecken)}
-    if(a.streifen){const al=a.streifen>1?.75:.5;for(const x of[-52,-26,0,26,52])strich([[X+x*1.25,70],[X+x,150-Math.abs(x)*.3]],13,st,al);for(const q of[-1,1])for(const y of[225,265,305])strich([[X+q*165,y],[X+q*225,y-10]],12,st,al);for(let x=520;x<1000;x+=70)strich([[x,90],[x+(x>760?14:-14),250]],16,st,al*.7)}
+    if(a.streifen){const al=a.streifen>1?.6:.4;for(const x of[-34,0,34])strich([[X+x*1.1,78],[X+x,128-Math.abs(x)*.3]],15,st,al);for(const q of[-1,1])for(const y of[265,305])strich([[X+q*178,y],[X+q*225,y-6]],13,st,al);for(let x=520;x<1000;x+=70)strich([[x,90],[x+(x>760?14:-14),250]],16,st,al*.7)}
     if(a.sterne)for(let i=0;i<46;i++)o((i*197)%1024,60+(i*83)%300,2+i%3,2+i%3,i%4?"#fff6c0":"#9fe8ff");
     if(a.blesse){g.fillStyle="#fff";g.beginPath();g.moveTo(X-10,110);g.quadraticCurveTo(X-18,230,X-90,300);g.lineTo(X-60,380);g.lineTo(X+60,380);g.lineTo(X+90,300);g.quadraticCurveTo(X+18,230,X+10,110);g.fill()}
     /* Schnauze, Wangen */
-    o(X,392,80,46,schn);o(X-27,322,42,33,schn);o(X+27,322,42,33,schn);o(X,360,46,34,schn);g.globalAlpha=.4;o(X-112,322,27,17,"#ff7f9d");o(X+112,322,27,17,"#ff7f9d");g.globalAlpha=1;
-    for(const s of[-1,1]){const x=X+s*68,y=262;
-      if(zu){strich([[x-32,y+4],[x-14,y+18],[x+14,y+18],[x+32,y+4]],8,"#2a1712");continue}
-      o(x,y,39,48,"#23110c");const i=g.createLinearGradient(0,y-40,0,y+42);i.addColorStop(0,mix(iris,"#1a0c08",.45));i.addColorStop(.55,iris);i.addColorStop(1,mix(iris,"#ffffff",.5));o(x,y+2,33,41,i);
-      const gr=a.gross?1.25:a.gestaunt?.86:1,py=a.hoch?y-13:y-1,px=a.hoch?x-s*5:x;o(px,py,19*gr,27*gr,"#120a08");o(x-11,y-18,12,14,"#fff");o(x+12,y+17,6.500,7,"#fff");
-      if(a.lid){g.fillStyle=mix(h,d,.5);g.beginPath();g.moveTo(x-44,y-(s<0?30:14));g.quadraticCurveTo(x,y-74,x+44,y-(s<0?14:30));g.lineTo(x+44,y-54);g.lineTo(x-44,y-54);g.fill()}
-      strich([[x+s*32,y-32],[x+s*46,y-42]],6,"#23110c")}
-    g.fillStyle=a.nase||"#ee7288";g.beginPath();g.moveTo(X-18,293);g.quadraticCurveTo(X,284,X+18,293);g.quadraticCurveTo(X+14,310,X,315);g.quadraticCurveTo(X-14,310,X-18,293);g.fill();g.strokeStyle=a.nrand||"#8a2f45";g.lineWidth=a.nrand?6:3;g.stroke();
-    if(a.zunge){o(X+16,346,10,17,"#ff8fa5");g.strokeStyle="#a8405a";g.lineWidth=2;g.stroke()}
-    g.strokeStyle="#2a1712";g.lineWidth=6;g.lineCap="round";g.beginPath();g.moveTo(X,315);g.lineTo(X,324);g.moveTo(X-28,324);g.quadraticCurveTo(X-14,344,X,324);g.quadraticCurveTo(X+14,344,X+28,324);g.stroke();
-    for(const s of[-1,1])for(const[y,z]of[[312,300],[326,328],[340,356]])strich([[X+s*62,y],[X+s*165,z]],3.500,figur==="weiss"||figur==="mia"?"#b9aea4":"#ffffff",.85);
+    o(X,398,74,40,schn);o(X-22,344,36,27,schn);o(X+22,344,36,27,schn);o(X,372,40,30,schn);
+    for(const s of[-1,1]){const v=g.createRadialGradient(X+s*126,336,0,X+s*126,336,34);v.addColorStop(0,"#ff7f9dcc");v.addColorStop(1,"#ff7f9d00");g.fillStyle=v;g.fillRect(X+s*126-36,300,72,72)}
+    for(const s of[-1,1]){const x=X+s*76,y=270;
+      if(zu){strich([[x-38,y+18],[x-22,y+2],[x,y-4],[x+22,y+2],[x+38,y+18]],10,"#2a1712");continue}
+      o(x,y,50,58,"#23110c");const i=g.createLinearGradient(0,y-50,0,y+54);i.addColorStop(0,mix(iris,"#1a0c08",.5));i.addColorStop(.5,iris);i.addColorStop(1,mix(iris,"#ffffff",.6));o(x,y+3,44,51,i);
+      const gr=a.gross?1.2:a.gestaunt?.84:1,py=a.hoch?y-11:y,px=a.hoch?x-s*6:x-s*3;o(px,py,29*gr,37*gr,"#120a08");o(x-15,y-23,16,18,"#fff");o(x+17,y+22,9,10,"#fff");o(x-20,y+14,4.500,5,"#ffffffcc");
+      if((a.lid||figur==="pablo")&&figur!=="carlo"){g.fillStyle=mix(h,d,.35);g.beginPath();g.moveTo(x-56,y-(s<0?34:22));g.quadraticCurveTo(x,y-62,x+56,y-(s<0?22:34));g.lineTo(x+56,y-66);g.lineTo(x-56,y-66);g.fill()}
+      for(const q of[0,1])strich([[x+s*(36+q*8),y-40+q*14],[x+s*(50+q*9),y-52+q*16]],6,"#23110c")}
+    g.fillStyle=a.nase||"#ee7288";g.beginPath();g.moveTo(X-15,322);g.quadraticCurveTo(X,314,X+15,322);g.quadraticCurveTo(X+11,336,X,340);g.quadraticCurveTo(X-11,336,X-15,322);g.fill();if(a.nrand){g.strokeStyle=a.nrand;g.lineWidth=5;g.stroke()}
+    if(a.zunge||figur==="carlo"){o(X+1,364,11,15,"#ff8fa5");strich([[X+1,354],[X+1,368]],2,"#d8607c")}
+    strich([[X,340],[X,346]],5,"#2a1712");g.strokeStyle="#2a1712";g.lineWidth=5;g.beginPath();g.moveTo(X-26,344);g.quadraticCurveTo(X-13,362,X,346);g.quadraticCurveTo(X+13,362,X+26,344);g.stroke();
+    for(const s of[-1,1])for(const[y,z]of[[338,328],[352,354]])strich([[X+s*60,y],[X+s*142,z]],3,figur==="weiss"||figur==="mia"?"#b9aea4":"#ffffff",.85);
   });
 }
 function rumpfBild3(figur){
@@ -6413,40 +6503,48 @@ function hut3(b,id){
   else if(id==="stern"){b.ring(.5,.04,"#ffe99a",[0,.86,0],[1.57,0,0]);for(let i=0;i<5;i++){const w=i*1.257;b.kugel(.1,"#ffd23f",[Math.sin(w)*.5,.88,Math.cos(w)*.5],[1,1,1],6)}}
   else if(id==="horn"){b.kegel(.12,.66,"#ffe9b8",[0,.86,.28],[.35,0,0]);b.ring(.09,.02,"#ff9fd0",[0,.74,.24],[1.9,0,0]);b.ring(.06,.02,"#9fd8ff",[0,.92,.3],[1.9,0,0])}
 }
-function katze3(figur,hut){
+/* Großer runder Kopf, kleiner runder Körper, kurze Pfoten. kind = noch kleiner, mit noch größerem Kopf */
+function katze3(figur,hut,kind){
   const T=DREI,[h,d]=FELL[figur]||FELL[""],a=ART[figur]||{},k=new T.Group,innen=new T.Group,[rh,rd]=a3(figur),lg=a.lang,ft=a.fett,pf=a.pfote||(a.flecken||!a.bkh?"#ffffff":mix(h,"#ffffff",.35)),sf=a.schwanz||mix(h,d,.7);k.add(innen);
-  const rumpf=new T.Mesh(new T.SphereGeometry(.5,22,16),stoff3({map:rumpfBild3(figur)}));rumpf.scale.set((ft?1.35:a.bkh?1:lg?.98:.84),ft?1.05:lg?.92:.82,1.22);rumpf.position.set(0,ft?.6:.62,-.18);rumpf.castShadow=true;innen.add(rumpf);
-  const b=bau3();b.kugel(.36,a.brust||a.schn||"#ffffff",[0,.6,.17],[ft?1.4:.92,1,.72],14);
-  if(lg){b.kugel(.42,a.brust||"#fff",[0,.82,.2],[1.15,.8,.75],12);for(const q of[-1,1])b.kugel(.24,mix(h,d,.3),[q*.42,.62,-.4],[.7,1,1.2],10)}
-  if(hut==="schal"){b.ring(.42,.13,"#e2483d",[0,.88,.14],[1.75,0,0]);b.kasten(.2,.55,.1,"#c9352b",[.24,.62,.52],[-.15,0,.12],.05)}
-  else{b.ring(.39,.06,BAND3[figur]||"#4f9fe8",[0,.88,.14],[1.8,0,0]);b.kugel(.1,"#ffd54a",[0,.76,.54],[1,1,1],10)}
+  const fleck=new T.Mesh(FLECKG3,FLECK3);fleck.rotation.x=-Math.PI/2;fleck.position.set(0,.045,-.05);fleck.scale.set(ft?1.6:1.25,1.5,1);fleck.renderOrder=1;k.add(fleck);
+  const rumpf=new T.Mesh(new T.SphereGeometry(.5,18,13),stoff3({map:rumpfBild3(figur)}));rumpf.scale.set(ft?1.35:a.bkh?1.02:lg?1:.92,ft?1:.86,1.06);rumpf.position.set(0,ft?.56:.52,-.14);innen.add(rumpf);
+  const b=bau3();b.kugel(.34,a.brust||a.schn||"#ffffff",[0,.5,.2],[ft?1.35:.95,.95,.72],16);
+  if(lg){b.kugel(.4,a.brust||"#fff",[0,.66,.18],[1.15,.75,.75],10);for(const q of[-1,1])b.kugel(.22,mix(h,d,.3),[q*.42,.52,-.34],[.7,1,1.2],8)}
+  if(hut==="schal"){b.ring(.42,.13,"#e2483d",[0,.78,.12],[1.75,0,0]);b.kasten(.2,.5,.1,"#c9352b",[.24,.54,.5],[-.15,0,.12],.05)}
+  else{b.ring(.37,.06,BAND3[figur]||"#4f9fe8",[0,.76,.12],[1.8,0,0]);b.kugel(.1,"#ffd54a",[0,.63,.5],[1,1,1],8)}
   innen.add(b.netz());
-  const beine=[];for(const[x,z]of[[-.24,.2],[.24,.2],[-.26,-.55],[.26,-.55]]){const g=new T.Group,l=bau3();g.position.set(x*(ft?1.5:1),.44,z);l.add(new T.CapsuleGeometry(lg||ft?.17:.14,.2,4,10),a.bein||mix(rh,rd,.25),[0,-.16,0]);l.kugel(lg||ft?.19:.165,pf,[0,-.34,.05],[1,.7,1.25],12);g.add(l.netz());innen.add(g);beine.push(g)}
-  const schwanz=new T.Group,s=bau3(),kurve=new T.CatmullRomCurve3([[0,0,0],[0,.06,-.3],[0,.4,-.52],[.06,.82,-.44],[.02,1.05,-.56]].map(p=>new T.Vector3(...p)));
-  s.add(new T.TubeGeometry(kurve,16,lg?.17:a.bkh?.125:.1,9),sf);s.kugel(lg?.23:a.bkh?.135:.11,a.spitze||(lg?sf:pf),[.02,1.05,-.56],lg?[1,1.4,1]:[1,1.15,1],10);if(lg)s.kugel(.24,mix(sf,"#ffffff",.2),[.04,.68,-.48],[1,1.5,1],10);
-  schwanz.add(s.netz());schwanz.position.set(0,.66,-.68);innen.add(schwanz);
+  const beine=[];for(const[x,z]of[[-.23,.2],[.23,.2],[-.26,-.42],[.26,-.42]]){const g=new T.Group,l=bau3(),dick=lg||ft?.18:.155;g.position.set(x*(ft?1.5:1),.33,z);l.add(new T.CapsuleGeometry(dick,.08,3,9),a.bein||mix(rh,rd,.25),[0,-.1,0]);l.kugel(dick*1.18,pf,[0,-.22,.05],[1,.66,1.25],10);g.add(l.netz());innen.add(g);beine.push(g)}
+  const schwanz=new T.Group,s=bau3(),kurve=new T.CatmullRomCurve3([[0,0,0],[0,.04,-.26],[0,.34,-.42],[.05,.66,-.34],[.02,.86,-.44]].map(p=>new T.Vector3(...p)));
+  s.add(new T.TubeGeometry(kurve,12,lg?.18:a.bkh?.135:.115,8),sf);s.kugel(lg?.24:a.bkh?.15:.13,a.spitze||(lg?sf:pf),[.02,.86,-.44],lg?[1,1.3,1]:[1,1.1,1],10);if(lg)s.kugel(.25,mix(sf,"#ffffff",.2),[.04,.54,-.38],[1,1.4,1],8);
+  schwanz.add(s.netz());schwanz.position.set(0,.55,-.55);innen.add(schwanz);
   /* Kopf */
-  const kopf=new T.Group,offen=kopfBild3(figur,false),zu=kopfBild3(figur,true),km=stoff3({map:offen}),kk=new T.Mesh(new T.SphereGeometry(.66,30,22),km);kk.castShadow=true;kk.scale.set(a.bkh?1.17:1.12,.96,.94);kopf.add(kk);
-  const o=bau3(),oh=a.ohrgross?1.35:lg?1.2:a.bkh?.8:1,of=a.ohrf||mix(h,d,.6);
-  for(const q of[-1,1]){const f=a.flecken?(q<0?a.fleck2:a.flecken):of;o.kegel(.27,.56*oh,f,[q*.43,.52+.14*oh,0],[-.08,0,-q*.36],[1,1,.55],14);o.kegel(.17,.38*oh,"#f7a3b5",[q*.425,.5+.13*oh,.09],[-.08,0,-q*.36],[1,1,.5],12);if(a.ohrgross||lg)o.kegel(.05,.2,"#2b2e35",[q*(.43+.13*oh),.52+.4*oh,-.02],[0,0,-q*.36],[1,1,1],8)}
-  if(a.bkh||ft)for(const q of[-1,1])o.kugel(.28,mix(h,d,.12),[q*.5,-.2,.18],[1,.85,.9],14);
-  if(lg)for(const q of[-1,1])for(let i=0;i<3;i++)o.kegel(.16,.42,a.blesse?"#fbf1e6":mix(h,"#ffffff",.2),[q*(.66-i*.05),-.1-i*.18,.05],[0,0,-q*(1.75+i*.3)],[1,1,.7],8);
-  o.kugel(.2,a.schn||"#ffffff",[0,-.2,.5],[1.25,.75,.7],12);o.kugel(.065,a.nase||"#ee7288",[0,-.08,.655],[1.3,.85,.8],8);
-  if(hut&&hut!=="schal")hut3(o,hut);kopf.add(o.netz());kopf.position.set(0,1.32,.3);innen.add(kopf);
-  innen.scale.setScalar((a.klein||1)*(a.gross?1.08:1)*.92);k.userData={figur,innen,beine,schwanz,kopf,km,offen,zu,phase:Math.random()*9,geht:0};return k;
+  const kopf=new T.Group,offen=kopfBild3(figur,false),zu=kopfBild3(figur,true),km=stoff3({map:offen}),kk=new T.Mesh(new T.SphereGeometry(.76,28,20),km);kk.scale.set(a.bkh?1.17:1.13,.95,.95);kopf.add(kk);
+  const o=bau3(),oh=a.ohrgross?1.2:lg?1.08:a.bkh?.85:.95,of=a.ohrf||mix(h,d,.6);
+  for(const q of[-1,1]){const f=a.flecken?(q<0?a.fleck2:a.flecken):of,w=-q*.42;o.rohr(.1,.3,.4*oh,f,[q*.5,.6+.1*oh,0],[-.08,0,w],[1,1,.6],14);o.kugel(.1,f,[q*(.5+.08*oh),.6+.28*oh,-.015],[1,1,.6],10);o.kegel(.19,.34*oh,"#f9aebd",[q*.495,.58+.1*oh,.1],[-.08,0,w],[1,1,.5],12);if(a.ohrgross||lg)o.kegel(.035,.13,"#4a4440",[q*(.5+.13*oh),.6+.37*oh,-.01],[0,0,w],[1,1,1],6)}
+  if(a.bkh||ft)for(const q of[-1,1])o.kugel(.3,mix(h,d,.12),[q*.56,-.24,.2],[1,.8,.9],12);
+  if(lg)for(const q of[-1,1])for(let i=0;i<3;i++)o.kegel(.17,.36,a.blesse?"#fbf1e6":mix(h,"#ffffff",.2),[q*(.78-i*.06),-.14-i*.17,.05],[0,0,-q*(1.85+i*.3)],[1,1,.7],8);
+  o.kugel(.19,a.schn||"#ffffff",[0,-.27,.6],[1.2,.62,.6],12);o.kugel(.06,a.nase||"#ee7288",[0,-.17,.712],[1.3,.85,.8],8);
+  if(hut&&hut!=="schal"){const hb=bau3();hut3(hb,hut);const hm=hb.netz();hm.scale.setScalar(1.14);kopf.add(hm)}
+  kopf.add(o.netz());kopf.position.set(0,1.25,.2);if(kind)kopf.scale.setScalar(1.14);innen.add(kopf);
+  const gr=(a.klein||1)*(a.gross?1.06:1)*(kind?.7:1);innen.scale.setScalar(gr);fleck.scale.multiplyScalar(gr);innen.traverse(m=>m.castShadow=m.receiveShadow=false);k.userData={figur,innen,beine,schwanz,kopf,km,offen,zu,fleck,gr,phase:Math.random()*9,geht:0,sitz:0,schlaf:0,putz:0};return k;
 }
-/* Bewegung einer Katze: gehen (0 bis 1), blinzeln, Kopf und Schwanz */
-function katzeRegt3(k,t,geht,froh){
-  const u=k.userData;u.geht+=(geht-u.geht)*.2;const w=t*13+u.phase,g=u.geht;u.beine.forEach((b,i)=>b.rotation.x=Math.sin(w+(i===0||i===3?0:Math.PI))*.75*g);
-  u.innen.position.y=Math.abs(Math.sin(w))*.09*g+(froh?Math.abs(Math.sin(t*8))*.5:0);u.innen.rotation.z=Math.sin(w)*.035*g;u.schwanz.rotation.z=Math.sin(t*2.2+u.phase)*(.22+g*.2);u.schwanz.rotation.x=g*.25;
-  u.kopf.rotation.z=Math.sin(t*.9+u.phase)*.05;u.kopf.rotation.y=(1-g)*Math.sin(t*.55+u.phase)*.28;u.kopf.position.y=1.32+Math.sin(t*2+u.phase)*.012;
-  const bild=froh||(t+u.phase)%4.3<.14?u.zu:u.offen;if(u.km.map!==bild)u.km.map=bild;
+/* Bewegung: gehen (0 bis 1,5), froh hüpfen, tut = sitzt, putzt, schlaeft, hopst. Alles geht weich ineinander über */
+function katzeRegt3(k,t,geht,froh,tut="",dt=.016){
+  const u=k.userData,f=Math.min(1,dt*9),z=(n,v)=>u[n]+=(v-u[n])*f;z("geht",geht);z("sitz",tut==="sitzt"||tut==="putzt"?1:0);z("schlaf",tut==="schlaeft"?1:0);z("putz",tut==="putzt"?1:0);
+  const w=t*14+u.phase,g=u.geht,s=u.sitz,l=u.schlaf,hop=froh?Math.abs(Math.sin(t*8)):tut==="hopst"?Math.abs(Math.sin(t*9)):0;
+  u.beine.forEach((b,i)=>{b.rotation.x=Math.sin(w+(i===0||i===3?0:Math.PI))*.85*g+(i<2?s*.42:-s*.9)+(hop?(i<2?-.7:.7)*hop:0);b.scale.y=1-l*.65+(i<2?s*.25:-s*.2)});if(u.putz>.02){u.beine[0].rotation.x+=u.putz*(-2.1+Math.sin(t*9)*.25);u.beine[0].position.x=-.23+u.putz*.1}
+  const atmen=Math.sin(t*2.4+u.phase);u.innen.position.y=(Math.abs(Math.sin(w))*.11*g+hop*.5-l*.2+s*.03)*u.gr;u.innen.rotation.x=-s*.42;u.innen.rotation.z=Math.sin(w)*.05*g;u.innen.scale.set(u.gr*(1+hop*-.05),u.gr*(1+hop*.08+atmen*(.012+l*.025)),u.gr*(1-hop*.05));
+  u.schwanz.rotation.z=Math.sin(t*2.2+u.phase)*(.3+g*.2)+(froh?Math.sin(t*14)*.4:0);u.schwanz.rotation.x=g*.2-l*1.1-s*.3;
+  u.kopf.rotation.x=s*.38+l*.12+u.putz*(.25+Math.sin(t*9)*.12);u.kopf.rotation.z=Math.sin(t*.9+u.phase)*.08+l*.28+u.putz*.2;u.kopf.rotation.y=(1-g)*(1-l)*Math.sin(t*.55+u.phase)*.3;u.kopf.position.y=1.25+Math.sin(w*2)*.02*g+atmen*.012-l*.4;
+  u.fleck.scale.x=u.fleck.userData.b??(u.fleck.userData.b=u.fleck.scale.x);u.fleck.scale.x*=1-hop*.2;
+  const bild=froh||l>.5||u.putz>.5||(t+u.phase)%4.3<.14?u.zu:u.offen;if(u.km.map!==bild)u.km.map=bild;
 }
 
 /* ---- Häuser ---- */
 function dach3(b,br,ti,y,hh,f,ue=.45){/* Satteldach, First quer zur Kamera, mit Ziegelreihen */
   const n=4,lauf=ti/2+ue,l=Math.hypot(lauf,hh),w=Math.atan2(hh,lauf);
   for(const q of[-1,1])for(let i=0;i<n;i++){const m=(i+.5)/n;b.kasten(br+2*ue-.02*i,.2,l/n+.16,jahr3()==="winter"&&i<2?(i?"#e6f0fb":"#ffffff"):mix(f,i%2?"#ffffff":"#200a20",i%2?.08:.07),[0,y+hh*(1-m)+.1,q*lauf*m],[q*w,0,0],.08)}
+  for(const q of[-1,1]){const ox=q*(br/2-.55);b.kegel(.62,1.15,mix(f,"#200a20",.08),[ox,y+hh+.5,0],[0,.785,-q*.12],[1,1,1],4);b.kegel(.36,.72,"#ffb3c6",[ox,y+hh+.42,.16],[0,.785,-q*.12],[1,1,1],4)}
   b.rohr(.15,.15,br+2*ue+.1,jahr3()==="winter"?"#ffffff":mix(f,"#ffffff",.25),[0,y+hh+.14,0],[0,0,1.571]);
 }
 function giebel3(b,br,ti,y,hh,f){const s=new DREI.Shape;s.moveTo(-ti/2,0);s.lineTo(ti/2,0);s.lineTo(0,hh);s.closePath();const g=new DREI.ExtrudeGeometry(s,{depth:br-.1,bevelEnabled:false});b.add(g,f,[-br/2+.05,y,0],[0,1.571,0])}
@@ -6464,13 +6562,13 @@ function haus3(h,n){
     for(const x of[-2.5,2.5])fenster(x,2.2,2.5);licht.rohr(.6,.6,.12,n?"#ffd97a":"#ffb3d1",[0,6,1.42],[1.571,0,0]);b.ring(.62,.1,weiss,[0,6,1.42]);b.kasten(2.6,3.4,.3,mix(W,"#ffffff",.35),[0,1.7,2.55]);tb=1.7;th=2.8}
   /* Tür mit Rahmen, dahinter warmes Licht, Fußmatte */
   const tz=vorn+(h.gr===4?.22:.02);b.kasten(tb+.34,th+.22,.16,weiss,[0,(th+.2)/2,tz]);licht.kasten(tb,th,.1,"#ffe3a0",[0,th/2,tz+.06],[0,0,0],.04);b.kasten(tb+.5,.08,.8,"#d2694a",[0,.06,vorn+(h.gr===3?2.3:h.gr===2?1.6:.8)]);
-  const angel=new T.Group,tu=bau3();tu.kasten(tb,th,.14,mix(D,"#6a3f20",.72),[tb/2,th/2,0],[0,0,0],.06);tu.kasten(tb*.62,th*.3,.06,mix(D,"#6a3f20",.5),[tb/2,th*.7,.07],[0,0,0],.04);tu.kasten(tb*.42,.42,.08,"#3a2210",[tb/2,.28,.06],[0,0,0],.1);tu.kugel(.08,"#ffd23f",[tb*.84,th*.46,.12],[1,1,1],8);angel.add(tu.netz());angel.position.set(-tb/2,.02,tz+.14);
-  const koerper=b.netz(),lm=gebogen(new T.MeshBasicMaterial({vertexColors:true})),fl=new T.Mesh(licht.geo(),lm);g.add(koerper,fl,angel);
+  const angel=new T.Group,tu=bau3();tu.kasten(tb,th,.14,mix(D,"#6a3f20",.72),[tb/2,th/2,0],[0,0,0],.06);tu.kasten(tb*.62,th*.3,.06,mix(D,"#6a3f20",.5),[tb/2,th*.7,.07],[0,0,0],.04);tu.kasten(tb*.42,.42,.08,"#3a2210",[tb/2,.28,.06],[0,0,0],.1);tu.kugel(.08,"#ffd23f",[tb*.84,th*.46,.12],[1,1,1],8);{const m=tu.netz();m.castShadow=false;angel.add(m)}angel.position.set(-tb/2,.02,tz+.14);
+  const koerper=b.netz(),fl=new T.Mesh(licht.geo(),LEUCHT3);g.add(koerper,fl,angel);
   /* Briefkasten */
   const bk=bau3();bk.rohr(.07,.07,1.1,holz,[0,.55,0]);bk.kasten(.55,.45,.75,D,[0,1.2,0],[0,0,0],.18);bk.kasten(.06,.3,.18,"#ff4f6d",[.32,1.45,.1]);const bm=bk.netz();bm.position.set(tb/2+1.3,0,vorn+1.9);g.add(bm);
   /* Garten */
   const seite=br/2+1.2,gart=bau3();h.garten.forEach((id,i)=>{if(id)garten3(gart,id,(i<3?-1:1)*(seite-(i%3)*.25),1.2+(i%3)*1.45-1.6,n)});if(h.garten.some(Boolean))g.add(gart.netz());
-  g.userData={angel,vorn,br,ti,hoch,rauch,stoffe:[koerper.material,lm]};return g;
+  g.userData={angel,vorn,br,ti,hoch,rauch};return g;
 }
 function garten3(b,id,x,z,n){
   const o=(f,...a)=>f(...a),p=(dx,y,dz=0)=>[x+dx,y,z+dz];
@@ -6510,158 +6608,309 @@ function baumarten3(J){
   if(J.tau)for(const[x,y,z,r]of[[0,4.05,0,1.25],[-1,3.2,.3,.85],[1,3.2,.1,.9],[0,3.1,.95,.8]])l.kugel(r,J.tau,[x,y,z],[1,.72,1],12);else for(let i=0;i<4;i++)l.kugel(.17,"#ff5a4a",[Math.sin(i*1.7)*1.2,2.6+i*.2,1.1+Math.cos(i*3)*.3],[1,1,1],8);
   t.rohr(.24,.34,1.2,"#7a5030",[0,.6,0]);for(let i=0;i<4;i++){const r=1.7-i*.36;t.kegel(r,1.5,i%2?"#3f9a72":"#2f8462",[0,1.7+i*.86,0],[0,0,0],[1,1,1],14);if(J.tau)t.kegel(r*.72,.95,"#ffffff",[0,2.02+i*.86,0],[0,0,0],[1,1,1],14)}
   s.kugel(.62,J.tau?"#8fb8a4":J.blatt[1],[0,.42,0],[1.15,.85,1],12);s.kugel(.42,J.tau||J.blatt[0],[.35,.62,.12],[1,.8,1],10);for(let i=0;i<5;i++)s.kugel(.1,J.tau?"#e2483d":"#ff8fc4",[Math.sin(i*1.3)*.5,.72,Math.cos(i*1.3)*.45],[1,1,1],6);
-  return[l,t,s].map(b=>b.geo());
+  const f=bau3();f.rohr(.26,.4,2,"#7a5030",[0,1,0],[0,0,0],[1,1,1],6);for(const[x,y,z,r,q]of[[0,3.5,0,1.5,0],[-.8,2.7,.3,1.15,1],[.85,2.7,.2,1.15,1]]){f.kugel(r,J.blatt[q],[x,y,z],[1,.95,1],8);if(J.tau)f.kugel(r*.84,J.tau,[x,y+r*.34,z],[1,.72,1],7)}
+  return[l,t,s,f].map(b=>b.geo());
 }
 function schild3(text,eigen){
   const t=flaeche3(512,112,g=>{g.font="bold 54px Inter,sans-serif";const w=Math.min(500,g.measureText(text).width+64);g.fillStyle=eigen?"#ffd23f":"#fff8e6";g.strokeStyle=eigen?"#a86a00":"#a5764a";g.lineWidth=8;g.beginPath();g.roundRect?g.roundRect(256-w/2,10,w,90,42):g.rect(256-w/2,10,w,90);g.fill();g.stroke();g.fillStyle="#4a2d10";g.textAlign="center";g.fillText(text,256,75,440)});
   const s=new DREI.Sprite(gebogen(new DREI.SpriteMaterial({map:t,depthTest:false,transparent:true})));s.scale.set(4.6,1,1);s.renderOrder=9;return s;
 }
 
-/* ---- Die Szene ---- d: {box, reihe(), sag(titel,text,...), geladen(), kiste()} */
-function dorf3d(d){
-  const R=maler3();if(!R)return null;
-  const T=DREI,box=d.box,n=nacht,jz=jahr3(),J=JAHR3[jz],nr=inselLauf,szene=new T.Scene,kam=new T.PerspectiveCamera(40,1,.5,220),el=R.domElement;box.querySelector("canvas").replaceWith(el);el.style.touchAction="none";
-  const himmel=n?"#2b2f6b":jz==="winter"?"#cfe4f5":"#a9e0ff";szene.background=flaeche3(8,256,g=>{const v=g.createLinearGradient(0,0,0,256);v.addColorStop(0,n?"#10143c":jz==="winter"?"#8fbfe6":"#58b8f5");v.addColorStop(.55,himmel);v.addColorStop(1,n?"#6a4a8a":"#fff1dc");g.fillStyle=v;g.fillRect(0,0,8,256)});szene.fog=new T.Fog(himmel,34,78);
-  const hl=new T.HemisphereLight(n?"#8f9cff":"#ffffff",n?"#3a4a6a":jz==="winter"?"#c9d6ea":"#b8d890",n?1.5:2),so=new T.DirectionalLight(n?"#b8c4ff":"#fff2d8",n?1.1:2.1);so.castShadow=true;so.shadow.mapSize.set(1024,1024);Object.assign(so.shadow.camera,{left:-17,right:17,top:17,bottom:-17,near:1,far:60});so.shadow.bias=-.0006;so.shadow.normalBias=.05;szene.add(hl,so,so.target);
-  const fest=new T.Group,wechsel=new T.Group;szene.add(fest,wechsel);
-  /* Boden und Teich */
-  const bo=new T.PlaneGeometry(130,110,70,60);bo.rotateX(-Math.PI/2);const bm=new T.Mesh(bo,stoff3({map:boden3(J)}));bm.position.z=-2;bm.receiveShadow=true;fest.add(bm);
-  const eis=jz==="winter",wasser=new T.Mesh(new T.CircleGeometry(1,40),gebogen(new T.MeshBasicMaterial({color:n?"#3f7fc0":eis?"#c4ebfa":"#5fcdf2"})));wasser.rotation.x=-Math.PI/2;wasser.scale.set(TEICH3[2],TEICH3[3],1);wasser.position.set(TEICH3[0],.03,TEICH3[1]);fest.add(wasser);
-  /* Hindernisse als Kreise [x,z,r] und Kästen [x1,z1,x2,z2] */
-  const kreise=[[BRUNNEN3[0],BRUNNEN3[1],1.5],[KISTE3[0],KISTE3[1],.8]],kaesten=[];for(let i=-2;i<3;i++)kreise.push([TEICH3[0]+i*.95,TEICH3[1],2.5-Math.abs(i)*.4]);
-  /* Bäume und Büsche */
-  let zs=9973;const z=()=>(zs=zs*16807%2147483647)/2147483647,[gl,gt,gs]=baumarten3(J),liste=[[],[],[]];
-  const frei=(x,y,r)=>PLATZ3.every(([a,b])=>Math.abs(x-a)>8+r||y<b-5-r||y>b+7+r)&&Math.abs(x)>3+r&&Math.abs(y+5.6)>2.6+r&&Math.abs(y-13.4)>2.6+r&&Math.hypot(x,y-4)>7+r&&Math.hypot(x-TEICH3[0],y-TEICH3[1])>5+r;
-  for(let i=0;i<150;i++){const w=i/150*6.283,x=Math.sin(w)*(35+z()*8),y=8+Math.cos(w)*(29+z()*7);if(y<34)liste[i%3?0:1].push([x,y,1.05+z()*.5])}
-  for(let i=0,v=0;i<17&&v<900;v++){const x=-28+z()*56,y=-15+z()*46;if(!frei(x,y,.6))continue;const a=i<9?i%2:2;if(a<2&&((y>-6&&y<3)||(y>13&&y<22)))continue;liste[a].push([x,y,a===2?1:.85+z()*.2]);kreise.push([x,y,a===2?.85:.7]);i++}
-  const m4=new T.Matrix4,qu=new T.Quaternion,ac=new T.Vector3(0,1,0);[gl,gt,gs].forEach((g,i)=>{const m=new T.InstancedMesh(g,bunt3(),liste[i].length);liste[i].forEach(([x,y,s],k)=>m.setMatrixAt(k,m4.compose(new T.Vector3(x,0,y),qu.setFromAxisAngle(ac,z()*6.28),new T.Vector3(s,s*(.95+z()*.15),s))));m.castShadow=m.receiveShadow=true;m.frustumCulled=false;fest.add(m)});
-  /* Blumen und Grasbüschel */
-  {const b=bau3();if(jz!=="winter"){b.rohr(.03,.03,.34,"#4f9a3f",[0,.17,0],[0,0,0],[1,1,1],5);for(let i=0;i<5;i++)b.kugel(.1,"#ffffff",[Math.sin(i*1.257)*.12,.38,Math.cos(i*1.257)*.12],[1,.5,1],6);b.kugel(.08,"#ffd23f",[0,.42,0],[1,.7,1],6)}else for(let i=0;i<4;i++)b.kegel(.07,.32+i*.05,"#a8c8c0",[Math.sin(i*1.6)*.13,.15,Math.cos(i*1.6)*.13],[Math.cos(i*1.6)*.3,0,-Math.sin(i*1.6)*.3],[1,1,1],5);
-    const o=[];for(let v=0;v<600&&o.length<110;v++){const x=-31+z()*62,y=-17+z()*50;if(frei(x,y,-1.2))o.push([x,y])}const m=new T.InstancedMesh(b.geo(),bunt3(),o.length),f=new T.Color;o.forEach(([x,y],k)=>{const s=.8+z()*.7;m.setMatrixAt(k,m4.compose(new T.Vector3(x,0,y),qu.setFromAxisAngle(ac,z()*6),new T.Vector3(s,s,s)));m.setColorAt(k,f.set(jz==="winter"?"#ffffff":["#ff9fc4","#fff2a0","#ffffff","#c9a8ff","#ffb08a"][k%5]))});m.frustumCulled=false;fest.add(m)}
-  /* Herzbaum, Bänke, Laternen, Zaun */
+/* ---- Was es heute im Dorf zu tun gibt ---- S.dorftag = {tag, fund:[gefundene], w:[erfüllte Wünsche], fisch, voll} */
+const dorfTag=()=>{if(S.dorftag?.tag!==heute())S.dorftag={tag:heute(),fund:[],w:[],fisch:0,voll:0};return S.dorftag};
+const FUNDE3={winter:["❄️","🌰","🎀"],fruehling:["🌷","🐞","🍀"],sommer:["🐚","🍓","🌻"],herbst:["🍁","🌰","🍄"]},FUNDZAHL=6,WUNSCHLOHN=8,FISCHLOHN=4;
+const FISCHE=[["🐟","einen Fisch",.55],["🐠","einen bunten Fisch",.25],["🐡","einen Kugelfisch",.12],["👢","einen alten Stiefel",.08]];
+const KINDER3=[["Fips",""],["Krümel","grau"],["Bommel","weiss"]];
+/* So sind Andys Katzen wirklich */
+const WESEN3={pablo:["schaut dich streng an. Eigentlich ist er nur zu faul zum Aufstehen.","rührt sich kaum. Aber sein Blick sagt alles."],carlo:["dreht sich dreimal im Kreis und weiß selbst nicht, warum!","hat den Quatsch im Kopf und springt einen Schatten an."],luna:["will kuscheln. Jetzt. Und gleich nochmal.","schmiegt sich ganz fest an dich und schnurrt laut."],mia:["schreitet majestätisch an dir vorbei und nickt dir zu.","sitzt da wie eine Königin."],lucy:["blinzelt dir weise und ganz langsam zu.","kennt jede Ecke im Dorf und zeigt dir den sonnigsten Platz."]};
+const dorfFertig=()=>{const t=dorfTag();return t.fund.length>=FUNDZAHL&&t.w.length>=3&&t.fisch>=3};
+function dorfPruefen(){const t=dorfTag();if(!t.voll&&dorfFertig()){t.voll=1;goldDazu(1,"alles im Dorf geschafft");sichern();zeigGems();konfetti()}}
+/* Emoji als Bild in der Szene, jedes nur einmal gemalt */
+const EMO3={};
+function emo3(z,gr=1,blase){
+  const key=z+(blase?"|b":""),t=EMO3[key]??=flaeche3(128,128,g=>{if(blase){g.fillStyle="#fff";g.strokeStyle="#5a3a22";g.lineWidth=5;g.beginPath();g.moveTo(50,100);g.lineTo(64,124);g.lineTo(78,100);g.fill();g.stroke();g.beginPath();g.ellipse(64,56,56,50,0,0,7);g.fill();g.stroke();g.fillRect(53,97,22,8)}g.font=(blase?60:96)+"px sans-serif";g.textAlign="center";g.fillStyle="#000";g.fillText(z,64,blase?78:98)});
+  const s=new DREI.Sprite(gebogen(new DREI.SpriteMaterial({map:t,transparent:true,depthWrite:false})));s.scale.setScalar(gr);return s;
+}
+
+/* ---- Alles Feste im Dorf ---- Wird nur neu gebaut, wenn sich Jahreszeit, Tageszeit oder Fortschritt ändert.
+   So öffnet sich das Dorf nach einem Besuch sofort wieder */
+let UMG3=null;
+function wegwerfen3(g){g.traverse(o=>{if(!o.isSprite)o.geometry?.dispose();if(o.material)for(const m of[].concat(o.material)){if(m.userData.bleibt)continue;if(m.map&&!Object.values(GESICHT3).includes(m.map)&&!Object.values(EMO3).includes(m.map))m.map.dispose();m.dispose()}});g.removeFromParent()}
+function umgebung3(J,jz,n){
+  const key=[jz,n,S.sterne.length,Math.min(60,S.gerettet||0)].join();if(UMG3?.key===key)return UMG3;if(UMG3)wegwerfen3(UMG3.fest);
+  const T=DREI,fest=new T.Group;
+  const bo=new T.PlaneGeometry(130,110,50,44);bo.rotateX(-Math.PI/2);const bm=new T.Mesh(bo,stoff3({map:boden3(J)}));bm.position.z=-2;bm.receiveShadow=true;fest.add(bm);
+  const eis=jz==="winter",wm=gebogen(new T.MeshBasicMaterial({color:n?"#3f7fc0":eis?"#b9e6f8":"#5fcdf2"})),wasser=new T.Mesh(new T.CircleGeometry(1,40),wm);wasser.rotation.x=-Math.PI/2;wasser.scale.set(TEICH3[2],TEICH3[3],1);wasser.position.set(TEICH3[0],.03,TEICH3[1]);fest.add(wasser);
+  const ANGEL=[TEICH3[0]-1.4,TEICH3[1]+.5];if(eis){const loch=new T.Mesh(new T.CircleGeometry(.75,24),gebogen(new T.MeshBasicMaterial({color:n?"#1d4f86":"#3f9fd0"})));loch.rotation.x=-Math.PI/2;loch.position.set(ANGEL[0],.05,ANGEL[1]);fest.add(loch)}
+  /* Hindernisse: Kreise [x,z,r] und Kästen [x1,z1,x2,z2] */
+  const kreise=[[BRUNNEN3[0],BRUNNEN3[1],1.5],[KISTE3[0],KISTE3[1],.8]];for(let i=-2;i<3;i++)kreise.push([TEICH3[0]+i*.95,TEICH3[1],2.5-Math.abs(i)*.4]);
+  let zs=9973;const z=()=>(zs=zs*16807%2147483647)/2147483647,[gl,gt,gs,gr]=baumarten3(J),liste=[[],[],[],[]],busch=[];
+  const frei=(x,y,r)=>PLATZ3.every(([a,b])=>Math.abs(x-a)>8+r||y<b-5-r||y>b+7+r)&&Math.abs(x)>3+r&&Math.abs(y+5.6)>2.6+r&&Math.abs(y-13.4)>2.6+r&&Math.hypot(x,y-4)>7+r&&Math.hypot(x-TEICH3[0],y-TEICH3[1])>5+r&&Math.hypot(x-ERINNERN3[0],y-ERINNERN3[1])>6.5+r;
+  /* Der Waldrand steht weit weg und ist einfacher gebaut */
+  for(let i=0;i<112;i++){const w=i/112*6.283,x=Math.sin(w)*(35+z()*8),y=8+Math.cos(w)*(29+z()*7);if(y<34)liste[i%3?3:1].push([x,y,1.1+z()*.5])}
+  for(let i=0,v=0;i<20&&v<900;v++){const x=-28+z()*56,y=-15+z()*46;if(!frei(x,y,.6))continue;const a=i<9?i%2:2;if(a<2&&((y>-6&&y<3)||(y>13&&y<22)))continue;if(kreise.some(([p,q,r])=>Math.hypot(p-x,q-y)<r+1.6))continue;liste[a].push([x,y,a===2?1:.85+z()*.2]);kreise.push([x,y,a===2?.85:.7]);busch.push([x,y]);i++}
+  const m4=new T.Matrix4,qu=new T.Quaternion,ac=new T.Vector3(0,1,0),viele=(g,l,f)=>{const m=new T.InstancedMesh(g,BUNT3,l.length);l.forEach(([x,y,s],k)=>{m.setMatrixAt(k,m4.compose(new T.Vector3(x,0,y),qu.setFromAxisAngle(ac,f?0:z()*6.28),new T.Vector3(s,s*(.95+z()*.15),s)))});m.frustumCulled=false;fest.add(m);return m};
+  [gl,gt,gs,gr].forEach((g,i)=>{const m=viele(g,liste[i]);m.receiveShadow=i<3;m.castShadow=i<3});
+  {const b=bau3();if(jz!=="winter"){b.rohr(.03,.03,.34,"#4f9a3f",[0,.17,0],[0,0,0],[1,1,1],4);for(let i=0;i<5;i++)b.kugel(.1,"#ffffff",[Math.sin(i*1.257)*.12,.38,Math.cos(i*1.257)*.12],[1,.5,1],5);b.kugel(.08,"#ffd23f",[0,.42,0],[1,.7,1],5)}else for(let i=0;i<4;i++)b.kegel(.07,.32+i*.05,"#9cc2ba",[Math.sin(i*1.6)*.13,.15,Math.cos(i*1.6)*.13],[Math.cos(i*1.6)*.3,0,-Math.sin(i*1.6)*.3],[1,1,1],4);
+    const o=[],f=new T.Color;for(let v=0;v<600&&o.length<100;v++){const x=-31+z()*62,y=-17+z()*50;if(frei(x,y,-1.2))o.push([x,y,.8+z()*.7])}const m=viele(b.geo(),o);o.forEach((_,k)=>m.setColorAt(k,f.set(jz==="winter"?"#ffffff":["#ff9fc4","#fff2a0","#ffffff","#c9a8ff","#ffb08a"][k%5])))}
+  /* Herzbaum, Bänke, Laternen, Zäune, Marktstand, Wegweiser */
   {const b=bau3(),x=BRUNNEN3[0],y=BRUNNEN3[1],q=.75+Math.min(1,(S.gerettet||0)/60)*.45;b.rohr(1.55,1.65,.5,"#d8cbb6",[x,.25,y]);b.rohr(1.35,1.35,.12,"#8a6a44",[x,.5,y]);b.rohr(.3*q,.5*q,2.6*q,"#8a5a40",[x,.5+1.3*q,y]);
     const ro=n?"#e08fc0":"#ffa6cb";for(const[a,h,c,r]of[[0,4.5,0,1.7],[-1.2,3.7,.3,1.2],[1.2,3.7,.1,1.25],[0,3.6,1.1,1.15],[0,3.8,-1.1,1.15],[-.5,5.4,0,1],[.6,5.4,.1,1]])b.kugel(r*q,mix(ro,"#ffffff",(h%1)*.3),[x+a*q,h*q+.3,y+c*q],[1,1,1],14);
     for(let i=0;i<9;i++){const w=i*2.4;b.kugel(.15,i%2?"#ff4f7f":"#ffffff",[x+Math.sin(w)*1.75*q,(3.3+i*.24)*q,y+Math.abs(Math.cos(w))*1.8*q],[1,1,1],8)}
     for(const[bx,by,w]of[[-4.7,6.2,.9],[4.7,7,-.9]]){const s=Math.sin(w),c=Math.cos(w);b.kasten(2,.16,.7,"#b97b49",[bx,.6,by],[0,w,0]);b.kasten(2,.6,.12,"#c98d58",[bx-s*.36,1.02,by-c*.36],[0,w,0]);for(const u of[-.8,.8])b.kasten(.14,.6,.6,"#6a4a34",[bx+c*u,.3,by-s*u],[0,w,0],.04);kreise.push([bx,by,1])}
     for(const[lx,ly]of LAMPEN3){b.rohr(.09,.14,3,"#4a5568",[lx,1.5,ly]);b.rohr(.3,.2,.12,"#4a5568",[lx,3.02,ly]);b.kegel(.4,.3,"#4a5568",[lx,3.75,ly]);kreise.push([lx,ly,.35])}
-    fest.add(b.netz());const l=bau3();for(const[lx,ly]of LAMPEN3)l.kugel(.3,n?"#ffe08a":"#fff6d8",[lx,3.33,ly],[1,1,1],12);const lm=new T.Mesh(l.geo(),gebogen(new T.MeshBasicMaterial({vertexColors:true})));fest.add(lm);
-    if(n){const sch=flaeche3(64,64,g=>{const v=g.createRadialGradient(32,32,0,32,32,32);v.addColorStop(0,"#ffd98acc");v.addColorStop(1,"#ffd98a00");g.fillStyle=v;g.fillRect(0,0,64,64)});for(const[lx,ly]of LAMPEN3){const s=new T.Sprite(gebogen(new T.SpriteMaterial({map:sch,transparent:true,depthWrite:false})));s.scale.set(4,4,1);s.position.set(lx,3.3,ly);fest.add(s);const f=new T.Mesh(new T.CircleGeometry(3.4,24),gebogen(new T.MeshBasicMaterial({map:sch,transparent:true,depthWrite:false,opacity:.6})));f.rotation.x=-Math.PI/2;f.position.set(lx,.05,ly);fest.add(f)}}}
-  /* Schatzkiste */
-  const kiste=new T.Group,deckel=new T.Group;{const b=bau3();b.kasten(1.3,.7,.9,"#a5642c",[0,.35,0]);for(const x of[-.45,.45])b.kasten(.14,.74,.94,"#ffd23f",[x,.36,0],[0,0,0],.03);b.kugel(.12,"#ffd23f",[0,.55,.47],[1,1,1],8);kiste.add(b.netz());const e=bau3();e.rohr(.46,.46,1.3,"#c27a38",[0,0,.45],[0,0,1.571],[1,1,1],16);for(const x of[-.45,.45])e.rohr(.48,.48,.14,"#ffd23f",[x,0,.45],[0,0,1.571]);deckel.add(e.netz());deckel.position.set(0,.7,-.45);kiste.add(deckel);kiste.position.set(KISTE3[0],0,KISTE3[1]);kiste.rotation.y=-.35;fest.add(kiste)}
+    /* Weiße Lattenzäune vor jedem Grundstück, in der Mitte offen */
+    for(const[px,py]of PLATZ3){const zy=py+6.1-(py<0?1.5:0);for(const s of[-1,1]){for(let i=0;i<8;i++){const fx=px+s*(2.6+i*.5);b.kasten(.24,.72,.1,"#fff8ec",[fx,.36,zy],[0,0,0],.05);b.kegel(.14,.16,"#fff8ec",[fx,.78,zy],[0,0,0],[1,1,.5],4)}b.kasten(3.9,.1,.07,"#efe2cc",[px+s*4.35,.28,zy-.05],[0,0,0],.03);b.kasten(3.9,.1,.07,"#efe2cc",[px+s*4.35,.55,zy-.05],[0,0,0],.03);
+        for(let i=0;i<4;i++)b.kugel(.17,eis?"#ffffff":["#ff7fa8","#ffd84a","#c79bff","#ff9f6a"][i],[px+s*(2.9+i*.98),.2,zy+.22],[1,.8,1],7)}}
+    /* Marktstand mit gestreiftem Dach */
+    {const mx=12.5,mz=10;b.kasten(3,.9,1.1,"#c98d58",[mx,.45,mz]);b.kasten(3.2,.12,1.3,"#8a5a34",[mx,.95,mz]);for(const s of[-1.45,1.45])b.rohr(.08,.08,2.6,"#8a5a34",[mx+s,1.3,mz-.5]);for(let i=0;i<6;i++)b.kasten(.56,.1,1.9,i%2?"#ffffff":"#ff6f8f",[mx-1.4+i*.56,2.62,mz],[.28,0,0],.04);for(let i=0;i<7;i++)b.kugel(.17,["#7fc8f0","#ff9f4a","#7fc8f0","#ffd84a"][i%4],[mx-1.2+i*.4,1.12,mz+(i%2)*.3],[1.4,.7,.8],8);b.kasten(1.1,.5,.08,"#fff6e0",[mx,.5,mz+.58]);b.kugel(.14,"#4f9fe8",[mx-.06,.5,mz+.64],[1.6,.9,.3],8);b.kegel(.12,.2,"#4f9fe8",[mx+.24,.5,mz+.64],[0,0,1.57],[1,1,.3],4);for(const s of[-1,0,1])kreise.push([mx+s,mz,.8])}
+    /* Wegweiser und Holzstapel */
+    b.rohr(.08,.1,2,"#8a5a34",[-3.3,1,-3]);b.kasten(1.3,.34,.1,"#e9b878",[-3,1.7,-2.95],[0,0,.05]);b.kasten(1.2,.34,.1,"#d9a566",[-3.6,1.25,-2.95],[0,0,-.06]);kreise.push([-3.3,-3,.35]);
+    for(let i=0;i<6;i++)b.rohr(.24,.24,1.6,i%2?"#a5703f":"#b98350",[15.2+[0,.5,1,.25,.75,.5][i],.24+[0,0,0,.42,.42,.84][i],1],[1.571,0,0],[1,1,1],10);kreise.push([15.7,1,1.1]);
+    fest.add(b.netz());const l=bau3();for(const[lx,ly]of LAMPEN3)l.kugel(.3,n?"#ffe08a":"#fff6d8",[lx,3.33,ly],[1,1,1],10);
+    /* Lichterkette über dem Platz */
+    for(let i=0;i<22;i++){const u=i/21,y2=3.3-Math.sin(u*Math.PI)*.75;l.kugel(.11,["#ff7fa8","#ffe27a","#7fe0ff","#8dff9a"][i%4],[-4.9+u*10.5,y2,-.7],[1,1.2,1],6)}fest.add(new T.Mesh(l.geo(),LEUCHT3));
+    if(n){const sch=flaeche3(64,64,g=>{const v=g.createRadialGradient(32,32,0,32,32,32);v.addColorStop(0,"#ffd98acc");v.addColorStop(1,"#ffd98a00");g.fillStyle=v;g.fillRect(0,0,64,64)}),sm=gebogen(new T.SpriteMaterial({map:sch,transparent:true,depthWrite:false})),fm=gebogen(new T.MeshBasicMaterial({map:sch,transparent:true,depthWrite:false,opacity:.6})),fg=new T.CircleGeometry(3.4,20);for(const[lx,ly]of LAMPEN3){const s=new T.Sprite(sm);s.scale.set(4,4,1);s.position.set(lx,3.3,ly);const f=new T.Mesh(fg,fm);f.rotation.x=-Math.PI/2;f.position.set(lx,.05,ly);fest.add(s,f)}}}
+  /* Der Erinnerungsbaum: ein ruhiger Platz für Andys Katzen Mia, Lucy und Strolch. Herzförmige Krone, blüht das ganze Jahr,
+     ohne Aufgaben und Belohnungen */
+  const erinnern={bilder:[],blaetter:[],licht:[],falter:[]};
+  {const[x,y]=ERINNERN3,b=bau3(),V=(...p)=>new T.Vector3(...p),ast=(p,r,f="#a3745a")=>b.add(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(q=>V(x+q[0],q[1],y+q[2]))),12,r,8),f),nf=f=>n?mix(f,"#7f78d8",.16):f;
+    /* Blumeninsel mit hellem Steinkranz */
+    b.rohr(3.1,3.2,.16,eis?"#a9dc95":"#8fd07a",[x,.07,y],[0,0,0],[1,1,.84],32);for(let i=0;i<30;i++){const w=i/30*6.283;b.kugel(.22,["#ffffff","#f6e8d6","#ffeef4"][i%3],[x+Math.sin(w)*3.15,.12,y+Math.cos(w)*2.65],[1,.7,1],7)}
+    /* geschwungener Stamm mit Wurzeln und Ästen */
+    b.rohr(.36,.6,1.5,"#a3745a",[x,.75,y],[0,0,0],[1,1,1],12);ast([[0,1.2,0],[.12,2.2,0],[-.06,3.2,-.1],[0,4.6,-.2]],.36);ast([[0,1.9,0],[-.7,2.7,.05],[-1.5,3.3,.1],[-2,4.6,0]],.2);ast([[0,2.1,0],[.7,2.8,.05],[1.5,3.3,.1],[2,4.6,0]],.2);for(let i=0;i<6;i++){const w=i*1.047+.3;ast([[Math.sin(w)*.3,.55,Math.cos(w)*.3],[Math.sin(w)*.75,.28,Math.cos(w)*.7],[Math.sin(w)*1.25,.1,Math.cos(w)*1.1]],.15,"#95684f")}
+    /* Krone: viele Blütenkissen in Herzform, unten rosa, oben fast weiß */
+    const H=w=>[16*Math.sin(w)**3,13*Math.cos(w)-5*Math.cos(2*w)-2*Math.cos(3*w)-Math.cos(4*w)],q=.185,my=6.1,kr=bau3(),kissen=(hx,hy,hz,r)=>kr.kugel(r,nf(mix("#ff9dc0","#fff6fa",klemm((hy+15)/27,0,1))),[x+hx*q,my+hy*q,y+hz],[1,.96,.8],14);
+    for(let i=0;i<22;i++){const[a,c]=H(i/22*6.283);kissen(a*.84,c*.84,-.15,.66)}for(let i=0;i<14;i++){const[a,c]=H(i/14*6.283+.2);kissen(a*.52,c*.52,.3,.9)}for(const[a,c]of[[-5,3],[5,3],[0,0],[0,-5]])kissen(a,c,.5,1.25);
+    /* einzelne Blüten vorn auf der Krone */
+    for(let i=0;i<46;i++){const w=i*2.39996,k=Math.sqrt((i+.5)/46)*.93,[a,c]=H(w),hx=x+a*q*k,hy=my+c*q*k,hz=y+1.42*Math.sqrt(Math.max(.05,1-k*k))+.24,f=nf(["#ffffff","#ffc2d8","#fff1b8"][i%3]);for(let j=0;j<5;j++)kr.kugel(.085,f,[hx+Math.sin(j*1.257)*.11,hy+Math.cos(j*1.257)*.11,hz],[1,1,.5],5);kr.kugel(.06,"#ffc93f",[hx,hy,hz+.05],[1,1,.6],5)}
+    /* nachts leuchtet die Krone von innen */fest.add(kr.netz(stoff3({vertexColors:true,emissive:n?"#b0507c":"#3a1022",emissiveIntensity:n?.75:.5})));
+    /* Blumen auf der Insel und ein Herz aus Blüten davor */
+    for(let i=0;i<22;i++){const w=i*2.4+.5,k=1.7+(i%4)*.28,fx=x+Math.sin(w)*k,fz=y+Math.cos(w)*k*.82;if(Math.abs(fx-x)<1.3&&fz>y)continue;b.rohr(.03,.03,.34,"#4f9a3f",[fx,.3,fz],[0,0,0],[1,1,1],4);const f=["#ffffff","#ffd84a","#c9a8ff","#ff9fc4"][i%4];for(let j=0;j<5;j++)b.kugel(.075,f,[fx+Math.sin(j*1.257)*.1,.48,fz+Math.cos(j*1.257)*.1],[1,.6,1],5);b.kugel(.06,"#ffb52e",[fx,.51,fz],[1,.7,1],5)}
+    for(let i=0;i<20;i++){const[a,c]=H(i/20*6.283);b.kugel(.12,i%2?"#ff7fa8":"#ffffff",[x+a*.062,.2,y+1.72-c*.045],[1,.7,1],7)}
+    /* Trittsteine in Pfotenform führen vom Weg zum Baum */
+    for(let i=0;i<3;i++){const px=x+(i%2?.42:-.42),pz=y+3.4+i*.62;b.kugel(.2,"#f3e3c8",[px,.05,pz],[1.15,.35,.9],8);for(const[dx,dz]of[[-.2,-.17],[0,-.27],[.2,-.17]])b.kugel(.085,"#f3e3c8",[px+dx,.05,pz+dz],[1,.5,1],6)}
+    /* Bank zum Verweilen */
+    for(const s of[-1,1]){const bx=x+s*4.15,bz=y+.9,dr=-s*.55,c=Math.cos(dr),si=Math.sin(dr);b.kasten(1.9,.14,.62,"#d9a06a",[bx,.56,bz],[0,dr,0]);b.kasten(1.9,.5,.1,"#e6b57e",[bx-si*.3,.98,bz-c*.3],[0,dr,0]);for(const u of[-.7,.7])b.kasten(.14,.5,.5,"#8a5a3a",[bx+c*u,.27,bz-si*u],[0,dr,0],.04);kreise.push([bx,bz,1])}
+    fest.add(b.netz());kreise.push([x,y,1.3]);
+    /* Lichterketten in der Krone, nachts mit Schein */
+    const schein3=flaeche3(64,64,g=>{const v=g.createRadialGradient(32,32,0,32,32,32);v.addColorStop(0,"#fff0b8");v.addColorStop(.25,"#ffdf8ab0");v.addColorStop(1,"#ffdf8a00");g.fillStyle=v;g.fillRect(0,0,64,64)}),l=bau3(),sm=gebogen(new T.SpriteMaterial({map:schein3,transparent:true,depthWrite:false,opacity:n?.9:.35}));
+    for(const[yy,br,m]of[[7.6,2.1,8],[6.3,2.5,10],[4.9,1.6,6]])for(let i=0;i<m;i++){const u=i/(m-1)*2-1,lx=x+u*br,ly=yy-(1-u*u)*.5,lz=y+1.75-Math.abs(u)*.75;l.kugel(.1,["#fff0b0","#ffd0e0"][i%2],[lx,ly,lz],[1,1.25,1],6);if(n||i%2){const s=new T.Sprite(sm);s.scale.setScalar(n?.85:.5);s.position.set(lx,ly,lz+.1);fest.add(s);erinnern.licht.push(s)}}
+    fest.add(new T.Mesh(l.geo(),LEUCHT3));
+    if(n){const hof=new T.Mesh(new T.CircleGeometry(5.2,28),gebogen(new T.MeshBasicMaterial({map:schein3,transparent:true,depthWrite:false,opacity:.55})));hof.rotation.x=-Math.PI/2;hof.position.set(x,.055,y+.8);fest.add(hof);const s=new T.Sprite(gebogen(new T.SpriteMaterial({map:schein3,transparent:true,depthWrite:false,opacity:.4})));s.scale.set(11,10,1);s.position.set(x,6,y-1.6);fest.add(s)}
+    /* drei Herzen mit Bild und Name, sie schaukeln leise im Wind */
+    for(const[f,name,dx,h,dz]of[["mia","Mia",-2,3.95,1.5],["lucy","Lucy",0,3.45,1.8],["strolch","Strolch",2,3.95,1.5]]){const t=flaeche3(320,360,g=>{g.translate(0,40);g.strokeStyle="#ffe7b0";g.lineWidth=6;g.beginPath();g.moveTo(160,-40);g.lineTo(160,66);g.stroke();const herz=(e,f2)=>{g.beginPath();g.moveTo(160,312-e);g.bezierCurveTo(-36+e,190,20+e,20+e,160,82+e*.6);g.bezierCurveTo(300-e,20+e,356-e,190,160,312-e);g.fillStyle=f2;g.fill()};herz(0,"#9a6238");herz(8,"#ffd98a");herz(14,"#fff3dc");
+          g.save();g.beginPath();g.arc(160,143,62,0,7);g.fillStyle="#ffdce8";g.fill();g.clip();g.drawImage(kopfBild3(f,false).image,76,104,232,232,92,82,136,136);g.restore();g.strokeStyle="#ff9dbd";g.lineWidth=7;g.beginPath();g.arc(160,143,62,0,7);g.stroke();g.fillStyle="#6a3c1c";g.font="bold "+(name.length>5?38:46)+"px Inter,sans-serif";g.textAlign="center";g.fillText(name,160,250)}),
+        m=new T.Mesh(new T.PlaneGeometry(2.05,2.3).translate(0,-1.15,0),gebogen(new T.MeshBasicMaterial({map:t,transparent:true,alphaTest:.25})));m.position.set(x+dx,h,y+dz);fest.add(m);erinnern.bilder.push(m);const fa=new T.Mesh(new T.CylinderGeometry(.018,.018,1.5,4),gebogen(new T.MeshBasicMaterial({color:"#ffe7b0"})));fa.position.set(x+dx,h+.72,y+dz-.02);fest.add(fa)}
+    /* Blütenblätter segeln herab, Schmetterlinge (nachts Glühwürmchen) tanzen */
+    const bm=gebogen(new T.MeshBasicMaterial({color:n?"#e8b8dc":"#ffc4da",side:T.DoubleSide})),bg=new T.CircleGeometry(.11,6);for(let i=0;i<16;i++){const m=new T.Mesh(bg,bm);m.userData.p=i/16;fest.add(m);erinnern.blaetter.push(m)}
+    for(let i=0;i<(n?9:3);i++){let s;if(n){s=new T.Sprite(sm);s.scale.setScalar(.45)}else s=emo3("🦋",.5);fest.add(s);erinnern.falter.push(s)}
+    erinnern.regt=t=>{erinnern.bilder.forEach((m,i)=>m.rotation.z=Math.sin(t*1.1+i*1.9)*.07);erinnern.blaetter.forEach((m,i)=>{const u=(t*.09+m.userData.p)%1,w=i*2.4;m.position.set(x+Math.sin(w)*2.4+Math.sin(t*1.3+i)*.5,6.2*(1-u)+.1,y+1.5+Math.cos(w)*.9+Math.cos(t+i)*.3);m.rotation.set(t*1.4+i,t+i,0)});erinnern.falter.forEach((s,i)=>s.position.set(x+Math.sin(t*.5+i*2.1)*(2.6+i%3*.5),1.6+(i%4)*1.1+Math.sin(t*1.3+i)*.5,y+2+Math.cos(t*.7+i)*.6));if(n)sm.opacity=.75+.2*Math.sin(t*1.5)}}
+  const kiste=new T.Group,deckel=new T.Group;{const b=bau3();b.kasten(1.3,.7,.9,"#a5642c",[0,.35,0]);for(const x of[-.45,.45])b.kasten(.14,.74,.94,"#ffd23f",[x,.36,0],[0,0,0],.03);b.kugel(.12,"#ffd23f",[0,.55,.47],[1,1,1],8);kiste.add(b.netz());const e=bau3();e.rohr(.46,.46,1.3,"#c27a38",[0,0,.45],[0,0,1.571],[1,1,1],16);for(const x of[-.45,.45])e.rohr(.48,.48,.14,"#ffd23f",[x,0,.45],[0,0,1.571]);const em=e.netz();em.castShadow=false;deckel.add(em);deckel.position.set(0,.7,-.45);kiste.add(deckel);kiste.position.set(KISTE3[0],0,KISTE3[1]);kiste.rotation.y=-.35;fest.add(kiste)}
   /* Bauwerke stehen groß auf den Hügeln hinter dem Dorf */
-  {const alt=cx2;for(let i=0;i<10;i++){const k=inselBau(i);if(!k)continue;const t=flaeche3(384,384,g=>{cx2=g;g.translate(192,340);g.scale(3.6,3.6);if(k<6){g.beginPath();g.rect(-52,-12-k*11,104,120);g.clip()}BAUWERK[i](g,1,n)});cx2=alt;const m=new T.Mesh(new T.PlaneGeometry(13,13),gebogen(new T.MeshBasicMaterial({map:t,transparent:true,alphaTest:.05})));m.position.set((i-4.5)*7.4,5.4,-26-(i%2)*2);fest.add(m)}cx2=alt}
+  {const alt=cx2;for(let i=0;i<10;i++){const k=inselBau(i);if(!k)continue;const t=flaeche3(256,256,g=>{cx2=g;g.translate(128,227);g.scale(2.4,2.4);if(k<6){g.beginPath();g.rect(-52,-12-k*11,104,120);g.clip()}BAUWERK[i](g,1,n)});cx2=alt;const m=new T.Mesh(new T.PlaneGeometry(13,13),gebogen(new T.MeshBasicMaterial({map:t,transparent:true,alphaTest:.05})));m.position.set((i-4.5)*7.4,5.4,-26-(i%2)*2);fest.add(m)}cx2=alt}
+  return UMG3={key,fest,kreise,busch,kiste,deckel,erinnern,frei,ANGEL,eis};
+}
 
-  /* Bewohner und Häuser, wird beim Straßenwechsel neu gebaut */
-  let haeuser=[],leute=[],fk=kaesten.length;
-  const weg=g=>{g.traverse(o=>{o.geometry?.dispose();if(o.material&&!o.userData.bleibt)for(const m of[].concat(o.material)){if(m.map&&!Object.values(GESICHT3).includes(m.map))m.map.dispose();m.dispose()}})};
-  const figur=(f,hut,x,y,extra)=>{const k=katze3(f,hut);k.position.set(x,0,y);wechsel.add(k);const l={k,x,z:y,zx:x,zz:y,warte:Math.random()*4,herz:0,rich:0,...extra};leute.push(l);return l};
-  function bewohnen(){
-    weg(wechsel);wechsel.clear();haeuser=[];leute=[];kaesten.length=fk;
-    d.reihe().forEach((x,i)=>{const[hx,hz]=PLATZ3[i];
-      if(!x){const b=bau3();b.rohr(.1,.12,1.8,"#8a5a2c",[0,.9,0]);b.kasten(2.6,1.15,.16,"#d9a566",[0,1.75,.06]);b.kasten(2.75,.14,.2,"#8a5a2c",[0,2.35,.06]);for(const[a,c]of[[-3.4,-2.4],[3.4,-2.4],[-3.4,2.4],[3.4,2.4]])b.rohr(.1,.1,.7,"#c98d58",[a,.35,c]);const g=b.netz();const s=new T.Mesh(new T.PlaneGeometry(2.3,.9),gebogen(new T.MeshBasicMaterial({map:flaeche3(256,100,g=>{g.fillStyle="#d9a566";g.fillRect(0,0,256,100);g.fillStyle="#4a2d10";g.font="bold 64px Inter,sans-serif";g.textAlign="center";g.fillText("FREI",128,73)})})));s.position.set(0,1.75,.16);g.add(s);g.position.set(hx,0,hz);wechsel.add(g);haeuser.push({x:hx,z:hz,tz:hz+2.6,br:6,hoch:2.6,leer:1});kreise.length;return}
-      const h=haus3(x.h,n),u=h.userData;h.position.set(hx,0,hz);wechsel.add(h);kaesten.push([hx-u.br/2-.5,hz-u.ti/2-.4,hx+u.br/2+.5,hz+u.vorn+.5]);
-      const s=schild3(x.ich?"Dein Haus":x.n,x.ich);s.position.set(hx,u.hoch+1,hz);h.userData.schild=s;wechsel.add(s);haeuser.push({g:h,x:hx,z:hz,tz:hz+u.vorn+1.3,br:u.br,hoch:u.hoch,q:0,s});
-      if(u.rauch){const r=[];for(let k=0;k<3;k++){const m=new T.Mesh(new T.SphereGeometry(.3,8,6),gebogen(new T.MeshBasicMaterial({color:"#ffffff",transparent:true,opacity:.5,depthWrite:false})));m.position.set(hx+u.rauch[0],u.rauch[1],hz+u.rauch[2]);wechsel.add(m);r.push(m)}haeuser[i].rauch=r}
-      if(!x.ich)figur(x.k,x.hut,hx-u.br/2+.4,hz+u.vorn+2.4,{heim:[hx,hz+u.vorn+3],name:x.n,platz:i})});
-    FIGUREN.filter(f=>(!f[0]||S.kauf?.includes(f[1]))&&f[0]!==(S.figur||"")).slice(0,4).forEach((f,i)=>figur(f[0],"",-3+i*2,8.5+i%2*1.500,{heim:[0,6],eigen:1,name:f[1].split(" ")[1],f:f[0]}));
+/* ---- Die Szene ---- d: {box, info, reihe(), sag(titel,text,...), geladen(), kiste()} */
+function dorf3d(d){
+  const R=maler3();if(!R)return null;stoffe3();
+  const T=DREI,box=d.box,n=nacht,jz=jahr3(),J=JAHR3[jz],nr=inselLauf,szene=new T.Scene,kam=new T.PerspectiveCamera(40,1,.5,220),el=R.domElement;box.querySelector("canvas").replaceWith(el);el.style.touchAction="none";document.body.classList.add("dorf3");
+  const himmel=n?"#2b2f6b":jz==="winter"?"#cfe4f5":"#a9e0ff";szene.background=flaeche3(8,256,g=>{const v=g.createLinearGradient(0,0,0,256);v.addColorStop(0,n?"#10143c":jz==="winter"?"#8fbfe6":"#58b8f5");v.addColorStop(.55,himmel);v.addColorStop(1,n?"#6a4a8a":"#fff1dc");g.fillStyle=v;g.fillRect(0,0,8,256)});szene.fog=new T.Fog(himmel,34,78);
+  const hl=new T.HemisphereLight(n?"#8f9cff":"#ffffff",n?"#3a4a6a":jz==="winter"?"#c9c6e0":"#b8d890",n?1.6:jz==="winter"?1.65:2),so=new T.DirectionalLight(n?"#b8c4ff":"#ffeccb",n?1.1:jz==="winter"?1.75:2.1);
+  /* Nichts, was Schatten wirft, bewegt sich: Der Schatten wird nur einmal gemalt. Katzen haben einen weichen Fleck */
+  so.castShadow=true;so.shadow.mapSize.set(2048,2048);Object.assign(so.shadow.camera,{left:-38,right:38,top:38,bottom:-38,near:1,far:110});so.shadow.bias=-.0008;so.shadow.normalBias=.06;so.shadow.autoUpdate=false;so.position.set(-22,48,24);so.target.position.set(0,0,6);szene.add(hl,so,so.target);
+  const{fest,kreise,busch,kiste,deckel,erinnern,frei,ANGEL,eis}=umgebung3(J,jz,n);let kaesten=[];szene.add(fest);
+  /* ---- Bewohner und Häuser ---- Es wird nur neu gebaut, was sich geändert hat, höchstens ein Haus je Bild */
+  let haeuser=Array(8).fill(null),leute=[],bauen=[],bereit=false;
+  const weg=wegwerfen3;
+  const figur=(f,hut,x,y,extra)=>{const k=katze3(f,hut,extra.kind);k.position.set(x,0,y);szene.add(k);R.initTexture(k.userData.offen);R.initTexture(k.userData.zu);const l={k,x,z:y,zx:x,zz:y,warte:Math.random()*4,herz:0,rich:0,lust:3+Math.random()*9,...extra};leute.push(l);return l};
+  const schluessel=x=>x?JSON.stringify([x.ich,x.i,x.n,x.k,x.hut,x.h.gr,x.h.dach,x.h.wand,x.h.garten]):"frei";
+  function hausBauen3(i){
+    const x=d.reihe()[i],[hx,hz]=PLATZ3[i],alt=haeuser[i],gr=new T.Group,key=schluessel(x);if(alt){weg(alt.gruppe);leute=leute.filter(l=>l.platz!==i||(weg(l.k),false))}szene.add(gr);
+    if(!x){const b=bau3();b.rohr(.1,.12,1.8,"#8a5a2c",[0,.9,0]);b.kasten(2.6,1.15,.16,"#d9a566",[0,1.75,.06]);b.kasten(2.75,.14,.2,"#8a5a2c",[0,2.35,.06]);const g=b.netz(),s=new T.Mesh(new T.PlaneGeometry(2.3,.9),gebogen(new T.MeshBasicMaterial({map:flaeche3(256,100,g=>{g.fillStyle="#d9a566";g.fillRect(0,0,256,100);g.fillStyle="#4a2d10";g.font="bold 64px Inter,sans-serif";g.textAlign="center";g.fillText("FREI",128,73)})})));s.position.set(0,1.75,.16);g.add(s);g.position.set(hx,0,hz);gr.add(g);haeuser[i]={key,gruppe:gr,x:hx,z:hz,tz:hz+2.6,br:6,hoch:2.6,leer:1,mitte:kreise.length};return}
+    const h=haus3(x.h,n),u=h.userData;h.position.set(hx,0,hz);gr.add(h);const s=schild3(x.ich?"Dein Haus":x.n,x.ich);s.position.set(hx,u.hoch+1.1,hz);gr.add(s);
+    const e=haeuser[i]={key,gruppe:gr,g:h,x:hx,z:hz,tz:hz+u.vorn+1.3,br:u.br,hoch:u.hoch,q:0,s,kasten:[hx-u.br/2-.5,hz-u.ti/2-.4,hx+u.br/2+.5,hz+u.vorn+.5]};
+    if(u.rauch){const r=[];for(let k=0;k<3;k++){const m=new T.Sprite(RAUCH3);m.position.set(hx+u.rauch[0],u.rauch[1],hz+u.rauch[2]);gr.add(m);r.push(m)}e.rauch=r}
+    if(!x.ich)figur(x.k,x.hut,hx-u.br/2+.4,hz+u.vorn+2.4,{heim:[hx,hz+u.vorn+3],name:x.n,platz:i,id:x.i});
   }
-  bewohnen();
-  const ich=katze3(S.figur||"",S.hut||"");szene.add(ich);const pfeil=(()=>{const b=bau3();b.kegel(.26,.44,"#ffd23f",[0,0,0],[Math.PI,0,0],[1,1,1],4);const m=new T.Mesh(b.geo(),gebogen(new T.MeshBasicMaterial({vertexColors:true})));szene.add(m);return m})(),ziel=new T.Mesh(new T.TorusGeometry(.5,.07,6,28),gebogen(new T.MeshBasicMaterial({color:"#ffe27a"})));ziel.rotation.x=-Math.PI/2;ziel.visible=false;szene.add(ziel);
-  /* Schnee, Blüten, Laub oder Glühwürmchen */
-  const zahl=n&&jz!=="winter"?50:jz==="sommer"?0:150,flug=new Float32Array(zahl*3);for(let i=0;i<zahl;i++){flug[3*i]=Math.random()*30-15;flug[3*i+1]=Math.random()*13;flug[3*i+2]=Math.random()*26-15}
-  const fg=new T.BufferGeometry;fg.setAttribute("position",new T.Float32BufferAttribute(flug,3));const punkte=new T.Points(fg,new T.PointsMaterial({color:n&&jz!=="winter"?"#eaff9a":jz==="winter"?"#ffffff":jz==="fruehling"?"#ffb7d2":"#f0953a",size:jz==="winter"?.17:.2,transparent:true,opacity:.9,depthWrite:false,map:flaeche3(32,32,g=>{g.fillStyle="#fff";g.beginPath();g.arc(16,16,14,0,7);g.fill()})}));punkte.frustumCulled=false;szene.add(punkte);
-  const herzen=[];const herzTex=flaeche3(64,64,g=>{g.fillStyle="#ff4f7f";g.beginPath();g.moveTo(32,56);g.bezierCurveTo(-8,28,12,2,32,20);g.bezierCurveTo(52,2,72,28,32,56);g.fill()}),herz=(x,y,z)=>{for(let i=0;i<4;i++){const s=new T.Sprite(new T.SpriteMaterial({map:herzTex,transparent:true}));s.position.set(x+(Math.random()-.5),y+Math.random()*.4,z);s.scale.setScalar(.4);szene.add(s);herzen.push([s,1.3+Math.random()*.4])}};
-
-  /* ---- Laufen: Wegsuche im Halbmeter-Raster ---- */
+  function bewohnen(){bauen=[];for(let i=0;i<8;i++)if(haeuser[i]?.key!==schluessel(d.reihe()[i]))bauen.push(i)}
+  /* Raster für die Wegsuche: einmal rechnen, danach nur noch nachschlagen */
+  const Q=.6,GB=97,GH=86,raster=new Uint8Array(GB*GH),ix=v=>Math.round((v+29)/Q),iz=v=>Math.round((v+17.4)/Q),wx=i=>i*Q-29,wz=i=>i*Q-17.4;
   const frei3=(x,y,r=.55)=>Math.abs(x)<RAND3[0]&&y>RAND3[1]&&y<RAND3[2]&&kreise.every(([a,b,c])=>Math.hypot(x-a,y-b)>c+r-.12)&&kaesten.every(([a,b,c,e])=>x<a-r+.4||x>c+r-.4||y<b-r+.4||y>e+r-.4);
-  const Q=.6,ix=v=>Math.round(v/Q),sicht=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(l/.3);for(let i=1;i<n;i++)if(!frei3(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n))return false;return true};
+  const passt=(x,y)=>{const a=ix(x),b=iz(y);return a>=0&&b>=0&&a<GB&&b<GH&&!!raster[b*GB+a]};
+  function rastern(){kaesten=haeuser.filter(h=>h?.kasten).map(h=>h.kasten);for(let b=0;b<GH;b++)for(let a=0;a<GB;a++)raster[b*GB+a]=frei3(wx(a),wz(b))?1:0}
+  const sicht=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(l/.3);for(let i=1;i<n;i++)if(!passt(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n))return false;return true};
+  const frueher=new Int32Array(GB*GH),kosten=new Float32Array(GB*GH);
   function route(x,y,zx,zy){
     if(!frei3(zx,zy)){let best=null;for(let r=.6;r<6&&!best;r+=.6)for(let w=0;w<6.28;w+=.4){const a=zx+Math.sin(w)*r,b=zy+Math.cos(w)*r;if(frei3(a,b)&&(!best||Math.hypot(a-x,b-y)<Math.hypot(best[0]-x,best[1]-y)))best=[a,b]}if(!best)return[];[zx,zy]=best}
     if(sicht([x,y],[zx,zy]))return[[zx,zy]];
-    const s=[ix(x),ix(y)],e=[ix(zx),ix(zy)],k=(a,b)=>a*1000+b,offen=[[0,...s,0]],her=new Map([[k(...s),null]]),wert=new Map([[k(...s),0]]);let ende3=null,nah=1e9;
-    for(let v=0;offen.length&&v<9000;v++){let bi=0;for(let i=1;i<offen.length;i++)if(offen[i][0]<offen[bi][0])bi=i;const[,a,b,g]=offen.splice(bi,1)[0],h0=Math.hypot(a-e[0],b-e[1]);if(h0<nah){nah=h0;ende3=[a,b]}if(h0<1)break;if(g>wert.get(k(a,b)))continue;
-      for(let da=-1;da<2;da++)for(let db=-1;db<2;db++){if(!da&&!db)continue;const p=a+da,q=b+db,w=g+Math.hypot(da,db);if(!frei3(p*Q,q*Q)||w>=(wert.get(k(p,q))??1e9))continue;wert.set(k(p,q),w);her.set(k(p,q),[a,b]);offen.push([w+Math.hypot(p-e[0],q-e[1]),p,q,w])}}
-    let l=[];for(let p=ende3;p;p=her.get(k(...p)))l.unshift([p[0]*Q,p[1]*Q]);if(nah<1.5)l.push([zx,zy]);
-    const r=[];let von=[x,y];for(let i=0;i<l.length;){let j=l.length-1;while(j>i&&!sicht(von,l[j]))j--;r.push(l[j]);von=l[j];i=j+1}return r;
+    kosten.fill(1e9);frueher.fill(-1);const sa=klemm(ix(x),0,GB-1),sb=klemm(iz(y),0,GH-1),ea=ix(zx),eb=iz(zy),start=sb*GB+sa,H=[[0,start]];kosten[start]=0;let ende3=start,nah=1e9;
+    const rein=e=>{let i=H.push(e)-1;while(i){const p=(i-1)>>1;if(H[p][0]<=e[0])break;H[i]=H[p];i=p}H[i]=e},raus=()=>{const o=H[0],e=H.pop();if(H.length){let i=0;for(;;){let k=2*i+1;if(k>=H.length)break;if(k+1<H.length&&H[k+1][0]<H[k][0])k++;if(H[k][0]>=e[0])break;H[i]=H[k];i=k}H[i]=e}return o};
+    while(H.length){const[,c]=raus(),a=c%GB,b=(c-a)/GB,h0=Math.hypot(a-ea,b-eb);if(h0<nah){nah=h0;ende3=c}if(h0<1)break;
+      for(let da=-1;da<2;da++)for(let db=-1;db<2;db++){const p=a+da,q=b+db,k=q*GB+p;if(!da&&!db||p<0||q<0||p>=GB||q>=GH||!raster[k])continue;const w=kosten[c]+(da&&db?1.414:1);if(w>=kosten[k])continue;kosten[k]=w;frueher[k]=c;rein([w+Math.hypot(p-ea,q-eb),k])}}
+    const l=[];for(let c=ende3;c>=0&&c!==start;c=frueher[c])l.unshift([wx(c%GB),wz((c-c%GB)/GB)]);if(nah<1.5)l.push([zx,zy]);
+    const r=[];let von=[x,y];for(let i=0;i<l.length;){let j=Math.min(l.length-1,i+40);while(j>i&&!sicht(von,l[j]))j--;r.push(l[j]);von=l[j];i=j+1}return r;
   }
-  const du={x:0,z:0,weg:[],dann:null,rein:0,geht:false,froh:0,rich:0,tempo:1,vx:0,vz:0,ziel:null},stab={an:false,x:0,y:0};let blende=1,rausAus=-1;
+  /* An Hindernissen entlanggleiten statt hängen zu bleiben */
+  function schieb(x,y,r=.5){for(let n=0;n<2;n++){for(const[a,b,c]of kreise){const dx=x-a,dy=y-b,l=Math.hypot(dx,dy)||.01,m=c+r-.08;if(l<m){x=a+dx/l*m;y=b+dy/l*m}}for(const[a,b,c,e]of kaesten){const l=x-(a-r+.4),q=c+r-.4-x,o=y-(b-r+.4),u=e+r-.4-y;if(l>0&&q>0&&o>0&&u>0){const m=Math.min(l,q,o,u);if(m===l)x-=l;else if(m===q)x+=q;else if(m===o)y-=o;else y+=u}}}return[klemm(x,-RAND3[0],RAND3[0]),klemm(y,RAND3[1],RAND3[2])]}
+
+  const ich=katze3(S.figur||"",S.hut||"");szene.add(ich);R.initTexture(ich.userData.offen);R.initTexture(ich.userData.zu);
+  const pfeil=(()=>{const b=bau3();b.kegel(.26,.44,"#ffd23f",[0,0,0],[Math.PI,0,0],[1,1,1],4);const m=new T.Mesh(b.geo(),LEUCHT3);szene.add(m);return m})(),ziel=new T.Mesh(new T.TorusGeometry(.5,.07,6,28),gebogen(new T.MeshBasicMaterial({color:"#ffe27a"})));ziel.rotation.x=-Math.PI/2;ziel.visible=false;szene.add(ziel);
+  /* Kätzchen vom Dorfplatz und eigene Katzen */
+  const kinder=KINDER3.map(([name,f],i)=>figur(f,"",-3+i*3,9.2,{kind:true,name,heim:[0,6.5],nr:i}));
+  FIGUREN.filter(f=>(!f[0]||S.kauf?.includes(f[1]))&&f[0]!==(S.figur||"")).slice(0,3).forEach((f,i)=>figur(f[0],"",-3+i*2,8.5+i%2*1.5,{heim:[0,6],eigen:1,name:f[1].split(" ")[1]}));
+  /* Ball zum Anstupsen */
+  const ball={x:-5.5,z:10,vx:0,vz:0,m:null};{const b=bau3();b.kugel(.45,"#ffffff",[0,0,0],[1,1,1],14);for(const[x,y,z]of[[0,1,0],[0,-1,0],[1,0,0],[-1,0,0],[0,0,1],[0,0,-1]])b.kugel(.2,"#ff6f8f",[x*.3,y*.3,z*.3],[1,1,1],8);ball.m=new T.Mesh(b.geo(),BUNT3);szene.add(ball.m);ball.s=new T.Mesh(FLECKG3,FLECK3);ball.s.scale.setScalar(.8);ball.s.rotation.x=-Math.PI/2;szene.add(ball.s)}
+  /* Fundstücke: jeden Tag an anderen Stellen */
+  const funde=[];{let q=tagNr()*7919%2147483647+1;const r=()=>(q=q*16807%2147483647)/2147483647,t=dorfTag(),art=FUNDE3[jz];for(let v=0;v<2000&&funde.length<FUNDZAHL;v++){const x=-25+r()*50,y=-7+r()*37;if(!frei(x,y,-1)||kreise.some(([a,b,c])=>Math.hypot(a-x,b-y)<c+1)||funde.some(f=>Math.hypot(f.x-x,f.z-y)<9))continue;const i=funde.length,s=emo3(art[i%art.length],1.15);s.visible=!t.fund.includes(i);szene.add(s);funde.push({x,z:y,i,s})}}
+  /* Schnee, Blüten, Laub oder Glühwürmchen */
+  const zahl=n&&jz!=="winter"?50:jz==="sommer"?0:110,flug=new Float32Array(zahl*3);for(let i=0;i<zahl;i++){flug[3*i]=Math.random()*40-20;flug[3*i+1]=Math.random()*15;flug[3*i+2]=Math.random()*32-20}
+  const fg=new T.BufferGeometry;fg.setAttribute("position",new T.Float32BufferAttribute(flug,3));const punkte=new T.Points(fg,new T.PointsMaterial({color:n&&jz!=="winter"?"#eaff9a":jz==="winter"?"#ffffff":jz==="fruehling"?"#ffb7d2":"#f0953a",size:jz==="winter"?.2:.22,transparent:true,opacity:.9,depthWrite:false,map:flaeche3(32,32,g=>{g.fillStyle="#fff";g.beginPath();g.arc(16,16,14,0,7);g.fill()})}));punkte.frustumCulled=false;szene.add(punkte);
+  /* Aufsteigende Zeichen: Herzen, Sterne, Diamanten */
+  const fliegt=[],steigt=(z,x,y,w,m=4)=>{for(let i=0;i<m&&fliegt.length<30;i++){const s=emo3(z,.5+Math.random()*.2);s.position.set(x+(Math.random()-.5)*1.1,y+Math.random()*.5,w+.3);szene.add(s);fliegt.push([s,1.1+Math.random()*.5])}},herz=(x,y,w)=>steigt("💗",x,y,w);
+
+  /* ---- Hinweise und Anzeige ---- */
+  let infoUhr=0;const sagen=(titel,text,dauer=7,...kn)=>{clearTimeout(infoUhr);d.sag(titel,text,...kn);if(dauer)infoUhr=setTimeout(()=>d.info.classList.add("weg"),dauer*1000)};
+  const hud=document.createElement("button");hud.className="dorfheute";box.append(hud);
+  const zaehlen=()=>{const t=dorfTag();hud.innerHTML=`<span>${FUNDE3[jz][0]} ${t.fund.length}/${FUNDZAHL}</span><span>🐾 ${t.w.length}/3</span><span>🐟 ${Math.min(3,t.fisch)}/3</span>`;hud.setAttribute("aria-label","Heute im Dorf");hud.classList.toggle("fertig",dorfFertig())};zaehlen();
+  hud.onclick=()=>{const t=dorfTag(),z=(b,x,a,c)=>`<div class="aufgabe${a>=c?" da":""}"><span>${a>=c?"✅":b}</span><div>${x}${a<c&&lebenDa()?" ❤️":""}${balken(Math.min(a,c),c)}</div><b>${Math.min(a,c)}/${c}</b></div>`;ton([660]);fenster("🏘️ Heute im Dorf",z(FUNDE3[jz][0],"Finde die versteckten Fundstücke. Lauf einfach darüber.",t.fund.length,FUNDZAHL)+z("🐾","Spiel mit den drei Kätzchen. Sie haben eine Sprechblase über dem Kopf.",t.w.length,3)+z("🎣","Angle drei Fische am Teich.",t.fisch,3)+`<p>${dorfFertig()?"Alles geschafft! Morgen gibt es Neues zu entdecken.":(lebenDa()?"Jede Aufgabe bringt dir ein Leben ❤️ für die Levelkarte. ":"Jede Aufgabe bringt 10 💎 extra. ")+"Alle drei zusammen bringen 1 Goldpfote "+GPF+"."}</p>`)};
+  const lohn=(n,x,y)=>{S.gems+=n;/* Jede fertige Aufgabe bringt außerdem Erfahrung und ein Leben */const q=dorfTag();for(const[k,a,z,name]of[["f",q.fund.length,FUNDZAHL,"Alles gefunden"],["k",q.w.length,3,"Mit allen Kätzchen gespielt"],["a",q.fisch,3,"Drei Fische geangelt"]])if(a>=z&&!q["l"+k]){q["l"+k]=1;dorfLohn(name,25)}sichern();zeigGems();steigt("💎",x,2.2,y,3);zaehlen();dorfPruefen();zaehlen()};
+
+  /* ---- Die eigene Katze ---- */
+  const du={x:0,z:0,weg:[],dann:null,rein:0,geht:false,froh:0,rich:0,tempo:1,ziel:null},stab={an:false,x:0,y:0};let blende=1,rausAus=-1,spiel=null;
+  const blick=new T.Vector3;let amBaum=0;
   function hinstellen(i){const h=haeuser[i];Object.assign(du,{weg:[],dann:null,rein:0,ziel:null,rich:0,tempo:1});if(h&&!h.leer){du.x=h.x;du.z=h.tz-1;du.weg=[[h.x,h.tz+1.6]];h.q=1;rausAus=i}else{du.x=0;du.z=9}blick.set(du.x,0,du.z)}
-  const blick=new T.Vector3;hinstellen(dorfHaus);
-  const gehZu=(x,y,dann,vorher=[])=>{du.weg=route(du.x,du.z,x,y).concat(vorher);du.dann=dann;du.tempo=1;ziel.visible=!dann&&!!du.weg.length;if(ziel.visible){const l=du.weg.at(-1);ziel.position.set(l[0],.08,l[1])}if(!du.weg.length&&dann){du.dann=null;dann()}};
-  const meinName=()=>FIGUREN.find(f=>f[0]===(S.figur||""))[1].split(" ")[1];
-  function eintreten(i){if(du.rein)return;const x=d.reihe()[i];du.weg=[];du.rein=.01;du.ziel=i;stab.an=false;dorfHaus=i;ton([392,523]);const l=leute.find(l=>l.platz===i);if(l)l.herz=1.5}
+  const gehZu=(x,y,dann)=>{du.weg=route(du.x,du.z,x,y);du.dann=dann;du.tempo=1;ziel.visible=!dann&&!!du.weg.length;if(ziel.visible){const l=du.weg.at(-1);ziel.position.set(l[0],.08,l[1])}if(!du.weg.length&&dann){du.dann=null;dann()}};
+  const meinName=()=>FIGUREN.find(f=>f[0]===(S.figur||""))[1].split(" ")[1],zurKatze3=l=>{du.rich=Math.atan2(l.x-du.x,l.z-du.z);l.rich=du.rich+Math.PI};
+  function eintreten(i){if(du.rein||spiel?.art==="fangen")return;du.weg=[];du.rein=.01;du.ziel=i;stab.an=false;dorfHaus=i;ton([392,523]);const l=leute.find(l=>l.platz===i);if(l)l.herz=1.5}
   function hingehen(i){
-    if(du.rein)return;const x=d.reihe()[i],h=haeuser[i];if(du.ziel===i&&du.weg.length){du.tempo=2;return}du.ziel=i;
-    if(!x){d.sag("Freies Grundstück",meinName()+" schaut sich um. Lade Freunde ein, dann ziehen sie hier ein.");return gehZu(h.x,h.tz+1,()=>{du.froh=.9;miau(600)})}
-    if(x.ich)d.sag("Dein Haus: "+HAEUSER[dorf().gr][0],meinName()+" läuft nach Hause.",knopfDorf("🔨 Ausbauen",()=>hausBauen()));else d.sag("Hier wohnt "+x.n,HAEUSER[x.h.gr][0]+(x.l?", Level "+x.l:"")+". "+meinName()+" läuft hin.");
+    if(du.rein)return;const x=d.reihe()[i],h=haeuser[i];if(du.ziel===i&&du.weg.length){du.tempo=1.8;return}du.ziel=i;
+    if(!x){sagen("Freies Grundstück",meinName()+" schaut sich um. Lade Freunde ein, dann ziehen sie hier ein.");return gehZu(h.x,h.tz+1,()=>{du.froh=.9;miau(600)})}
+    if(!spiel){if(x.ich)sagen("Dein Haus: "+HAEUSER[dorf().gr][0],meinName()+" läuft nach Hause.",7,knopfDorf("🔨 Ausbauen",()=>hausBauen()));else sagen("Hier wohnt "+x.n,HAEUSER[x.h.gr][0]+(x.l?", Level "+x.l:"")+(window.freundText?.(x.i)||"")+". Geh hinein, es gibt etwas zu erleben!")}
     gehZu(h.x,h.tz+.9,()=>eintreten(i));
   }
-  function antippen(t){
-    if(du.rein)return;ton([523,659]);if(t.platz)return hingehen(t.platz-1);du.ziel=null;
-    if(t.kiste){d.sag("Schatzkiste",meinName()+" läuft hin.");return gehZu(KISTE3[0],KISTE3[1]+1.7,()=>{du.rich=Math.PI;if(d.kiste())herz(KISTE3[0],1.4,KISTE3[1])})}
-    if(t.l){const l=t.l;l.warte=9;l.zx=l.x;l.zz=l.z;const hin=()=>{l.herz=1.6;l.warte=3;du.rich=Math.atan2(l.x-du.x,l.z-du.z);l.rich=du.rich+Math.PI;herz(l.x,2.4,l.z);miau(520+Math.random()*260);
-        d.sag(l.eigen?l.name:"Katze von "+l.name,l.k.userData.figur==="monty"?["schnuppert neugierig an allem, was komisch riecht.","starrt gebannt in die Luft. Da war doch was?","hat vergessen, wohin er wollte."][Math.random()*3|0]:["schnurrt zufrieden.","reibt ihr Köpfchen an dir.","freut sich, dich zu sehen.","möchte mit dir spielen."][Math.random()*4|0])};
-      const w=Math.atan2(du.x-l.x,du.z-l.z);gehZu(l.x+Math.sin(w)*1.5,l.z+Math.cos(w)*1.5,hin)}
+
+  /* ---- Kleine Spiele mit den Kätzchen ---- Jeden Tag hat jedes einen anderen Wunsch */
+  const WUNSCH=["fangen","verstecken","paket"],wunschVon=l=>WUNSCH[(l.nr+tagNr())%3],offen3=l=>l.kind&&!dorfTag().w.includes(l.nr);
+  const geschafft3=(l,text)=>{spiel=null;const neu=offen3(l);if(neu){dorfTag().w.push(l.nr);lohn(WUNSCHLOHN,l.x,l.z)}l.herz=2;du.froh=1;herz(l.x,1.6,l.z);ton([523,659,784,1047]);sagen("Geschafft!",text+(neu?" +"+WUNSCHLOHN+" 💎":""))};
+  const abbrechen=()=>{if(!spiel)return;if(spiel.s)weg(spiel.s);if(spiel.m)weg(spiel.m);if(spiel.art==="verstecken")for(const k of kinder){k.versteckt=0;k.k.visible=true}if(spiel.art==="angeln"){weg(spiel.boje);du.angelt=false}spiel=null};
+  function wuenschen(l){
+    const a=wunschVon(l);abbrechen();miau(900);
+    if(a==="fangen"){spiel={art:a,l,n:0,zeit:45,ruhe:1.2};sagen("Fang mich!",l.name+" rennt los. Fang das Kätzchen dreimal!",0)}
+    else if(a==="verstecken"){const orte=busch.filter(([x,y])=>Math.hypot(x-du.x,y-du.z)>7).sort(()=>Math.random()-.5).slice(0,3);spiel={art:a,l,n:0,zeit:0};kinder.forEach((k,i)=>{const[x,y]=orte[i]||busch[i];k.versteckt=1;[k.x,k.z]=schieb(x,y-.9,.3);k.zx=k.x;k.zz=k.z;k.rich=0;steigt("💨",k.x,.6,k.z,2)});sagen("Versteckspiel","Die drei Kätzchen sitzen hinter Bäumen und Büschen. Findest du sie?",0)}
+    else{const i=[3,4,5,6,7,2,1,0].find((v,j,a)=>d.reihe()[a[(j+tagNr())%8]])??0,zi=[3,4,5,6,7,2,1,0].map((_,j,a)=>a[(j+tagNr())%8]).find(v=>d.reihe()[v])??i,x=d.reihe()[zi],h=haeuser[zi],s=emo3("🎁",1.1),m=emo3("👇",1.6);szene.add(s,m);m.position.set(h.x,4,h.tz+.6);spiel={art:a,l,s,m,h};sagen("Ein Päckchen!","Bring das Geschenk von "+l.name+" zum Haus von "+(x.ich?"dir selbst":x.n)+".",0)}
   }
+  function ansprechen(l){
+    zurKatze3(l);l.herz=1.6;l.warte=3;miau(l.kind?900:520+Math.random()*260);
+    if(offen3(l)&&!spiel)return wuenschen(l);
+    herz(l.x,l.kind?1.6:2.4,l.z);if(spiel)return;
+    sagen(l.eigen||l.kind?l.name:"Katze von "+l.name,l.kind?["hüpft vor Freude im Kreis.","kuschelt sich an dich.","will morgen wieder mit dir spielen."][Math.random()*3|0]:WESEN3[l.k.userData.figur]&&Math.random()<.7?WESEN3[l.k.userData.figur][Math.random()*2|0]:l.k.userData.figur==="monty"?["schnuppert neugierig an allem, was komisch riecht.","starrt gebannt in die Luft. Da war doch was?","hat vergessen, wohin er wollte."][Math.random()*3|0]:["schnurrt zufrieden.","reibt ihr Köpfchen an dir.","freut sich, dich zu sehen.","blinzelt dir langsam zu. Das heißt: Ich hab dich lieb."][Math.random()*4|0]);
+  }
+  /* Angeln: warten, bis die Boje untergeht, dann schnell tippen */
+  function angeln(){
+    abbrechen();const b=bau3();b.kugel(.2,"#ff4f5f",[0,.1,0],[1,1,1],10);b.kugel(.2,"#ffffff",[0,-.02,0],[1,.8,1],10);const boje=new T.Mesh(b.geo(),BUNT3);boje.position.set(ANGEL[0],.1,ANGEL[1]);szene.add(boje);du.angelt=true;du.rich=Math.atan2(ANGEL[0]-du.x,ANGEL[1]-du.z);spiel={art:"angeln",boje,warte:1.8+Math.random()*3.5,biss:0,zupf:1};sagen("Angeln","Warte, bis die Boje untergeht. Dann tippe schnell!",0);
+  }
+  function einholen(){
+    const p=spiel;if(p.biss<=0){ton([300,240]);abbrechen();return sagen("Zu früh!","Der Fisch ist weg. Warte, bis die Boje ganz untergeht.",6,knopfDorf("🎣 Nochmal",()=>angeln()))}
+    let r=Math.random(),f=FISCHE[0];for(const x of FISCHE){if(r<x[2]){f=x;break}r-=x[2]}const t=dorfTag(),fisch=f[0]!=="👢";steigt(f[0],du.x,1.8,du.z,1);abbrechen();du.froh=1;ton(fisch?[523,784,1047]:[220,180]);
+    if(fisch){S.fische=Math.min(20,(S.fische||0)+1);if(t.fisch<3){t.fisch++;lohn(FISCHLOHN,du.x,du.z)}else sichern()}zaehlen();
+    sagen("Du hast "+f[1]+" geangelt!",fisch?`Im Eimer: ${S.fische} 🐟. Damit kannst du beim Besuch andere Katzen füttern.`:"Na ja, wenigstens ist der Teich jetzt sauber.",9,knopfDorf("🎣 Nochmal",()=>angeln()));
+  }
+  const zumTeich=()=>{const w=Math.atan2(du.x-TEICH3[0],du.z-TEICH3[1]),p=eis||du.x<TEICH3[0]?[TEICH3[0]-4.1,TEICH3[1]+.5]:[TEICH3[0]-4.1,TEICH3[1]+.5];gehZu(p[0],p[1],angeln)};
+  function antippen(t){
+    if(du.rein)return;if(spiel?.art==="angeln")return einholen();ton([523,659]);if(t.platz)return hingehen(t.platz-1);du.ziel=null;
+    if(t.kiste){if(!spiel)sagen("Schatzkiste",meinName()+" läuft hin.");return gehZu(KISTE3[0],KISTE3[1]+1.7,()=>{du.rich=Math.PI;if(d.kiste())steigt("💎",KISTE3[0],1.4,KISTE3[1])})}
+    if(t.teich)return zumTeich();
+    if(t.erinnern)return gehZu(ERINNERN3[0],ERINNERN3[1]+4.4,()=>{du.rich=Math.PI;if(!spiel)sagen("Der Erinnerungsbaum","Für Mia, Lucy und Strolch. Für immer in unseren Herzen. 💗",12);steigt("🌸",ERINNERN3[0],2.4,ERINNERN3[1]+1.4,3)});
+    if(t.l){const l=t.l;if(l===spiel?.l&&spiel.art==="fangen")return gehZu(l.x,l.z,null);l.warte=9;l.zx=l.x;l.zz=l.z;const w=Math.atan2(du.x-l.x,du.z-l.z);gehZu(l.x+Math.sin(w)*1.4,l.z+Math.cos(w)*1.4,()=>ansprechen(l))}
+  }
+  /* Je Bild: Fundstücke, Spiele, Ball */
+  function treiben(dt,t){
+    const tg=dorfTag();for(const f of funde){const da=!tg.fund.includes(f.i);f.s.visible=da;if(!da)continue;f.s.position.set(f.x,.75+Math.sin(t*3+f.i)*.15,f.z);if(!du.rein&&Math.hypot(f.x-du.x,f.z-du.z)<1.2){tg.fund.push(f.i);du.froh=.5;ton([784,1047]);steigt("✨",f.x,.8,f.z,3);const voll=tg.fund.length>=FUNDZAHL;lohn(voll?12:2,f.x,f.z);if(!spiel)sagen("Gefunden!",voll?"Das war das letzte für heute. +12 💎":`${tg.fund.length} von ${FUNDZAHL}. +2 💎`,4)}}
+    /* Ball */
+    {const dx=ball.x-du.x,dz=ball.z-du.z,l=Math.hypot(dx,dz)||1;if(l<1&&!du.rein){const k=du.geht?9:3;ball.vx=dx/l*k;ball.vz=dz/l*k;ton([330])}const v=Math.hypot(ball.vx,ball.vz);if(v>.05){const nx=ball.x+ball.vx*dt,nz=ball.z+ball.vz*dt,[px,pz]=schieb(nx,nz,.45),ax=px-nx,az=pz-nz,al=Math.hypot(ax,az);if(al>.001){const p=(ball.vx*ax+ball.vz*az)/al;if(p<0){ball.vx-=1.7*p*ax/al;ball.vz-=1.7*p*az/al}}ball.x=px;ball.z=pz;ball.m.rotation.x+=ball.vz*dt*2;ball.m.rotation.z-=ball.vx*dt*2;ball.vx*=1-dt*.9;ball.vz*=1-dt*.9}ball.m.position.set(ball.x,.45+Math.min(.5,v*.06)*Math.abs(Math.sin(t*9)),ball.z);ball.s.position.set(ball.x,.05,ball.z)}
+    if(!spiel)return;const p=spiel,l=p.l;
+    if(p.art==="fangen"){p.zeit-=dt;p.ruhe-=dt;const e=Math.hypot(l.x-du.x,l.z-du.z);if(p.ruhe<=0&&e<1.35){p.n++;p.ruhe=1.7;l.herz=1.2;steigt("⭐",l.x,1.4,l.z,3);ton([659,880]);miau(950);if(p.n>=3)return geschafft3(l,"Du hast "+l.name+" dreimal gefangen!");sagen("Gefangen!",`${p.n} von 3. ${l.name} rennt gleich weiter.`,0)}
+      if(p.zeit<=0){spiel=null;l.herz=1;sagen("Puh, so schnell!",l.name+" ist dir entwischt. Tippe das Kätzchen an und versuch es noch einmal.")}}
+    else if(p.art==="verstecken"){p.zeit+=dt;for(const k of kinder)if(k.versteckt){if(Math.hypot(k.x-du.x,k.z-du.z)<2.1){k.versteckt=0;k.herz=1.6;k.warte=6;p.n++;steigt("⭐",k.x,1.4,k.z,3);miau(980);ton([659,880]);if(p.n>=3)return geschafft3(l,"Alle drei Kätzchen gefunden!");sagen("Gefunden: "+k.name,`${p.n} von 3`,0)}else if(p.zeit>6&&Math.random()<dt*.22){steigt("❓",k.x,2.2,k.z,1);miau(1000)}}}
+    else if(p.art==="paket"){p.s.position.set(du.x,3+Math.sin(t*4)*.1,du.z);p.m.position.y=3.6+Math.abs(Math.sin(t*4))*.6;if(Math.hypot(du.x-p.h.x,du.z-p.h.tz)<2.2){weg(p.s);weg(p.m);du.weg=[];du.dann=null;du.ziel=null;geschafft3(l,"Das Päckchen ist angekommen.")}}
+    else if(p.art==="angeln"){if(du.geht)return abbrechen();const y=p.boje.position;if(p.biss>0){p.biss-=dt;y.y=-.12+Math.sin(t*30)*.04;if(p.biss<=0){abbrechen();sagen("Entwischt!","Der Fisch war schneller.",6,knopfDorf("🎣 Nochmal",()=>angeln()))}}else{p.warte-=dt;y.y=.1+Math.sin(t*2.4)*.03-(p.warte<1&&p.warte>.85?.12:0);if(p.warte<=0){p.biss=1.3;ton([880,660]);steigt("❗",ANGEL[0],1.2,ANGEL[1],1)}}}
+  }
+
   /* ---- Bildschirm: Punkt der gewölbten Welt suchen und zurückrechnen ---- */
   const v1=new T.Vector3,zeigen=(x,y,z)=>{v1.set(x,y,z).applyMatrix4(kam.matrixWorldInverse);const w=Math.max(0,-v1.z-ab3.value);v1.y-=bieg3.value*w*w;const tief=-v1.z;v1.applyMatrix4(kam.projectionMatrix);return{x:(v1.x+1)/2*box.clientWidth,y:(1-v1.y)/2*box.clientHeight,tief}};
   const bodenPunkt=(px,py)=>{const ty=Math.tan(kam.fov*Math.PI/360),dx=(px/box.clientWidth*2-1)*ty*kam.aspect,dy=(1-py/box.clientHeight*2)*ty;for(let t=2;t<200;t+=.2){const w=Math.max(0,t-ab3.value);v1.set(dx*t,dy*t+bieg3.value*w*w,-t).applyMatrix4(kam.matrixWorld);if(v1.y<=0)return[v1.x,v1.z]}return null};
   const treffen=(px,py)=>{const l=[];const prf=(x,z,b,h,o)=>{const u=zeigen(x,0,z),q=zeigen(x+b/2,0,z),w=zeigen(x,h,z);if(u.tief>1&&Math.abs(px-u.x)<Math.max(18,q.x-u.x)&&py<u.y+10&&py>w.y-6)l.push([u.tief,o])};
-    prf(KISTE3[0],KISTE3[1],2,1.6,{kiste:1});/* Von weit weg zählen nur Häuser */if(zoomIst<2.2)for(const q of leute)prf(q.x,q.z,1.8,2.4,{l:q});haeuser.forEach((h,i)=>prf(h.x,h.leer?h.z:h.tz-1.3,h.br,h.hoch,{platz:i+1}));return l.sort((a,b)=>a[0]-b[0])[0]?.[1]};
-  const knauf=document.createElement("div");knauf.className="stab";knauf.innerHTML="<i></i>";const kreis3=document.createElement("div");kreis3.className="blende3";box.append(knauf,kreis3);let runter=null;
-  /* Zoomen: zwei Finger, Mausrad oder die Knöpfe. S.dorfzoom merkt sich die Einstellung */
-  let zoom=klemm(S.dorfzoom||1,...ZOOM3),zoomIst=zoom,zange=0;const finger=new Map,zoomen=z=>{zoom=klemm(z,...ZOOM3);S.dorfzoom=+zoom.toFixed(2);plus.disabled=zoom<=ZOOM3[0]+.01;minus.disabled=zoom>=ZOOM3[1]-.01},zk=(t,n,q)=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-label",n);b.onclick=()=>{ton([q]);zoomen(zoom*(q>600?.72:1.4));sichern()};return b},plus=zk("+","Näher heran",700),minus=zk("−","Weiter weg",500),zb=document.createElement("div");zb.className="zoom3";zb.append(plus,minus);box.append(zb);zoomen(zoom);
+    prf(KISTE3[0],KISTE3[1],2,1.6,{kiste:1});prf(ERINNERN3[0],ERINNERN3[1],5,8,{erinnern:1});/* Von weit weg zählen nur Häuser */if(zoomIst<2.2)for(const q of leute)if(!q.versteckt)prf(q.x,q.z,1.8,q.kind?2.9:2.4,{l:q});haeuser.forEach((h,i)=>prf(h.x,h.leer?h.z:h.tz-1.3,h.br,h.hoch,{platz:i+1}));const t=l.sort((a,b)=>a[0]-b[0])[0]?.[1];if(t)return t;const b=bodenPunkt(px,py);if(b&&((b[0]-TEICH3[0])/TEICH3[2])**2+((b[1]-TEICH3[1])/TEICH3[3])**2<1.15)return{teich:1}};
+  const knauf=document.createElement("div");knauf.className="stab";knauf.innerHTML="<i></i>";const dunkel=document.createElement("div");dunkel.className="blende3";box.append(knauf,dunkel);let runter=null;
+  /* Zoomen: zwei Finger, Mausrad oder die Knöpfe. S.dzoom merkt sich die Einstellung */
+  let zoom=klemm(S.dzoom||1.4,...ZOOM3),zoomIst=zoom,zange=0;const finger=new Map,zoomen=z=>{zoom=klemm(z,...ZOOM3);S.dzoom=+zoom.toFixed(2);plus.disabled=zoom<=ZOOM3[0]+.01;minus.disabled=zoom>=ZOOM3[1]-.01},zk=(t,n,q)=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-label",n);b.onclick=()=>{ton([q]);zoomen(zoom*(q>600?.72:1.4));sichern()};return b},plus=zk("+","Näher heran",700),minus=zk("−","Weiter weg",500),zb=document.createElement("div");zb.className="zoom3";zb.append(plus,minus);box.append(zb);zoomen(zoom);
   const abstand=()=>{const[a,b]=[...finger.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1};
   el.onwheel=e=>{e.preventDefault();zoomen(zoom*(e.deltaY>0?1.12:.89))};
-  el.onpointerdown=e=>{finger.set(e.pointerId,[e.clientX,e.clientY]);if(finger.size>1){runter=null;stab.an=false;knauf.style.display="none";zange=abstand()*zoom;return}const b=el.getBoundingClientRect();runter={x:e.clientX-b.x,y:e.clientY-b.y};el.setPointerCapture?.(e.pointerId)};
-  el.onpointermove=e=>{if(finger.has(e.pointerId))finger.set(e.pointerId,[e.clientX,e.clientY]);if(finger.size>1){zoomen(zange/abstand());return}if(!runter||du.rein)return;const b=el.getBoundingClientRect(),x=e.clientX-b.x-runter.x,y=e.clientY-b.y-runter.y,l=Math.hypot(x,y);if(!stab.an&&l<12)return;if(!stab.an){stab.an=true;d.info.classList.add("weg");du.weg=[];du.dann=null;du.ziel=null;ziel.visible=false;knauf.style.cssText=`display:block;left:${runter.x}px;top:${runter.y}px`}const q=Math.min(1,l/46);stab.x=x/l*q;stab.y=y/l*q;knauf.firstChild.style.transform=`translate(${stab.x*34}px,${stab.y*34}px)`};
-  const hoch3=e=>{if(finger.delete(e.pointerId)&&finger.size===1)sichern();if(finger.size>1)zange=abstand()*zoom;if(!runter)return;const p=runter;runter=null;knauf.style.display="none";if(stab.an){stab.an=false;return}if(du.rein||e.type==="pointercancel")return;const t=treffen(p.x,p.y);if(t)return antippen(t);const b=bodenPunkt(p.x,p.y);if(b){du.ziel=null;d.info.classList.add("weg");ton([440]);gehZu(klemm(b[0],-RAND3[0]+1,RAND3[0]-1),klemm(b[1],RAND3[1]+1,RAND3[2]-1))}};
+  el.onpointerdown=e=>{finger.set(e.pointerId,[e.clientX,e.clientY]);if(finger.size>1){runter=null;stab.an=false;knauf.style.display="none";zange=abstand()*zoom;return}const b=el.getBoundingClientRect();runter={x:e.clientX-b.x,y:e.clientY-b.y,bx:b.x,by:b.y};if(spiel?.art==="angeln"){runter=null;einholen();return}el.setPointerCapture?.(e.pointerId)};
+  el.onpointermove=e=>{if(finger.has(e.pointerId))finger.set(e.pointerId,[e.clientX,e.clientY]);if(finger.size>1){zoomen(zange/abstand());return}if(!runter||du.rein)return;const x=e.clientX-runter.bx-runter.x,y=e.clientY-runter.by-runter.y,l=Math.hypot(x,y);if(!stab.an&&l<12)return;if(!stab.an){stab.an=true;if(!spiel)d.info.classList.add("weg");du.weg=[];du.dann=null;du.ziel=null;ziel.visible=false;knauf.style.cssText=`display:block;transform:translate(${runter.x}px,${runter.y}px)`}const q=Math.min(1,l/46);stab.x=x/l*q;stab.y=y/l*q;knauf.firstChild.style.transform=`translate(${stab.x*34}px,${stab.y*34}px)`};
+  const hoch3=e=>{if(finger.delete(e.pointerId)&&finger.size===1)sichern();if(finger.size>1)zange=abstand()*zoom;if(!runter)return;const p=runter;runter=null;knauf.style.display="none";if(stab.an){stab.an=false;return}if(du.rein||e.type==="pointercancel"||!bereit)return;const t=treffen(p.x,p.y);if(t)return antippen(t);const b=bodenPunkt(p.x,p.y);if(b){du.ziel=null;if(!spiel)d.info.classList.add("weg");ton([440]);gehZu(klemm(b[0],-RAND3[0]+1,RAND3[0]-1),klemm(b[1],RAND3[1]+1,RAND3[2]-1))}};
   el.onpointerup=hoch3;el.onpointercancel=hoch3;
   const tasten=new Set,taste=e=>{if(!box.isConnected){removeEventListener("keydown",taste);removeEventListener("keyup",taste);return}const k={ArrowLeft:"l",a:"l",ArrowRight:"r",d:"r",ArrowUp:"o",w:"o",ArrowDown:"u",s:"u"}[e.key];if(!k||e.target.matches?.("input,textarea")||haus.hidden)return;e.preventDefault();e.type==="keydown"?tasten.add(k):tasten.delete(k)};addEventListener("keydown",taste);addEventListener("keyup",taste);
 
-  let br=0,ho=0,dichte=Math.min(1.75,devicePixelRatio||1),alt=performance.now(),langsam=0,bilder=0;
+  /* ---- Bild für Bild ---- höchstens 60 je Sekunde, auch wenn das Handy 120 könnte */
+  let br=0,ho=0,dichte=klemm(S.dguete||1.5,.8,Math.min(1.5,devicePixelRatio||1)),alt=performance.now(),langsam=.016,bilder=0;
   const mass=()=>{if(!box.isConnected)return;br=box.clientWidth;ho=box.clientHeight;if(!br||!ho)return;R.setPixelRatio(dichte);R.setSize(br,ho,false);kam.aspect=br/ho;kam.fov=br/ho<.8?46:38;kam.updateProjectionMatrix()};const ro=new ResizeObserver(mass);ro.observe(box);mass();
-  function aufhoeren(){ro.disconnect();weg(szene);szene.background?.dispose?.();R.renderLists.dispose()}
+  function aufhoeren(){ro.disconnect();clearTimeout(infoUhr);document.body.classList.remove("dorf3");if(fest.parent===szene)fest.removeFromParent();weg(szene);szene.background?.dispose?.();so.shadow.map?.dispose();R.renderLists.dispose()}
   const drehen=(von,zu,q)=>von+wickel(zu-von)*q;
   function bild(jetzt){
-    if(!box.isConnected||haus.hidden||nr!==inselLauf||dreiMaler!==R)return aufhoeren();requestAnimationFrame(bild);const roh=(jetzt-alt)/1000,dt=klemm(roh,0,.05);alt=jetzt;if(!RUHIG)B.t+=dt;const t=B.t;
-    /* Ruckelt es, erst feiner Raster weg, dann Schatten */
-    if(roh<.5&&++bilder>20){langsam=langsam*.95+roh*.05;if(langsam>.042&&bilder>80){bilder=0;if(dichte>1){dichte=1;mass()}else if(so.castShadow)so.castShadow=false}}
-    /* Eigene Katze */
-    let sx=0,sy=0;if(stab.an){sx=stab.x;sy=stab.y}else if(tasten.size){sx=(tasten.has("r")?1:0)-(tasten.has("l")?1:0);sy=(tasten.has("u")?1:0)-(tasten.has("o")?1:0);const l=Math.hypot(sx,sy)||1;sx/=l;sy/=l;if(sx||sy){du.weg=[];du.dann=null;ziel.visible=false}}
-    const v=6.4*du.tempo;let zx=0,zz=0;
-    if(du.rein){du.rein+=dt/(RUHIG?.05:1.25);const h=haeuser[du.ziel];h.q=Math.min(1,h.q+dt*3.5);if(du.rein>.3){du.x+=(h.x-du.x)*Math.min(1,dt*8);const l=h.tz-2.1-du.z;du.z+=Math.max(l,-3.6*dt);du.geht=l<-.05;du.rich=drehen(du.rich,Math.PI,Math.min(1,dt*10))}}
-    else if(sx||sy){zx=sx*v;zz=sy*v;const nx=du.x+zx*dt,nz=du.z+zz*dt;
-      /* Durch die Tür laufen, wenn man davorsteht und nach oben steuert */
-      if(sy<-.4){const i=haeuser.findIndex(h=>!h.leer&&Math.abs(du.x-h.x)<1&&du.z<h.tz+.7&&du.z>h.tz-1);if(i>=0)eintreten(i)}
-      if(frei3(nx,nz)||!frei3(du.x,du.z)){du.x=nx;du.z=nz}else if(frei3(nx,du.z))du.x=nx;else if(frei3(du.x,nz))du.z=nz;du.x=klemm(du.x,-RAND3[0],RAND3[0]);du.z=klemm(du.z,RAND3[1],RAND3[2]);du.geht=true;du.rich=drehen(du.rich,Math.atan2(zx,zz),Math.min(1,dt*12))}
-    else if(du.weg.length){let r=(RUHIG?300:v)*dt;du.geht=true;while(du.weg.length&&r>0){const[a,b]=du.weg[0],l=Math.hypot(a-du.x,b-du.z);if(l>.01)du.rich=drehen(du.rich,Math.atan2(a-du.x,b-du.z),Math.min(1,dt*12));if(l<=r){du.x=a;du.z=b;r-=l;du.weg.shift();if(!du.weg.length){ziel.visible=false;const f=du.dann;du.dann=null;f?.()}}else{du.x+=(a-du.x)/l*r;du.z+=(b-du.z)/l*r;r=0}}}
+    if(!box.isConnected||haus.hidden||nr!==inselLauf||dreiMaler!==R)return aufhoeren();requestAnimationFrame(bild);if(jetzt-alt<14.500)return;const roh=(jetzt-alt)/1000,dt=klemm(roh,0,.05);alt=jetzt;
+    /* Erst alles aufbauen, ein Haus je Bild, dann aufblenden */
+    if(bauen.length){hausBauen3(bauen.shift());if(!bauen.length){rastern();so.shadow.needsUpdate=true;if(!bereit){hinstellen(dorfHaus);R.compile(szene,kam);bereit=true}}if(!bereit)return}
+    if(!RUHIG)B.t+=dt;const t=B.t;
+    /* Ruckelt es, wird das Bild etwas gröber. Das Handy merkt sich das fürs nächste Mal */
+    if(roh<.3&&++bilder>40){langsam=langsam*.96+roh*.04;if(langsam>.024&&bilder>120&&dichte>.8){bilder=0;langsam=.016;dichte=Math.max(.8,dichte-.25);S.dguete=dichte;mass()}}
+    let sx=0,sy=0;if(stab.an){sx=stab.x;sy=stab.y}else if(tasten.size){sx=(tasten.has("r")?1:0)-(tasten.has("l")?1:0);sy=(tasten.has("u")?1:0)-(tasten.has("o")?1:0);const l=Math.hypot(sx,sy)||1;sx/=l;sy/=l;if(sx||sy){du.weg=[];du.dann=null;du.ziel=null;ziel.visible=false}}
+    const v=6.8*du.tempo;
+    if(du.rein){du.rein+=dt/(RUHIG?.05:1.15);const h=haeuser[du.ziel];h.q=Math.min(1,h.q+dt*3.5);if(du.rein>.3){du.x+=(h.x-du.x)*Math.min(1,dt*8);const l=h.tz-2.1-du.z;du.z+=Math.max(l,-3.6*dt);du.geht=l<-.05;du.rich=drehen(du.rich,Math.PI,Math.min(1,dt*10))}}
+    else if(sx||sy){
+      if(sy<-.4&&spiel?.art!=="paket"){const i=haeuser.findIndex(h=>!h.leer&&Math.abs(du.x-h.x)<1&&du.z<h.tz+.7&&du.z>h.tz-1);if(i>=0)eintreten(i)}
+      [du.x,du.z]=schieb(du.x+sx*v*dt,du.z+sy*v*dt);du.geht=true;du.rich=drehen(du.rich,Math.atan2(sx,sy),Math.min(1,dt*12))}
+    else if(du.weg.length){let r=(RUHIG?300:v)*dt;du.geht=true;while(du.weg.length&&r>0){const[a,b]=du.weg[0],l=Math.hypot(a-du.x,b-du.z);if(l>.01)du.rich=drehen(du.rich,Math.atan2(a-du.x,b-du.z),Math.min(1,dt*12));if(l<=r){du.x=a;du.z=b;r-=l;du.weg.shift();if(!du.weg.length){ziel.visible=false;du.geht=false;const f=du.dann;du.dann=null;f?.()}}else{du.x+=(a-du.x)/l*r;du.z+=(b-du.z)/l*r;r=0}}}
     else du.geht=false;
-    du.froh=Math.max(0,du.froh-dt);ich.position.set(du.x,0,du.z);ich.rotation.y=du.rich;katzeRegt3(ich,t,du.geht?1:0,du.froh>0);pfeil.position.set(du.x,3.05+Math.abs(Math.sin(t*3))*.22,du.z);pfeil.rotation.y=t;pfeil.visible=!du.geht&&!du.rein;ziel.scale.setScalar(1+.18*Math.sin(t*8));
-    if(du.rein>=1.05){const x=d.reihe()[du.ziel];aufhoeren();inselLauf++;if(x.ich)zuhause();else besuchen(x);return}
-    /* Türen, Rauch, Durchblick, wenn ein Haus vor der Katze steht */
-    haeuser.forEach((h,i)=>{if(h.leer)return;{const z=Math.max(1,zoomIst*.72);h.s.scale.set(4.6*z,z,1)}if(!(du.rein&&du.ziel===i))h.q=Math.max(0,h.q-dt*(rausAus===i&&du.weg.length?0:1.6));h.g.userData.angel.rotation.y=-h.q*1.9;
-      const davor=h.z-h.hoch*.2>du.z-1&&h.z-du.z<11&&Math.abs(h.x-du.x)<h.br/2+2.5&&du.z<h.z-2,q=davor?.38:1;for(const m of h.g.userData.stoffe){m.opacity=(m.opacity??1)+(q-m.opacity)*Math.min(1,dt*8);const tr=m.opacity<.98;if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true}}
-      h.rauch?.forEach((m,k)=>{const q=(t*.25+k/3)%1,r=h.g.userData.rauch;m.position.set(h.x+r[0]+Math.sin(q*5+k)*.3,r[1]+q*2.6,h.z+r[2]);m.scale.setScalar(.6+q*1.6);m.material.opacity=(1-q)*.55})});
+    du.froh=Math.max(0,du.froh-dt);ich.position.set(du.x,0,du.z);ich.rotation.y=du.rich;katzeRegt3(ich,t,du.geht?1:0,du.froh>0,du.angelt?"sitzt":"",dt);pfeil.position.set(du.x,3.05+Math.abs(Math.sin(t*3))*.22,du.z);pfeil.rotation.y=t;pfeil.visible=!du.geht&&!du.rein&&!spiel&&amBaum<.1;ziel.scale.setScalar(1+.18*Math.sin(t*8));
+    if(du.rein>=1.05){const x=d.reihe()[du.ziel];abbrechen();aufhoeren();inselLauf++;if(x.ich)zuhause();else besuchen(x);return}
+    if(!du.rein)treiben(dt,t);
+    /* Türen, Rauch; ein Haus zwischen Kamera und Katze wird ausgeblendet */
+    haeuser.forEach((h,i)=>{if(h.leer)return;{const z=Math.max(1,zoomIst*.72);h.s.scale.set(4.6*z,z,1);h.s.visible=amBaum<.1&&(zoomIst>2.2||h.z<du.z+1.5)}if(!(du.rein&&du.ziel===i))h.q=Math.max(0,h.q-dt*(rausAus===i&&du.weg.length?0:1.6));const u=h.g.userData;u.angel.rotation.y=-h.q*1.9;
+      const davor=zoomIst<2.4&&h.z-h.hoch*.2>du.z-1&&h.z-du.z<11&&Math.abs(h.x-du.x)<h.br/2+2.5&&du.z<h.z-2;h.g.visible=!davor&&(amBaum<.05||h.z<du.z+1);
+      h.rauch?.forEach((m,k)=>{m.visible=h.g.visible;const q=(t*.25+k/3)%1,r=u.rauch;m.position.set(h.x+r[0]+Math.sin(q*5+k)*.3,r[1]+q*2.6,h.z+r[2]);m.scale.setScalar(.7+q*1.9*(1-q*.4))})});
     if(rausAus>=0&&!du.weg.length&&!du.rein)rausAus=-1;
-    /* Andere Katzen */
-    for(const l of leute){l.warte-=dt;l.herz=Math.max(0,l.herz-dt);let geht=0;const dx=l.zx-l.x,dz=l.zz-l.z,e=Math.hypot(dx,dz);if(e>.1&&l.herz<=0){const s=Math.min(e,2.1*dt),a=l.x+dx/e*s,b=l.z+dz/e*s;if(frei3(a,b,.4)&&Math.hypot(a-du.x,b-du.z)>1){l.x=a;l.z=b;l.rich=drehen(l.rich,Math.atan2(dx,dz),Math.min(1,dt*7));geht=1}else{l.zx=l.x;l.zz=l.z}}else if(l.warte<0){l.warte=2+Math.random()*5;const w=Math.random()*6.28,r=Math.random()*(l.eigen?6.500:3.4);l.zx=l.heim[0]+Math.sin(w)*r;l.zz=l.heim[1]+Math.cos(w)*r*.7}
-      l.k.position.set(l.x,0,l.z);l.k.rotation.y=l.rich;const nah=zoomIst>1.3||Math.abs(l.x-du.x)<20&&Math.abs(l.z-du.z)<24;l.k.visible=nah;if(nah)katzeRegt3(l.k,t,geht,l.herz>0)}
-    const gel=d.geladen();deckel.rotation.x=gel?-Math.max(0,Math.sin(t*5))*Math.max(0,Math.sin(t*.8))*.35:-1.500;
-    /* Kamera, Sonne, Flocken */
-    blick.x+=(du.x-blick.x)*Math.min(1,dt*4.5);blick.z+=(du.z-blick.z)*Math.min(1,dt*4.5);zoomIst+=(zoom-zoomIst)*Math.min(1,dt*7);const nah=du.rein?klemm(du.rein,0,1):0,zo=zoomIst+(1-zoomIst)*nah*(zoomIst>1?1:0),fern=klemm((zo-1)/(ZOOM3[1]-1),0,1),mx=blick.x*(1-fern*.85),mz=blick.z+(5-blick.z)*fern*.85;
+    /* Andere Katzen: spazieren, sitzen, putzen, schlafen, spielen */
+    for(const l of leute){l.warte-=dt;l.lust-=dt;l.herz=Math.max(0,l.herz-dt);let geht=0;const flieht=spiel?.art==="fangen"&&spiel.l===l&&spiel.ruhe<=0;
+      if(l.versteckt){l.tut="sitzt"}
+      else if(flieht){if(l.fuer===undefined||l.fuer<=0||Math.hypot(l.zx-l.x,l.zz-l.z)<.6){l.fuer=.9;let best=-1;for(let i=0;i<12;i++){const w=i*.524+Math.random()*.4,a=l.x+Math.sin(w)*5,b=l.z+Math.cos(w)*5;if(Math.abs(a)>25||b<-6||b>30||!passt(a,b)||!sicht([l.x,l.z],[a,b]))continue;const q=Math.hypot(a-du.x,b-du.z)+Math.random()*2;if(q>best){best=q;l.zx=a;l.zz=b}}}l.fuer-=dt;l.tut=""}
+      else if(l.lust<0&&l.herz<=0){l.tut=l.tut?"":["sitzt","putzt","schlaeft","sitzt","hopst"][Math.random()*5|0];l.lust=l.tut==="hopst"?1.4:l.tut?4+Math.random()*7:5+Math.random()*9}
+      if(l.herz>0&&l.tut)l.tut="";
+      const nahDu=Math.hypot(l.x-du.x,l.z-du.z),dx=l.zx-l.x,dz=l.zz-l.z,e=Math.hypot(dx,dz);
+      if(!l.versteckt&&!l.tut&&e>.1&&l.herz<=0){const s=Math.min(e,(flieht?5.6:l.kind?3:2.1)*dt),[a,b]=schieb(l.x+dx/e*s,l.z+dz/e*s,.35);if(flieht||Math.hypot(a-du.x,b-du.z)>1){if(Math.hypot(a-l.x,b-l.z)<s*.3){l.zx=l.x;l.zz=l.z}l.x=a;l.z=b;l.rich=drehen(l.rich,Math.atan2(dx,dz),Math.min(1,dt*(flieht?12:7)));geht=1}else{l.zx=l.x;l.zz=l.z}}
+      else if(l.warte<0&&!l.versteckt){l.warte=2+Math.random()*5;if(l.kind&&Math.random()<.35&&Math.hypot(ball.x-l.x,ball.z-l.z)<12){l.zx=ball.x;l.zz=ball.z}else{const w=Math.random()*6.28,r=Math.random()*(l.eigen||l.kind?6:3.4);l.zx=l.heim[0]+Math.sin(w)*r;l.zz=l.heim[1]+Math.cos(w)*r*.7}}
+      if(l.kind&&!l.versteckt&&Math.hypot(ball.x-l.x,ball.z-l.z)<.9&&Math.hypot(ball.vx,ball.vz)<1){ball.vx=(ball.x-l.x)*5;ball.vz=(ball.z-l.z)*5}
+      /* Wer nah ist, schaut dich an */
+      if(!geht&&nahDu<4&&l.tut!=="schlaeft"&&!l.versteckt)l.rich=drehen(l.rich,Math.atan2(du.x-l.x,du.z-l.z),Math.min(1,dt*3));
+      l.k.position.set(l.x,0,l.z);l.k.rotation.y=l.rich;const nah=zoomIst>1.8||Math.abs(l.x-blick.x)<18&&Math.abs(l.z-du.z)<24;l.k.visible=nah;if(nah)katzeRegt3(l.k,t,geht?flieht?1.5:1:0,l.herz>0,l.tut||"",dt);
+      /* Sprechblase oder Zzz */
+      const ruf=l.versteckt?"":offen3(l)&&!spiel?{fangen:"🏃",verstecken:"🙈",paket:"🎁"}[wunschVon(l)]:l.tut==="schlaeft"?"💤":"";if(ruf!==(l.ruf||"")){if(l.b){l.b.removeFromParent();l.b.material.dispose();l.b=null}l.ruf=ruf;if(ruf){l.b=emo3(ruf,ruf==="💤"?.7:1.25,ruf!=="💤");szene.add(l.b)}}
+      if(l.b){l.b.visible=nah;l.b.position.set(l.x+(ruf==="💤"?.4:0),(l.kind?2.05:2.5)+Math.sin(t*3+l.x)*.1,l.z)}}
+    if(Math.abs(ERINNERN3[0]-blick.x)<22)erinnern.regt(t);
+    const gel=d.geladen();deckel.rotation.x=gel?-Math.max(0,Math.sin(t*5))*Math.max(0,Math.sin(t*.8))*.35:-1.5;
+    /* Kamera und Flocken */
+    blick.x+=(du.x-blick.x)*Math.min(1,dt*5);blick.z+=(du.z-blick.z)*Math.min(1,dt*5);zoomIst+=(zoom-zoomIst)*Math.min(1,dt*7);/* Vor dem Erinnerungsbaum hebt sich der Blick, damit man ihn ganz sieht */amBaum+=((!du.rein&&!du.geht&&Math.hypot(du.x-ERINNERN3[0],du.z-ERINNERN3[1]-4.4)<1.8?1:0)-amBaum)*Math.min(1,dt*1.6);const nah=du.rein?klemm(du.rein,0,1):0,z1=zoomIst+(1.15-zoomIst)*amBaum,zo=z1+(1-z1)*nah*(z1>1?1:0),fern=klemm((zo-1.6)/(ZOOM3[1]-1.6),0,1),mx=blick.x*(1-fern*.85),mz=blick.z+(5-blick.z)*fern*.85;
     ab3.value=WEIT3*zo;bieg3.value=BIEGE/(zo*zo);szene.fog.near=34*Math.max(1,zo);szene.fog.far=78*Math.max(1,zo);
-    kam.position.set(mx,HOEHE3*zo*(1+fern*.25)-nah*2.6,mz+(WEIT3-1.400)*zo-nah*3);kam.lookAt(mx,1.35+nah*.3,mz-1.800);kam.updateMatrixWorld();
-    so.position.set(mx-9*zo,20*zo,mz+8*zo);so.target.position.set(mx,0,mz-4);{const w=17*Math.max(1,zo),k=so.shadow.camera;if(Math.abs(k.right-w)>.5){k.left=k.bottom=-w;k.right=k.top=w;k.far=60*Math.max(1,zo);k.updateProjectionMatrix()}}
-    for(let i=0;i<zahl;i++){if(!RUHIG){flug[3*i+1]-=dt*(jz==="winter"?1.5:n?Math.sin(t+i)*.3:1.1);flug[3*i]+=Math.sin(t*.9+i)*dt*.6}if(flug[3*i+1]<0)flug[3*i+1]=13}if(zahl){fg.attributes.position.array.set(flug);fg.attributes.position.needsUpdate=true;punkte.position.set(blick.x,0,blick.z)}
-    if(!eis)wasser.material.color.set(n?"#3f7fc0":"#5fcdf2").offsetHSL(0,0,Math.sin(t*1.5)*.015);
-    for(let i=herzen.length-1;i>=0;i--){const q=herzen[i];q[1]-=dt;q[0].position.y+=dt*1.100;q[0].material.opacity=Math.min(1,q[1]*1.5);if(q[1]<=0){szene.remove(q[0]);q[0].material.dispose();herzen.splice(i,1)}}
+    kam.position.set(mx,HOEHE3*zo*(1+fern*.25)-nah*2.6-amBaum*4.5,mz+(WEIT3-1.4)*zo-nah*3);kam.lookAt(mx,1.35+nah*.3+amBaum*1.85,mz-1.8-amBaum*2);kam.updateMatrixWorld();
+    for(let i=0;i<zahl;i++){if(!RUHIG){flug[3*i+1]-=dt*(jz==="winter"?1.5:n?Math.sin(t+i)*.3:1.1);flug[3*i]+=Math.sin(t*.9+i)*dt*.6}if(flug[3*i+1]<0)flug[3*i+1]=15}if(zahl){fg.attributes.position.array.set(flug);fg.attributes.position.needsUpdate=true;punkte.position.set(blick.x,0,blick.z)}
+    for(let i=fliegt.length-1;i>=0;i--){const q=fliegt[i];q[1]-=dt;q[0].position.y+=dt*1.2;q[0].material.opacity=Math.min(1,q[1]*1.6);if(q[1]<=0){szene.remove(q[0]);q[0].material.dispose();fliegt.splice(i,1)}}
     R.render(szene,kam);
-    /* Runde Blende beim Hinein- und Herausgehen */
-    blende=klemm(blende+(du.rein>.7?dt*3.6:-dt*2.6),0,1);if(blende>0){const p=zeigen(du.x,1,du.z),r=(1-blende)*Math.hypot(br,ho);kreis3.style.cssText=`display:block;left:${p.x}px;top:${p.y}px;width:${2*r}px;height:${2*r}px`}else kreis3.style.display="none";
+    const bl=klemm(blende+(du.rein>.72?dt*3.6:-dt*2.6),0,1);if(bl!==blende||blende){blende=bl;dunkel.style.opacity=blende}
   }
-  requestAnimationFrame(bild);
-  return{neu(){dorfHaus=0;bewohnen();hinstellen(0);blende=1},dazu(){bewohnen()},stand:()=>({zoom:()=>zoomIst,du,antippen,reihe:d.reihe(),leute,zeigen,haeuser,kiste:KISTE3,info:R.info})};
+  bewohnen();requestAnimationFrame(bild);
+  return{sagen,neu(){abbrechen();dorfHaus=0;blende=1;dunkel.style.opacity=1;bereit=false;bewohnen();if(!bauen.length)bauen=[0]},dazu(){bewohnen()},stand:()=>({bereit,du,antippen,reihe:d.reihe(),leute,kinder,zeigen,zoom:()=>zoomIst,haeuser,kiste:KISTE3,funde,ball,spiel,wunschVon,angeln,einholen,info:R.info,lage:()=>({dichte,langsam})})};
 }
 </script>
 <script>
@@ -7499,7 +7748,7 @@ const HILFE={
   vs:["👥","Zu zweit an einem Gerät",[["🔁","Bei einem falschen Buchstaben ist der andere dran."],["🏆","Wer das Wort fertig löst, rettet die Katze und gewinnt."]]],
   gold:["🐾","Neu: Goldpfoten",[["🏅","Goldpfoten sind mehr wert als Diamanten. Es gibt sie für neue Bosse, Events und volle Sterne in einer Welt."],["👑","Damit schaltest du die besondersten Katzen, Kostüme und Rahmen frei."],["🔁","Im Shop kannst du Diamanten und Goldpfoten umtauschen."]]],
   haus:["🏠","Dein Katzen-Zuhause",[["🛋️","Kaufe Möbel und schiebe sie an ihren Platz."],["🐟","Füttere deine Katzen."],["🔨","Unter „Ausbauen“ bekommst du größere Häuser mit mehr Zimmern."]]],
-  dorf:["🏘️","Neu: Das Katzendorf",[["🏠","Hier steht dein Haus, gleich neben den Häusern der anderen Spieler."],["🐾","Tippe irgendwohin oder zieh mit dem Finger, dann läuft deine Katze los. Tippst du ein Haus an, geht sie hinein."],["🧰","Öffne jeden Tag die Schatzkiste auf dem Dorfplatz. Auch die ersten drei Besuche am Tag bringen Diamanten."]]]
+  dorfneu:["🏘️","Neu im Katzendorf",[["🔎","Oben links steht, was es heute zu tun gibt: Fundstücke suchen, mit den Kätzchen spielen und am Teich angeln."],["🎁","Jede fertige Aufgabe bringt dir eine Belohnung. Jeden Tag gibt es neue."],["💗","Besuche deine Nachbarn: streicheln, füttern, spielen und ein Geschenk dalassen. So werdet ihr beste Freunde."]]]
 };
 /* Wer schon spielt, bekommt nur Neues erklärt */
 if(!S.erklaert){const n=S.sterne.length;S.erklaert=[n>0&&"wort",n>2&&"boss",n>5&&"joker",S.tag&&"tag",S.quizr&&"quiz",S.mather&&"mathe",S.spr&&"sprich"].filter(Boolean)}
@@ -7520,7 +7769,7 @@ const rateHilfe=rate;rate=function(c){
   if(fehler>handicap&&!ende&&!duell&&S.gems>=10&&!S.erklaert.includes("joker"))setTimeout(()=>{if(!ende&&!duell&&!$("spiel").hidden&&!besetzt()&&!S.erklaert.includes("joker"))erklaeren("joker")},1000);
 };
 const zuhauseHilfe=zuhause;zuhause=function(){zuhauseHilfe();if(!besetzt())neuesErklaeren(["haus"])};
-const dorfHilfe=katzendorf;katzendorf=function(){dorfHilfe();if(!besetzt())neuesErklaeren(["dorf"])};
+const dorfHilfe=katzendorf;katzendorf=function(){dorfHilfe();if(!besetzt())neuesErklaeren(["dorfneu"])};
 /* Zum Nachlesen */
 karteKnopf("So geht’s","❔","Alle Erklärungen zum Nachlesen",()=>{
   const o=fenster("So geht’s",`<div class="eliste">${Object.entries(HILFE).map(([id,[z,t]])=>`<button data-e="${id}"><span>${z}</span>${t.replace("Neu: ","")}</button>`).join("")}</div>`);
@@ -7723,7 +7972,7 @@ const karteMit=karte;karte=function(){
 </script>
 <script>/* rangliste.js, eingebaut */
 window.CAT_ONLINE={"projekt":"cat-rescue-27f73","key":"AIzaSyBAk-VeYp1Eq5fZsB5w3b1vigec0Eyhg3c"};
-window.CAT_APP={"code":16,"name":"1.15","neu":["⌨️ Die Buchstaben liegen jetzt wie auf deiner Handy-Tastatur","🔍 Im Katzendorf kannst du jetzt herauszoomen: mit zwei Fingern oder mit Plus und Minus","🏘️ Das Katzendorf ist jetzt in echtem 3D: mit runden Häusern, Jahreszeiten und deinen Katzen","🕹️ Zieh mit dem Finger, um deine Katze zu steuern, oder tippe ein Haus an","🎆 Neujahrs-Event: Countdown und Feuerwerk um Mitternacht, dazu ein Geschenk für dich","🔔 Auf Wunsch schickt dir deine Katze um 0 Uhr einen Neujahrsgruß","🗺️ Auf der Levelkarte siehst du jetzt, bei welchem Level die anderen Spieler sind","👑 Goldrad: Nach der Gratisdrehung kannst du mit Goldpfoten um bessere Preise weiterdrehen"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
+window.CAT_APP={"code":17,"name":"1.16","neu":["🏘️ Das Katzendorf läuft flüssiger, und alle Katzen sind noch süßer: Sie sitzen, putzen sich, schlafen und hüpfen","🔎 Jeden Tag etwas zu tun: Fundstücke suchen, mit Kätzchen Fangen und Verstecken spielen, Päckchen bringen, angeln","💗 Besuche deine Nachbarn: streicheln, füttern, spielen und Geschenke dalassen. Werdet beste Freunde!","🌸 Im Dorf blüht ein Erinnerungsbaum für Mia, Lucy und Strolch","⌨️ Die Buchstaben liegen jetzt wie auf deiner Handy-Tastatur","🔍 Im Katzendorf kannst du jetzt herauszoomen: mit zwei Fingern oder mit Plus und Minus","🏘️ Das Katzendorf ist jetzt in echtem 3D: mit runden Häusern, Jahreszeiten und deinen Katzen","🕹️ Zieh mit dem Finger, um deine Katze zu steuern, oder tippe ein Haus an"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
 /* Cat Rescue: Rangliste, Erfolgsvergleich, Spielstand-Sicherung, Online-Bestenliste.
    Eigenes Skript, wird NACH dem Spielskript geladen. Nutzt aus dem Spiel nur:
    S, ERF, FIGUREN, $, sichern, ansicht, zeigeKarte, #modi, #haus.
@@ -7913,7 +8162,7 @@ function ich(){
   const l=liga(),p=punkte();
   return{i:l.id,n:l.name||"Du",p,w:Math.max(0,p-l.start),k:l.woche,s:S.sterne.reduce((a,b)=>a+(b||0),0),
     l:S.sterne.filter(Boolean).length,g:S.gerettet||0,t:S.tserie||0,f:profilCode(),/* Das Haus reist in der Erfolgsliste mit: Unbekannte Einträge überlesen alle Versionen, neue Regeln sind nicht nötig */
-    e:S.erf.join(",")+","+hausCode(),
+    e:S.erf.join(",")+","+hausCode()+(window.geschenkCode?.()||""),
     ...levelwerte(),x:zahl(l.siege,99999),b1:zahl(S.fangrekord,9999999),b2:zahl(S.rekorde?.turm,9999999),b3:zahl(S.rekorde?.mond,9999999),b4:zahl(S.rekorde?.konzert,9999999)};
 }
 /* Fremde Karten nie ungeprüft übernehmen */
@@ -8435,13 +8684,14 @@ function hochladen(sofort){
   gemeldet=Date.now();online.senden().catch(()=>{gemeldet=0});
 }
 /* ---------- Katzendorf ----------  Mitspieler ziehen als Nachbarn ein */
-const nachbar=x=>{const p=profilLesen(x.f);return{i:x.i,n:x.n,k:p.k,hut:p.h,l:x.l,h:hausLesen(x.e.split(",").find(t=>t.startsWith("H-")))||hausErsatz(x.i)}};
+const nachbar=x=>{const p=profilLesen(x.f);return{i:x.i,n:x.n,k:p.k,hut:p.h,l:x.l,g:gabenLesen(x.e),h:hausLesen(x.e.split(",").find(t=>t.startsWith("H-")))||hausErsatz(x.i)}};
 function dorfListe(){
   const l=liga(),alle=new Map(online.spieler);for(const f of l.freunde)if(!alle.has(f.i))alle.set(f.i,f);alle.delete(l.id);
   const freund=new Set(l.freunde.map(f=>f.i));
   return[...alle.values()].map(nachbar).sort((a,b)=>freund.has(b.i)-freund.has(a.i)||!!a.h.leer-!!b.h.leer||(a.i<b.i?-1:1)).slice(0,56);
 }
 window.dorfName=()=>liga().name;
+window.dorfId=()=>liga().id;
 window.dorfNachbarn=async()=>{if(ON&&liga().online&&Date.now()-(online.geladen.p||0)>60000)try{await online.laden("p")}catch(e){}return dorfListe()};
 window.dorfVergleich=i=>{const x=online.spieler.get(i)||liga().freunde.find(f=>f.i===i);if(x){ansicht("liga");vergleich(x)}};
 window.dorfGeaendert=()=>profilMelden();

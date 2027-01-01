@@ -1,15 +1,15 @@
 {
-  "code": 16,
-  "name": "1.15",
+  "code": 17,
+  "name": "1.16",
   "neu": [
+    "🏘️ Das Katzendorf läuft flüssiger, und alle Katzen sind noch süßer: Sie sitzen, putzen sich, schlafen und hüpfen",
+    "🔎 Jeden Tag etwas zu tun: Fundstücke suchen, mit Kätzchen Fangen und Verstecken spielen, Päckchen bringen, angeln",
+    "💗 Besuche deine Nachbarn: streicheln, füttern, spielen und Geschenke dalassen. Werdet beste Freunde!",
+    "🌸 Im Dorf blüht ein Erinnerungsbaum für Mia, Lucy und Strolch",
     "⌨️ Die Buchstaben liegen jetzt wie auf deiner Handy-Tastatur",
     "🔍 Im Katzendorf kannst du jetzt herauszoomen: mit zwei Fingern oder mit Plus und Minus",
     "🏘️ Das Katzendorf ist jetzt in echtem 3D: mit runden Häusern, Jahreszeiten und deinen Katzen",
-    "🕹️ Zieh mit dem Finger, um deine Katze zu steuern, oder tippe ein Haus an",
-    "🎆 Neujahrs-Event: Countdown und Feuerwerk um Mitternacht, dazu ein Geschenk für dich",
-    "🔔 Auf Wunsch schickt dir deine Katze um 0 Uhr einen Neujahrsgruß",
-    "🗺️ Auf der Levelkarte siehst du jetzt, bei welchem Level die anderen Spieler sind",
-    "👑 Goldrad: Nach der Gratisdrehung kannst du mit Goldpfoten um bessere Preise weiterdrehen"
+    "🕹️ Zieh mit dem Finger, um deine Katze zu steuern, oder tippe ein Haus an"
   ],
   "web": "https://kloeppl.github.io/cat-rescue/",
   "apk": "https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk",
