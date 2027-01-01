@@ -703,6 +703,8 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 #rad.goldrad .radkasten{background:linear-gradient(#8a5a10,#4a2a6e);border-color:#ffd76a}#rad.goldrad .scheibe{filter:hue-rotate(-25deg) saturate(1.2) brightness(1.08)}#rad .scheibe b{white-space:nowrap}
 #inselinfo{transition:opacity .4s}#inselinfo.weg{opacity:0}#inselinfo.weg button{pointer-events:none}
 .zoom3{position:absolute;right:10px;top:10px;display:grid;gap:8px}.zoom3 button{width:46px;height:46px;padding:0;border-radius:50%;border:2px solid #fff;background:#23407fd9;color:#fff;font-size:1.6rem;font-weight:bold;line-height:1;box-shadow:0 3px 8px #0005}.zoom3 button:disabled{opacity:.4}
+/* Tasten wie auf dem Handy: 11, 11 und 7 in der Mitte */
+#tasten{grid-template-columns:repeat(22,1fr);gap:6px 0}#tasten button{grid-column:span 2;margin:0 2px;min-width:0}#tasten button:nth-child(23){grid-column:5/span 2}
 </style>
 </head>
 <body>
@@ -6911,7 +6913,8 @@ function rate(c){
   if(ende)fertig(sieg);
   jokerStand();
 }
-for(const c of "ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ"){
+/* Reihenfolge wie auf der deutschen Handy-Tastatur */
+for(const c of "QWERTZUIOPÜASDFGHJKLÖÄYXCVBNM"){
   const b=document.createElement("button");b.textContent=b.dataset.c=c;b.onclick=()=>rate(c);$("tasten").append(b);
 }
 $("neu").onclick=()=>{
@@ -7720,7 +7723,7 @@ const karteMit=karte;karte=function(){
 </script>
 <script>/* rangliste.js, eingebaut */
 window.CAT_ONLINE={"projekt":"cat-rescue-27f73","key":"AIzaSyBAk-VeYp1Eq5fZsB5w3b1vigec0Eyhg3c"};
-window.CAT_APP={"code":15,"name":"1.14","neu":["🔍 Im Katzendorf kannst du jetzt herauszoomen: mit zwei Fingern oder mit Plus und Minus","🏘️ Das Katzendorf ist jetzt in echtem 3D: mit runden Häusern, Jahreszeiten und deinen Katzen","🕹️ Zieh mit dem Finger, um deine Katze zu steuern, oder tippe ein Haus an","🎆 Neujahrs-Event: Countdown und Feuerwerk um Mitternacht, dazu ein Geschenk für dich","🔔 Auf Wunsch schickt dir deine Katze um 0 Uhr einen Neujahrsgruß","🗺️ Auf der Levelkarte siehst du jetzt, bei welchem Level die anderen Spieler sind","👑 Goldrad: Nach der Gratisdrehung kannst du mit Goldpfoten um bessere Preise weiterdrehen"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
+window.CAT_APP={"code":16,"name":"1.15","neu":["⌨️ Die Buchstaben liegen jetzt wie auf deiner Handy-Tastatur","🔍 Im Katzendorf kannst du jetzt herauszoomen: mit zwei Fingern oder mit Plus und Minus","🏘️ Das Katzendorf ist jetzt in echtem 3D: mit runden Häusern, Jahreszeiten und deinen Katzen","🕹️ Zieh mit dem Finger, um deine Katze zu steuern, oder tippe ein Haus an","🎆 Neujahrs-Event: Countdown und Feuerwerk um Mitternacht, dazu ein Geschenk für dich","🔔 Auf Wunsch schickt dir deine Katze um 0 Uhr einen Neujahrsgruß","🗺️ Auf der Levelkarte siehst du jetzt, bei welchem Level die anderen Spieler sind","👑 Goldrad: Nach der Gratisdrehung kannst du mit Goldpfoten um bessere Preise weiterdrehen"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
 /* Cat Rescue: Rangliste, Erfolgsvergleich, Spielstand-Sicherung, Online-Bestenliste.
    Eigenes Skript, wird NACH dem Spielskript geladen. Nutzt aus dem Spiel nur:
    S, ERF, FIGUREN, $, sichern, ansicht, zeigeKarte, #modi, #haus.
