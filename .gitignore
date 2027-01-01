@@ -1,7 +1,12 @@
-# Nur diese vier Dateien gehören hierher, nie der Signaturschlüssel
+# Nur diese Dateien gehören hierher, nie der Signaturschlüssel
 *
 !.gitignore
 !index.html
 !cat-rescue.apk
 !version.json
 !README.md
+!manifest.webmanifest
+!sw.js
+!symbol-180.png
+!symbol-192.png
+!symbol-512.png

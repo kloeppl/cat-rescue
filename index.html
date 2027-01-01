@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cat Rescue</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="symbol-180.png"><link rel="icon" type="image/png" href="symbol-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cat Rescue"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1c3f7a"><meta name="format-detection" content="telephone=no">
+<style>html{-webkit-text-size-adjust:100%}body{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}button{touch-action:manipulation}</style>
+<script>if("serviceWorker"in navigator&&!window.CatApp)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 <meta name="claude:search" content="Cat Rescue: deutsches Worträtsel im Stil von Hangman, bei dem man eine Katze vom Baum rettet. Man errät ein Wort Buchstabe für Buchstabe, allein über 150 Level in 25 Welten auf einer Karte mit Sternen und Erfolgen oder zu zweit mit eigenem Wort. Dazu Sprichwörter, Quizfragen und Kopfrechnen. Mit drehbarem 3D-Baum, Kostümen, Katzen-Zuhause und Glücksrad.">
 <style>
 :root{color-scheme:light;--bg:#2f5d4e;--ink:#f3f4ec;--dim:#b5ccc0;--hit:#ffd966;--miss:#ff9c8a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -372,7 +376,7 @@ body[data-v=karte] main{display:flex;flex-direction:column;height:100vh;height:c
 #themen button[aria-pressed=true]{transform:none}
 #themen .balken{width:90%;height:6px}
 #rad{align-items:center;z-index:32}
-#rad .radkasten{max-height:calc(100dvh - 28px);overflow-y:auto}
+#rad .radkasten{max-height:calc(100dvh - 28px - var(--rand));overflow-y:auto}
 #rad .radkasten:has(#themen){width:min(100%,440px)}
 #rad .radkasten:has(#themen) .reihe{position:sticky;bottom:-16px;margin:10px -16px -16px;padding:10px 16px 16px;background:#261a63}
 /* Spielarten */
@@ -572,7 +576,7 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 
 /* ===== Katzeninsel ===== */
 .reiter [aria-current=page]{background:linear-gradient(#fff,#d9e6ff);color:#24356b;box-shadow:0 3px 0 #0005}
-#insel{position:relative;margin-top:10px;height:max(380px,calc(100dvh - 250px));border-radius:22px;overflow:hidden;box-shadow:0 14px 22px #0007,inset 0 0 0 2px #fff6}
+#insel{position:relative;margin-top:10px;height:max(380px,calc(100dvh - 250px - var(--rand)));border-radius:22px;overflow:hidden;box-shadow:0 14px 22px #0007,inset 0 0 0 2px #fff6}
 #insel canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 #inselinfo{position:absolute;left:10px;right:10px;bottom:10px;padding:9px 12px;border-radius:15px;background:#0a1c40c4;font-size:.92rem;line-height:1.35;pointer-events:none}
 #inselinfo b{color:#ffe27a}
@@ -666,7 +670,7 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 #inselinfo button{pointer-events:auto;flex:1;padding:9px 6px;border:0;border-radius:13px;font-weight:bold;color:#fff;background:linear-gradient(#7ee06a,#2f9e44);box-shadow:0 3px 0 #1a6b2b,inset 0 2px 0 #fff6}
 .strasse{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;min-height:38px;color:#ffe27a;font-size:1.05rem}
 .strasse button{width:44px;padding:6px;border-radius:12px;font-size:1.2rem;line-height:1}
-#insel{height:max(360px,calc(100dvh - 300px))}
+#insel{height:max(360px,calc(100dvh - 300px - var(--rand)))}
 .reiter button{padding:9px 4px;font-size:.92rem;white-space:nowrap}
 .zimmer{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
 .zimmer button{flex:1 0 auto;padding:8px 10px;border:0;border-radius:12px;font-size:.85rem;font-weight:bold;background:#0a1c4080;color:#fff}
@@ -728,7 +732,7 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 .gaben{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.radkasten .gaben button{padding:10px 0;font-size:2rem;border:0;border-radius:16px;background:#ffffff22}
 .besuch+#hausbild{height:92px}
 /* ===== Eigene Katze pflegen ===== */
-#pflege{position:relative;height:clamp(240px,calc(100dvh - 482px),520px);margin-top:10px;border-radius:22px;overflow:hidden;background:#ffdcc0;box-shadow:0 14px 22px #0007,inset 0 0 0 2px #fff6;-webkit-user-select:none;user-select:none}
+#pflege{position:relative;height:clamp(240px,calc(100dvh - 482px - var(--rand)),520px);margin-top:10px;border-radius:22px;overflow:hidden;background:#ffdcc0;box-shadow:0 14px 22px #0007,inset 0 0 0 2px #fff6;-webkit-user-select:none;user-select:none}
 #pflege canvas{position:absolute;inset:0;width:100%;height:100%}
 .pflegering{position:absolute;z-index:2;left:18%;right:18%;top:12px;height:14px;border:2px solid #fff;border-radius:9px;background:#0003;overflow:hidden}.pflegering i{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(#ff9dc0,#ff4f86);transition:width .15s}
 .pflegebild{display:block;width:60%;margin:40px auto 0}
@@ -790,6 +794,8 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 .besuchtun .da{filter:grayscale(.75);opacity:.72}.besuchtun .da small{display:block;margin-top:1px;font-size:.7rem}
 #modi .holen{animation:holen 1.5s ease-in-out infinite}@keyframes holen{50%{transform:scale(1.045);box-shadow:0 5px 0 #0005,0 0 20px #ffe27a,inset 0 3px 0 #fff5}}@media (prefers-reduced-motion:reduce){#modi .holen{animation:none}}
 #rad.epauf .liga-gaben{justify-content:center;margin:8px 0}
+/* Notch und untere Leiste (iPhone vom Home-Bildschirm) */
+:root{--rand:calc(env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px))}#rad{padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 </style>
 <style>
 /* ===== Familie, Körbchen, Steckbrief ===== */
@@ -9081,7 +9087,7 @@ eventZeigen();
 </script>
 <script>/* rangliste.js, eingebaut */
 window.CAT_ONLINE={"projekt":"cat-rescue-27f73","key":"AIzaSyBAk-VeYp1Eq5fZsB5w3b1vigec0Eyhg3c"};
-window.CAT_APP={"code":23,"name":"1.21","neu":["🏆 Mondlevel und Mondsterne zählen jetzt in der Rangliste mit","🌙 Warst du auf dem Mond? Dann gehört dir der Mond-Rahmen fürs Profil. Du kannst ihn wählen, musst aber nicht","⏳ Was für heute erledigt ist, wird grau und zeigt, wann es wieder geht","🐾 Neuer Balken: Du siehst jetzt genau, wie weit es bis zum nächsten Katzenlevel ist","⭐ Auch beim Spielerlevel stehen jetzt Zahlen im Balken","🚀 Ab Level 80 fliegt deine Katze mit der Rakete zum Mond: 150 neue Level warten","🫧 Schwebende Buchstaben, Sternbilder, Kratermemo und Meteore. Achte auf deinen Sauerstoff!","👾 Zehn Mondbosse bewachen ihre Gebiete","🌙 Fünf neue Katzen gibt es nur auf dem Mond","🧺 Deine Katzen können Kitten bekommen! Bau ihnen unter Zuhause bei „Familie“ ein Nest","🎲 Jedes Kitten ist einzigartig: Fell, Seltenheit und Fähigkeiten kommen von Mama und Papa","🐾 Gib ihm einen Namen und zieh es groß","📖 Im Steckbrief siehst du Eltern und Kinder"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
+window.CAT_APP={"code":24,"name":"1.22","neu":["📱 Für iPhone und iPad: Das Spiel lässt sich aus Safari auf den Home-Bildschirm legen und startet dann wie eine App","🏆 Mondlevel und Mondsterne zählen jetzt in der Rangliste mit","🌙 Warst du auf dem Mond? Dann gehört dir der Mond-Rahmen fürs Profil. Du kannst ihn wählen, musst aber nicht","⏳ Was für heute erledigt ist, wird grau und zeigt, wann es wieder geht","🐾 Neuer Balken: Du siehst jetzt genau, wie weit es bis zum nächsten Katzenlevel ist","⭐ Auch beim Spielerlevel stehen jetzt Zahlen im Balken","🚀 Ab Level 80 fliegt deine Katze mit der Rakete zum Mond: 150 neue Level warten","🫧 Schwebende Buchstaben, Sternbilder, Kratermemo und Meteore. Achte auf deinen Sauerstoff!","👾 Zehn Mondbosse bewachen ihre Gebiete","🌙 Fünf neue Katzen gibt es nur auf dem Mond","🧺 Deine Katzen können Kitten bekommen! Bau ihnen unter Zuhause bei „Familie“ ein Nest","🎲 Jedes Kitten ist einzigartig: Fell, Seltenheit und Fähigkeiten kommen von Mama und Papa","🐾 Gib ihm einen Namen und zieh es groß"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
 /* Cat Rescue: Rangliste, Erfolgsvergleich, Spielstand-Sicherung, Online-Bestenliste.
    Eigenes Skript, wird NACH dem Spielskript geladen. Nutzt aus dem Spiel nur:
    S, ERF, FIGUREN, $, sichern, ansicht, zeigeKarte, #modi, #haus.
@@ -9098,6 +9104,8 @@ stil.textContent=`
 #liga-anmeldung h2{color:#ffe27a;font-size:1.35rem;margin:4px 0}
 #liga-anmeldung input{width:100%;color:#06354a;background:#fff;border:3px solid #38c3e8;border-radius:14px;padding:12px;font-size:1.15rem;text-align:center;margin:8px 0 14px}
 #liga-anmeldung button{width:100%;border:0;border-radius:14px;padding:14px;font-size:1.15rem;font-weight:bold;color:#4a2500;background:linear-gradient(#ffd84d,#f09a12);box-shadow:0 5px 0 #9a5b00,inset 0 3px 0 #fff9}
+.liga-iphone{margin:10px 0;padding-left:26px;text-align:left;line-height:1.45}.liga-iphone li{margin:7px 0}.liga-iphone svg{vertical-align:-5px}.liga-wichtig{text-align:left;padding:9px 12px;border-radius:14px;background:#0004;color:#ffe27a}#rad.liga-update textarea,#liga-anmeldung textarea{width:100%;height:96px;box-sizing:border-box;font-size:16px;border-radius:12px;padding:8px;color:#06354a;background:#fff}
+#liga-anmeldung .liga-neben{margin-top:12px;font-size:1rem;padding:11px;color:#fff;background:#ffffff26;box-shadow:inset 0 0 0 2px #fff6}
 #liga-anmeldung small{display:block;margin-top:14px;line-height:1.4;color:#e4eefc}
 #liga-reihe .liga-start{border:0;border-radius:16px;padding:10px 2px;font-weight:bold;font-size:clamp(.72rem,3.4vw,.95rem);background:linear-gradient(#ffd84d,#f09a12);color:#4a2500;box-shadow:0 5px 0 #9a5b00,0 8px 10px #0005,inset 0 3px 0 #fff9}
 #liga{animation:rein .35s;margin-top:14px;text-align:left}
@@ -9334,7 +9342,7 @@ const online={
     for(const z of await this.holen(this.basis()+":runQuery",{method:"POST",headers:{Authorization:"Bearer "+k.t,"Content-Type":"application/json"},body:JSON.stringify({structuredQuery:frage})})){
       if(!z.document)continue;const o={};
       for(const[a,b] of Object.entries(z.document.fields||{}))o[a]=b.stringValue??Number(b.integerValue);
-      const p=pruefen(o);if(p)this.spieler.set(p.i,p);
+      const p=pruefen(o);/* Nach einem Umzug kann jemand zwei Einträge haben: der weitere zählt */if(p&&!(this.spieler.get(p.i)?.p>p.p))this.spieler.set(p.i,p);
     }
     this.geladen[feld]=Date.now();
   },
@@ -9444,9 +9452,8 @@ function zeige(){
   const r=neu("div",null,"liga-knoepfe");
   r.append(knopf("Name speichern",()=>{const n=sauber(ein.value);if(n){l.name=n;meldung="Name gespeichert.";zeige();abgleich()}}),
     knopf("💾 Spielstand sichern",async()=>{
-      const text="Mein Cat-Rescue-Spielstand (nur für mich, nicht weitergeben):\nCS1."+packen(S);
-      const x=await teilen(text);if(x===null)zeigeText("Diesen Text gut aufheben:",text);else sagen(x);
-    }),knopf("♻️ Spielstand laden",()=>einfuegen(true)));
+      const text=standText(),x=await teilen(text);if(x===null)zeigeText("Diesen Text gut aufheben:",text);else sagen(x);
+    }),knopf("♻️ Spielstand laden",()=>einfuegen(true)),...(IPHONEWEB?[knopf("📱 Auf den Home-Bildschirm",()=>iphoneHilfe())]:[]));
   d.append(ein,r,neu("p","So nimmst du deinen Stand auf ein anderes Gerät oder vom Browser in die App mit."));
   box.append(kasten(null,d));
 }
@@ -9454,21 +9461,24 @@ function zeigeText(titel,text){
   leer();const t=neu("textarea");t.readOnly=true;t.value=text;t.setAttribute("aria-label",titel);
   const r=neu("div",null,"liga-knoepfe");r.append(knopf("Fertig",zeige));box.append(neu("h2",titel),t,r);t.focus();t.select();
 }
+/* Spielstand aus einer Nachricht übernehmen und neu starten. Wirft einen Fehler, wenn er nicht passt */
+function standLaden(text){
+  const f=text.match(/CS1\.([\w-]+)/);if(!f)throw 0;const o=auspacken(f[1]);
+  if(!Array.isArray(o.sterne)||!Array.isArray(o.erf)||o.sterne.length>300)throw 0;
+  o.sterne=o.sterne.map(n=>zahl(n,3));o.gems=zahl(o.gems,9999999);if("moebel" in o&&Array.isArray(o.moebel))o.moebel=o.moebel.map(String);if("dorf" in o&&(!o.dorf||typeof o.dorf!=="object"))delete o.dorf;if("gold" in o)o.gold=zahl(o.gold,99999);if("goldwelt" in o&&!Array.isArray(o.goldwelt))delete o.goldwelt;o.erf=o.erf.map(String);if("zeiten" in o)o.zeiten=Array.isArray(o.zeiten)?o.zeiten.slice(0,300).map(n=>zahl(n,1295)):[];
+  for(const k of["kauf","moebel","benutzt"])if(k in o&&!Array.isArray(o[k]))delete o[k];
+  if(o.liga){if("frei" in o.liga&&!Array.isArray(o.liga.frei))delete o.liga.frei;o.liga.freunde=(Array.isArray(o.liga.freunde)?o.liga.freunde:[]).map(pruefen).filter(Boolean);if(!/^[0-9a-f]{16}$/.test(o.liga.id))delete o.liga}
+  localStorage.setItem("hm",JSON.stringify(o));location.reload();
+}
+const standText=()=>"Mein Cat-Rescue-Spielstand (nur für mich, nicht weitergeben):\nCS1."+packen(S);
 function einfuegen(stand){
   leer();const t=neu("textarea"),m=neu("p",stand?"Achtung: Der Spielstand auf diesem Gerät wird dabei ersetzt.":"Füge die ganze Nachricht deines Mitspielers hier ein.","liga-meldung");
   t.placeholder="Hier lange tippen und Einfügen wählen";t.setAttribute("aria-label","Nachricht einfügen");
   const r=neu("div",null,"liga-knoepfe");
   r.append(knopf(stand?"Spielstand ersetzen":"Hinzufügen",()=>{
-    const f=t.value.match(stand?/CS1\.([\w-]+)/:/CR1\.([\w-]+)/);
     try{
-      if(!f)throw 0;const o=auspacken(f[1]);
-      if(stand){
-        if(!Array.isArray(o.sterne)||!Array.isArray(o.erf)||o.sterne.length>300)throw 0;
-        o.sterne=o.sterne.map(n=>zahl(n,3));o.gems=zahl(o.gems,9999999);if("moebel" in o&&Array.isArray(o.moebel))o.moebel=o.moebel.map(String);if("dorf" in o&&(!o.dorf||typeof o.dorf!=="object"))delete o.dorf;if("gold" in o)o.gold=zahl(o.gold,99999);if("goldwelt" in o&&!Array.isArray(o.goldwelt))delete o.goldwelt;o.erf=o.erf.map(String);if("zeiten" in o)o.zeiten=Array.isArray(o.zeiten)?o.zeiten.slice(0,300).map(n=>zahl(n,1295)):[];
-        for(const k of["kauf","moebel","benutzt"])if(k in o&&!Array.isArray(o[k]))delete o[k];
-        if(o.liga){if("frei" in o.liga&&!Array.isArray(o.liga.frei))delete o.liga.frei;o.liga.freunde=(Array.isArray(o.liga.freunde)?o.liga.freunde:[]).map(pruefen).filter(Boolean);if(!/^[0-9a-f]{16}$/.test(o.liga.id))delete o.liga}
-        localStorage.setItem("hm",JSON.stringify(o));location.reload();return;
-      }
+      if(stand){standLaden(t.value);return}
+      const f=t.value.match(/CR1\.([\w-]+)/);if(!f)throw 0;const o=auspacken(f[1]);
       const p=pruefen(o),l=liga();if(!p)throw 0;
       if(p.i===l.id){m.textContent="Das ist deine eigene Karte. 😸";return}
       l.freunde=l.freunde.filter(x=>x.i!==p.i).concat(p).slice(-100);meldung=p.n+" ist jetzt in deiner Rangliste!";zeige();vergleich(p);
@@ -9787,6 +9797,8 @@ if(ON){
 /* Das Duell an einem Gerät deutlich vom Online-Duell unterscheiden */
 for(const b of $("modi").children)if(b.lastChild.nodeValue==="Duell")b.lastChild.nodeValue="Zu zweit hier";
 
+const ALSAPP=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+const IPHONEWEB=!window.CatApp&&!ALSAPP&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 /* ---------- Anmeldung beim ersten Start ---------- */
 function anmelden(){
   const l=liga(),o=neu("div");o.id="liga-anmeldung";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Anmelden");
@@ -9798,6 +9810,10 @@ function anmelden(){
   ein.maxLength=16;ein.value=l.name;ein.placeholder="Dein Spielername";ein.autocomplete="off";ein.setAttribute("aria-label","Dein Spielername");
   k.append(neu("i","🐱"),neu("h2","Willkommen bei Cat Rescue!"),neu("p","Wie heißt du? Mit Namen und Bild stehst du in der Bestenliste."),ein,wahl,los,
     neu("small","Alle Mitspieler sehen dein Profil, dein Haus im Dorf, deine Punkte und Erfolge. Nimm am besten einen Spitznamen. Unter Rangliste kannst du den Eintrag jederzeit löschen."));
+  /* Vom Home-Bildschirm gestartet: Der Stand aus dem Browser lässt sich hier einfügen */
+  if(!window.CatApp&&ALSAPP&&!S.sterne.length)k.append(knopf("📦 Spielstand mitbringen",()=>{
+    const t=neu("textarea"),m=neu("p","Füge hier den Text ein, den du im Browser kopiert hast.");t.placeholder="Hier lange tippen und Einsetzen wählen";t.setAttribute("aria-label","Spielstand einfügen");m.setAttribute("aria-live","polite");
+    k.replaceChildren(neu("h2","📦 Spielstand mitbringen"),m,t,knopf("Übernehmen",()=>{try{standLaden(t.value)}catch(e){m.textContent="Das hat nicht geklappt. Bitte den ganzen Text kopieren und einfügen."}}),knopf("Zurück",()=>{o.remove();main_.inert=false;anmelden()},"liga-neben"));t.focus()},"liga-neben"));
   k.onsubmit=e=>{e.preventDefault();const n=sauber(ein.value);if(!n){ein.value="";ein.focus();return}
     l.name=n;l.online=true;if(bild!==null)l.profil={k:bild,h:"",r:0,c:0,t:0};sichern();kopfbild();o.remove();main_.inert=false;ton([523,659,784]);hochladen(true)};
   const main_=document.querySelector("main");main_.inert=true;o.append(k);document.body.append(o);
@@ -9828,7 +9844,25 @@ const startVorher=start;start=function(i,eigen){startVorher(i,eigen);uhr=0;zulet
 const fertigNoch=fertig;fertig=function(sieg){
   if(sieg&&!duell&&!modus){ticken();const t=Math.max(1,Math.min(1295,Math.round(uhr/1000)));(S.zeiten??=[])[level]=Math.min(t,S.zeiten[level]||1295)}
   fertigNoch(sieg);if(sieg)setTimeout(hochladen,500)};
-if(ON){if(!liga().name||liga().online===undefined)anmelden();else hochladen()}
+/* ---------- iPhone und iPad ----------
+   Dort gibt es keine APK. Das Spiel kommt über Safari auf den Home-Bildschirm und läuft dann im Vollbild.
+   Der Spielstand in Safari und der unter dem Symbol sind getrennt, darum gibt es Mitnehmen und Mitbringen. */
+function iphoneHilfe(danach){
+  const hat=S.sterne.length>0,o=fenster("📱 Spiel es wie eine App",""),k=o.firstChild,l=neu("ol",null,"liga-iphone"),z=o.querySelector(".zu"),reihe_=o.querySelector(".reihe");
+  const teil='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M7 10H5v11h14V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  for(const t of["Tippe in Safari auf Teilen "+teil+". Ist es nicht zu sehen, tippe zuerst auf die drei Punkte.","Wähle weiter unten „Zum Home-Bildschirm“.","Lass „Als Web-App öffnen“ an, falls es da steht, und tippe auf „Hinzufügen“.","Starte das Spiel ab jetzt immer über die Katze auf deinem Home-Bildschirm."]){const li=neu("li");li.innerHTML=t;l.append(li)}
+  reihe_.before(l);o.classList.add("liga-update");
+  if(hat){
+    const m=neu("p","Wichtig: Dein Spielstand kommt nicht von selbst mit. Kopiere ihn jetzt und tippe beim ersten Start über das neue Symbol auf „Spielstand mitbringen“.","liga-wichtig"),b=knopf("💾 Spielstand kopieren",async()=>{
+      sichern();try{await navigator.clipboard.writeText(standText());b.textContent="✅ Kopiert"}catch(e){const t=neu("textarea");t.readOnly=true;t.value=standText();t.setAttribute("aria-label","Spielstand zum Kopieren");b.replaceWith(t);t.focus();t.select();m.textContent="Kopiere diesen ganzen Text und füge ihn beim ersten Start über das neue Symbol bei „Spielstand mitbringen“ ein."}},"liga-holen");
+    reihe_.before(m,b);
+  }else reihe_.before(neu("p","Mach das am besten gleich jetzt. Dann hast du alles an einem Ort und kannst auch ohne Internet spielen.","liga-wichtig"));
+  z.textContent=hat?"Fertig":"Erst mal hier im Browser spielen";z.onclick=()=>{o.remove();danach?.()};return o;
+}
+if(ALSAPP)navigator.storage?.persist?.().catch(()=>{});
+if(IPHONEWEB&&liga().name&&!liga().iphone){const t=setInterval(()=>{if(!ruhig()||performance.now()<4000)return;clearInterval(t);liga().iphone=1;sichern();iphoneHilfe()},900)}
+
+if(ON){if(!liga().name||liga().online===undefined){if(IPHONEWEB&&!liga().name&&!S.sterne.length){liga().iphone=1;iphoneHilfe(anmelden)}else anmelden()}else hochladen()}
 liga();sichern();
 
 /* ---------- Updates ----------
