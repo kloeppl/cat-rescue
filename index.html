@@ -767,7 +767,7 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 .torlevel{display:flex;justify-content:center;gap:9px;margin:10px 0}.torlevel button{flex:1 1 0;max-width:86px;padding:8px 2px;border:0;border-radius:15px;color:#46290c;background:linear-gradient(#ffe9a8,#ffc24d);box-shadow:0 4px 0 #a8651a}.torlevel b{display:block;font-size:1.25rem}.torlevel small{letter-spacing:.05em}
 .tor{cursor:pointer}.tor rect{fill:#4a2a86;stroke:#ffe27a;stroke-width:3}#map .tor text{fill:#fff;font-size:15px;font-weight:bold;text-anchor:middle}
 #blitz{position:absolute;z-index:3;left:9px;top:62px;padding:3px 10px;border-radius:99px;font-size:.9rem;font-weight:bold;font-variant-numeric:tabular-nums;color:#3c2800;background:linear-gradient(#fff0a0,#ffc928);box-shadow:0 2px 6px #0006}#blitz[hidden]{display:none}#blitz.knapp{color:#fff;background:linear-gradient(#ff8a6b,#d43a2a)}
-#hinweisauf{pointer-events:auto;width:auto;min-height:0;padding:5px 14px;border:0;border-radius:99px;font-size:.9rem;font-weight:bold;color:#46290c;background:linear-gradient(#ffe9a8,#ffc24d);box-shadow:0 3px 0 #a8651a}#hinweisauf small{font-weight:normal}
+#hinweisauf,.salathin{pointer-events:auto;width:auto;min-height:0;padding:5px 14px;border:0;border-radius:99px;font-size:.9rem;font-weight:bold;color:#46290c;background:linear-gradient(#ffe9a8,#ffc24d);box-shadow:0 3px 0 #a8651a}#hinweisauf small,.salathin small{font-weight:normal}
 
 #spiel:is([data-art=salat],[data-art=gitter],[data-art=spur]) :is(#wort,#tasten,#hinweis,[data-j=loesen]){display:none!important}
 #spiel:is([data-art=salat],[data-art=gitter],[data-art=spur]) #joker{grid-template-columns:repeat(3,1fr)}#spiel:is([data-art=salat],[data-art=gitter],[data-art=spur]) #joker.duell{display:none}
@@ -808,6 +808,7 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 /* Volle Albumseite */
 .albumname small{font-weight:normal;opacity:.85}.album.voll div{box-shadow:0 4px 0 #0005,0 0 12px #ffd54ab0,inset 0 0 0 2px #ffd54a}.albumlohn{display:block;width:100%;min-height:48px;margin:10px 0 4px;border:0;border-radius:16px;font-weight:bold;font-size:1rem;color:#432100;background:linear-gradient(#ffc93d,#e58a10);box-shadow:0 5px 0 #8f5200,inset 0 2px 0 #fff9}
 #erf .e:has(.erflohn){border-color:#ffd54a;box-shadow:0 0 12px #ffd54a90}.erflohn{flex:none;margin-left:auto;min-height:44px;padding:8px 12px;border:0;border-radius:14px;font-weight:bold;color:#432100;background:linear-gradient(#ffc93d,#e58a10);box-shadow:0 4px 0 #8f5200}
+.salathin{display:inline-block;margin:2px 0 5px}
 </style>
 <style>
 /* ===== Familie, Körbchen, Steckbrief ===== */
@@ -8130,15 +8131,16 @@ function raetselFehler(text){
   $("info").textContent=text+(fehler===5?" Letzter Versuch!":"");jokerStand();
 }
 
-/* ---- Wortsalat: Buchstaben in der richtigen Reihenfolge antippen. Später ohne Hinweis und mit falschen Buchstaben ---- */
+/* ---- Wortsalat: Buchstaben in der richtigen Reihenfolge antippen. Später mit falschen Buchstaben, ab Level 103 gibt es den Hinweis auf Wunsch für höchstens zwei Sterne ---- */
 RAETSEL.salat={zeit:true,info:"Tippe die Buchstaben in der richtigen Reihenfolge an!",hilfe:"1 Buchstabe",schritte:w=>3+(w>=6),
   neu(w){
     const kind=S.stufe==="kinder",ziel=ziehen(raetselWorte(kind?4:Math.min(7,4+(w>>1)),kind?6:Math.min(10,7+(w>>2)),w),"rb",x=>x,24),extra=kind?0:w>=14?2:w>=6?1:0;
     let l;do l=mischen([...ziel,...mischen([..."ENRSTALMK"].filter(c=>!ziel.includes(c))).slice(0,extra)]);while(l.join("").startsWith(ziel.slice(0,3)));
     const t=14+ziel.length*(w>=12?3:3.6);frage={art,ziel,n:0,zu:false,zeit:t,max:t,loesung:"Gesucht war "+ziel+"."};
-    const versteckt=w>=8&&!kind&&!freieArt();
-    const box=raetselBau("rsalat",`<div class="platz" style="--n:${ziel.length}">${"<i></i>".repeat(ziel.length)}</div><small class="rhin">${versteckt?"🌫️ Der Hinweis kommt nach einem Fehler":"💡 "+H[ziel]}</small>${extra?`<small>${extra===1?"Ein Buchstabe gehört":"Zwei Buchstaben gehören"} nicht dazu</small>`:""}`,l.map((c,i)=>`<button data-z="${c}" style="--i:${i};--d:${ganzzahl(-7,7)}deg">${c}</button>`).join(""));
+    const versteckt=level>=HINWEISAB&&!kind&&!freieArt()&&sternMax>2;
+    const box=raetselBau("rsalat",`<div class="platz" style="--n:${ziel.length}">${"<i></i>".repeat(ziel.length)}</div><small class="rhin">${versteckt?'<button class="salathin">💡 Hinweis ansehen <small>dann höchstens ⭐⭐</small></button>':"💡 "+H[ziel]}</small>${extra?`<small>${extra===1?"Ein Buchstabe gehört":"Zwei Buchstaben gehören"} nicht dazu</small>`:""}`,l.map((c,i)=>`<button data-z="${c}" style="--i:${i};--d:${ganzzahl(-7,7)}deg">${c}</button>`).join(""));
     box.querySelectorAll("button").forEach(b=>b.onclick=()=>this.tipp(b));
+    if(versteckt)frageKasten.querySelector(".salathin").onclick=()=>{sternMax=2;ton([660]);frageKasten.querySelector(".rhin").textContent="💡 "+H[ziel]};
   },
   tipp(b){
     const f=frage;if(ende||!f||f.zu||b.disabled)return;
@@ -8307,12 +8309,14 @@ setInterval(()=>{
 /* ---- Schwerer werden, Besonderheiten im Level, Glücksrad am Morgen und Bonusspiele nach dem Sieg ----
    Weniger Herzen: ab Level 19 fünf, ab Level 61 vier. Mit der Stufe Kinder bleiben es sechs, ohne Besonderheiten. */
 const herzenWeg=i=>Math.max(0,(S.stufe==="kinder"?0:i>=60?2:i>=18?1:0)-(kann("tiger")?1:0));
+/* Ab hier (Level 103) darf der Hinweis fehlen, davor steht er immer da. Wunsch von Andy */
+const HINWEISAB=102;
 const bossTempo=()=>S.stufe==="kinder"?1.2:Math.max(.5,1-level*.0055);
 /* Besonderheiten: nebel (Hinweis versteckt), wirbel (Tasten tauschen die Plätze), eile (Uhr läuft) */
 const BESONDERS={nebel:["🌫️","Nebel"],wirbel:["🌪️","Wirbelwind"],eile:["⏰","Eile"]};
 function besonders(i){
   const k=Math.floor(i/6),a=artVon(i);if(i%3===2||S.stufe==="kinder"||k<2)return"";
-  if(a==="wort")return k>=10||k%2===0?["nebel","wirbel","eile"][(k>>(k<10?1:0))%3]:"";
+  if(a==="wort"){const d=k>=10||k%2===0?["nebel","wirbel","eile"][(k>>(k<10?1:0))%3]:"";return d==="nebel"&&i<HINWEISAB?"":d}
   if(a==="sprich")return k>=10||k%2===1?["wirbel","eile"][(k>>(k<10?1:0))%2]:"";
   return a==="quiz"&&k>=5?"eile":"";
 }
@@ -8682,7 +8686,7 @@ const startLeben=start;start=function(i,eigen){
     const t=torPruefen(Math.floor(i/6));
     if(!t||t==="neu"||lebenAktiv()&&!lebenStand()){const k=Math.floor(i/6);if($("karte").hidden)zeigeKarte();else karte();document.querySelector("#rad")?.remove();t?t==="neu"?weltNeu(k):lebenFenster():torFenster(k);return}
   }
-  laeuft=false;hinweisZu=!eigen&&i>=18&&i%3!==2&&artVon(i)==="wort"&&S.stufe!=="kinder"&&besonders(i)!=="nebel";
+  laeuft=false;hinweisZu=!eigen&&i>=HINWEISAB&&i%3!==2&&artVon(i)==="wort"&&S.stufe!=="kinder"&&besonders(i)!=="nebel";
   startLeben(i,eigen);laeuft=!eigen;
   blitzMax=blitzRest=!eigen&&lebenAktiv()&&blitzFrei(i)?Math.round((BLITZ[art]||45)*(B.boss?1.7:1)*(S.stufe==="kinder"?1.4:1)):0;blitzMalen();
   if(!eigen&&hinweisZu&&!S.erklaert.includes("hinweis")&&!besetzt())neuesErklaeren(["hinweis"]);
@@ -9717,7 +9721,7 @@ function parkOeffnen(){
 </script>
 <script>/* rangliste.js, eingebaut */
 window.CAT_ONLINE={"projekt":"cat-rescue-27f73","key":"AIzaSyBAk-VeYp1Eq5fZsB5w3b1vigec0Eyhg3c"};
-window.CAT_APP={"code":31,"name":"1.29","neu":["🎢 Im Freizeitpark kannst du jetzt überall mitmachen: auf dem Windmühlenflügel drehen, Gespenster fangen, auf der Fontäne reiten, zum Himmel fliegen und mehr","🎟️ Neu: der Parkpass. Für jede Station gibt es einmal einen Stempel und 15 Diamanten, für alle zwölf 3 Goldpfoten","🔨 Auch an den Baustellen kannst du mithelfen","💖 Neue Katze: Babybaby, ein kleiner Straßenkater aus Griechenland. Er riecht wie pures Glück, und mit ihm bringt das tägliche Glücksrad doppelte Diamanten","🛡️ Neue Katze: Nala, eine Glückskatze mit strengem Blick und treuem Herzen. Einmal am Tag beschützt sie dein Leben, wenn du ein Level verlierst","☀️ Neue Katze: Simba, ein orangeroter Kuschelkater. Pflegst du ihn, sammelt er doppelt so viele Katzenpunkte","💞 Im Steckbrief siehst du jetzt, wer Geschwister ist: Pablo und Carlo, Luna und Mia, Monty und Milow, Simba und Nala","🌸 Am Erinnerungsbaum im Dorf hängt jetzt auch ein Herz für Simba","🏘️ Auf der Levelkarte bringt dich ein Knopf jetzt direkt ins Dorf","🎡 Neu: der Freizeitpark! Lauf im Dorf durch das bunte Tor und fahr mit deiner Katze Karussell und Riesenrad","🧹 Tippe im Zimmer auf ein Möbelstück oder beim Ausbauen auf etwas im Garten, um es wegzuräumen. Es gehört dir weiter","🏗️ Deine Bauwerke stehen jetzt im Park, in 3D und zum Hinlaufen. Mit jedem Level wächst er weiter","🏷️ Du kannst Katzen wieder verkaufen und bekommst den halben Preis in Diamanten","🏠 Neu sind Katzenplätze: 5 sind frei, weitere schaltest du im Shop frei. Alle deine Katzen behältst du","🐈 Wähle deine Katze direkt auf der Levelkarte und auf dem Mond, links neben Start","🛍️ Im Dorf stehen neue Häuser: Laden, Kuschelnest, Spielezelt und Ruhmeshalle. Mit 📍 läuft deine Katze gleich hin","🐾 Pfotenspuren sind jetzt leichter: kurze Wege, mehr Zeit zum Merken. Richtig knifflig wird es erst nach Level 100","🏘️ Dorf, Levelkarte und Level füllen jetzt den ganzen Bildschirm","🏆 Rangliste: Level und Sterne jetzt auch getrennt nach Erde und Mond","🎁 Belohnungen für Erfolge und volle Albumseiten holst du dir jetzt in der Sammlung ab","🧺 Ein Nest für Kitten kostet jetzt mehr, je seltener die Eltern sind, und beide brauchen Katzenlevel 3","💡 „Hinweis ansehen“ lässt sich wieder antippen","🛍️ Streichle deine Katze direkt aus dem Shop","🔔 Meldungen bringen dich mit einem Tipp ans Ziel","🔒 Seltene Katzen gibt es ab Spielerlevel 5, epische ab 10 und legendäre ab 15. Deine Katzen behältst du","☁️ Neue Welten liegen jetzt unter Wolken. Erreichst du eine, ziehen die Wolken auf und deine Katze feiert mit dir","🌙 Was dich auf dem Mond erwartet, erfährst du erst dort","📱 Für iPhone und iPad: Das Spiel lässt sich aus Safari auf den Home-Bildschirm legen und startet dann wie eine App","🏆 Mondlevel und Mondsterne zählen jetzt in der Rangliste mit","🌙 Warst du auf dem Mond? Dann gehört dir der Mond-Rahmen fürs Profil. Du kannst ihn wählen, musst aber nicht"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
+window.CAT_APP={"code":32,"name":"1.30","neu":["💡 Bis Level 102 siehst du bei Wörtern und im Wortsalat immer den Hinweis, ohne Sterne zu verlieren","🎢 Im Freizeitpark kannst du jetzt überall mitmachen: auf dem Windmühlenflügel drehen, Gespenster fangen, auf der Fontäne reiten, zum Himmel fliegen und mehr","🎟️ Neu: der Parkpass. Für jede Station gibt es einmal einen Stempel und 15 Diamanten, für alle zwölf 3 Goldpfoten","🔨 Auch an den Baustellen kannst du mithelfen","💖 Neue Katze: Babybaby, ein kleiner Straßenkater aus Griechenland. Er riecht wie pures Glück, und mit ihm bringt das tägliche Glücksrad doppelte Diamanten","🛡️ Neue Katze: Nala, eine Glückskatze mit strengem Blick und treuem Herzen. Einmal am Tag beschützt sie dein Leben, wenn du ein Level verlierst","☀️ Neue Katze: Simba, ein orangeroter Kuschelkater. Pflegst du ihn, sammelt er doppelt so viele Katzenpunkte","💞 Im Steckbrief siehst du jetzt, wer Geschwister ist: Pablo und Carlo, Luna und Mia, Monty und Milow, Simba und Nala","🌸 Am Erinnerungsbaum im Dorf hängt jetzt auch ein Herz für Simba","🏘️ Auf der Levelkarte bringt dich ein Knopf jetzt direkt ins Dorf","🎡 Neu: der Freizeitpark! Lauf im Dorf durch das bunte Tor und fahr mit deiner Katze Karussell und Riesenrad","🧹 Tippe im Zimmer auf ein Möbelstück oder beim Ausbauen auf etwas im Garten, um es wegzuräumen. Es gehört dir weiter","🏗️ Deine Bauwerke stehen jetzt im Park, in 3D und zum Hinlaufen. Mit jedem Level wächst er weiter","🏷️ Du kannst Katzen wieder verkaufen und bekommst den halben Preis in Diamanten","🏠 Neu sind Katzenplätze: 5 sind frei, weitere schaltest du im Shop frei. Alle deine Katzen behältst du","🐈 Wähle deine Katze direkt auf der Levelkarte und auf dem Mond, links neben Start","🛍️ Im Dorf stehen neue Häuser: Laden, Kuschelnest, Spielezelt und Ruhmeshalle. Mit 📍 läuft deine Katze gleich hin","🐾 Pfotenspuren sind jetzt leichter: kurze Wege, mehr Zeit zum Merken. Richtig knifflig wird es erst nach Level 100","🏘️ Dorf, Levelkarte und Level füllen jetzt den ganzen Bildschirm","🏆 Rangliste: Level und Sterne jetzt auch getrennt nach Erde und Mond","🎁 Belohnungen für Erfolge und volle Albumseiten holst du dir jetzt in der Sammlung ab","🧺 Ein Nest für Kitten kostet jetzt mehr, je seltener die Eltern sind, und beide brauchen Katzenlevel 3","💡 „Hinweis ansehen“ lässt sich wieder antippen","🛍️ Streichle deine Katze direkt aus dem Shop","🔔 Meldungen bringen dich mit einem Tipp ans Ziel","🔒 Seltene Katzen gibt es ab Spielerlevel 5, epische ab 10 und legendäre ab 15. Deine Katzen behältst du","☁️ Neue Welten liegen jetzt unter Wolken. Erreichst du eine, ziehen die Wolken auf und deine Katze feiert mit dir","🌙 Was dich auf dem Mond erwartet, erfährst du erst dort","📱 Für iPhone und iPad: Das Spiel lässt sich aus Safari auf den Home-Bildschirm legen und startet dann wie eine App","🏆 Mondlevel und Mondsterne zählen jetzt in der Rangliste mit","🌙 Warst du auf dem Mond? Dann gehört dir der Mond-Rahmen fürs Profil. Du kannst ihn wählen, musst aber nicht"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
 /* Cat Rescue: Rangliste, Erfolgsvergleich, Spielstand-Sicherung, Online-Bestenliste.
    Eigenes Skript, wird NACH dem Spielskript geladen. Nutzt aus dem Spiel nur:
    S, ERF, FIGUREN, $, sichern, ansicht, zeigeKarte, #modi, #haus.
