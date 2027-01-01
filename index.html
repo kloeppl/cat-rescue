@@ -728,7 +728,7 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 .gaben{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.radkasten .gaben button{padding:10px 0;font-size:2rem;border:0;border-radius:16px;background:#ffffff22}
 .besuch+#hausbild{height:92px}
 /* ===== Eigene Katze pflegen ===== */
-#pflege{position:relative;height:clamp(300px,calc(100dvh - 430px),520px);margin-top:10px;border-radius:22px;overflow:hidden;background:#ffdcc0;box-shadow:0 14px 22px #0007,inset 0 0 0 2px #fff6;-webkit-user-select:none;user-select:none}
+#pflege{position:relative;height:clamp(240px,calc(100dvh - 482px),520px);margin-top:10px;border-radius:22px;overflow:hidden;background:#ffdcc0;box-shadow:0 14px 22px #0007,inset 0 0 0 2px #fff6;-webkit-user-select:none;user-select:none}
 #pflege canvas{position:absolute;inset:0;width:100%;height:100%}
 .pflegering{position:absolute;z-index:2;left:18%;right:18%;top:12px;height:14px;border:2px solid #fff;border-radius:9px;background:#0003;overflow:hidden}.pflegering i{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(#ff9dc0,#ff4f86);transition:width .15s}
 .pflegebild{display:block;width:60%;margin:40px auto 0}
@@ -774,6 +774,15 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 .kater,.kaetzin{display:inline-block;padding:0 5px;border-radius:99px;font-style:normal;font-size:.85em;color:#fff;background:#2f7fe0}.kaetzin{background:#e0508f}.faehigda strong{display:block;font-size:1.15rem}
 .rang{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.66rem;font-weight:bold;letter-spacing:.02em;color:#fff;background:#7d8696}.rang.selten{background:#2f8fe0}.rang.episch{background:#9a45d8}.rang.legende{color:#4a2800;background:linear-gradient(100deg,#ffc928,#fff3b0 50%,#ffb52e)}
 .regal .ware.r-selten{border-color:#6fc0ff}.regal .ware.r-episch{border-color:#c98bff;box-shadow:0 5px 0 #0005,0 0 12px #b66bff90}.regal .ware.r-legende{border-color:#ffd54a;box-shadow:0 5px 0 #0005,0 0 16px #ffd54ab0}.regal .ware.an{border-color:var(--hit)}
+
+/* Balken bis zum nächsten Level */
+.epbalken{position:relative;height:14px}.epbalken em{position:absolute;inset:0;font:bold .66rem/14px system-ui,sans-serif;text-align:center;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000}
+.kbalken{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px;margin:8px 0;text-align:left}.kbalken b,.faehigda .kbalken b{display:inline;font-size:.9rem;color:#ffe27a}.kbalken small,.faehigda .kbalken small,.launekarte .kbalken small{display:inline;margin:0;font-size:.82rem;font-weight:bold}.kbalken .balken{flex:0 0 100%;height:11px;margin-top:3px}.kbalken .balken i{background:linear-gradient(#ffc2dc,#f0569a)}
+.kbalken.neu .balken i{animation:kwachs 1.1s .25s ease-out backwards}@keyframes kwachs{from{width:var(--von)}}
+.launekarte .kbalken{margin:5px 0 0}.launekarte .kbalken b{color:#8a2452;font-size:.82rem}.launekarte .kbalken .balken{height:9px;background:#0003}.faehigda .kbalken{min-width:230px}
+#pult .kbalken{margin:0 0 8px;padding:6px 12px 9px;border-radius:14px;background:#0a1c40b3}#spiel:not(.vorbei) #pult .kbalken{display:none}.kwie{min-height:0!important;margin:0 0 4px!important;font-size:.8rem;opacity:.85}.famregal .ware>.balken{width:88%;height:6px;margin:3px auto 2px}.famregal .ware>.balken i{background:linear-gradient(#ffc2dc,#f0569a)}
+@media (prefers-reduced-motion:reduce){.kbalken.neu .balken i{animation:none}}
+#pflege~.besuchtun small{display:block;margin-top:1px;font-size:.7rem;font-weight:bold;color:#b02a6a;white-space:nowrap}#pflege~.besuchtun small.wartet{color:#7a6040}
 </style>
 <style>
 /* ===== Familie, Körbchen, Steckbrief ===== */
@@ -8332,10 +8341,17 @@ function katzenPunkte(n){const a=katzenStand().level;pflegeDaten().ep+=n;const b
 /* Füttern, spielen, kämmen, streicheln. Liefert den neuen Stand und plus = wie viel die Laune gestiegen ist (0: gerade erst gemacht) */
 function katzePflegen(art){
   const p=pflegeDaten(),[wert,std]=PFLEGE[art]||[0,1],jetzt=Date.now(),frei=!(p.z[art]<=jetzt&&jetzt-p.z[art]<std*36e5),war=p.l<30;
-  if(!wert)return null;let plus=0,auf=false;
+  if(!wert)return null;let plus=0,auf=false;const ep=p.ep;
   if(frei){plus=Math.round(Math.min(100-p.l,wert));p.l=Math.min(100,p.l+wert);p.z[art]=jetzt;auf=katzenPunkte(8);if(war&&p.l>=30)meldung(`${FAEHIG[S.figur||""][0]} ${katzenName()} ist wieder munter, ${istKater(S.figur||"")?"seine":"ihre"} Fähigkeit wirkt`)}
-  sichern();window.leisteZeigen?.();return{...katzenStand(),plus,aufstieg:auf};
+  sichern();window.leisteZeigen?.();return{...katzenStand(),plus,punkte:p.ep-ep,aufstieg:auf};
 }
+/* Balken bis zum nächsten Katzenlevel. plus: gerade dazugekommene Punkte, der Balken wächst dann sichtbar */
+function katzenBalken(k=S.figur||"",plus=0){
+  const s=katzenStand(k),voll=!s.braucht,auf=plus>s.hat&&!voll,von=voll?100:auf?0:(s.hat-plus)/s.braucht*100,bis=voll?100:s.hat/s.braucht*100;
+  return`<div class="kbalken${plus?" neu":""}"><b>🐾 Katzenlevel ${s.level}${plus&&auf?" erreicht!":""}</b><small>${voll?"höchstes Level":(plus?"+"+plus+" · ":"")+s.hat+" von "+s.braucht}</small><span class="balken"><i style="--von:${von}%;width:${bis}%"></i></span></div>`;
+}
+/* Wartezeit in ms, bis diese Pflege wieder Punkte bringt. 0: sofort */
+const pflegeWarten=art=>{const z=pflegeDaten().z[art],w=PFLEGE[art][1]*36e5-(Date.now()-z);return z<=Date.now()&&w>0?w:0};
 const launeBild=l=>l>=80?"😻":l>=50?"😺":l>=30?"😐":"😿";
 /* Kitten haben ein oder zwei geerbte Fähigkeiten. Als Baby können sie noch nichts davon */
 const faehigVon=k=>{const q=kittenVon(k);return q?kittenStufe(k)?q.f:[]:[k]};
@@ -8353,8 +8369,8 @@ function katzenLohn(boss,neueSterne){
 }
 const katzenEp=()=>(kann("grau")?stark(5):0)+(kann("aurora")?stark(8):0)+(kann("schwarz")&&(new Date().getHours()+6)%24<12?stark(12):0)+(katzenStand().froh?5:0)+katzenStand().level-1;
 const fertigKatze=fertig;fertig=function(sieg){
-  const weg=!duell&&!modus,alt=weg?S.sterne[level]||0:0,bosse=(S.bosse||[]).length;fertigKatze(sieg);if(!weg||!sieg)return;
-  katzenPunkte(10);const g=katzenLohn(level%3===2,Math.max(0,S.sterne[level]-alt));
+  const weg=!duell&&!modus,alt=weg?S.sterne[level]||0:0,bosse=(S.bosse||[]).length;fertigKatze(sieg);document.querySelector("#pult .kbalken")?.remove();if(!weg||!sieg)return;
+  katzenPunkte(10);$("info").insertAdjacentHTML("afterend",katzenBalken(undefined,10));const g=katzenLohn(level%3===2,Math.max(0,S.sterne[level]-alt));
   if(kann("gold")&&S.bosse.length>bosse)goldDazu(1,katzenName()+" hat eine feine Nase");
   if(g){S.gems+=g;if($("info").textContent.length<60)$("info").textContent+=` ${katzenName()}: +${g} 💎`}
   sichern();zeigGems();
@@ -8362,11 +8378,11 @@ const fertigKatze=fertig;fertig=function(sieg){
 /* Im Laden steht die Fähigkeit schon vor dem Kauf */
 const ladenKatze=laden;laden=function(){
   ladenKatze();const r=document.querySelector("#shop .regal");[...r.children].forEach((b,i)=>{const e=document.createElement("em");e.className="faehig";e.innerHTML=faehigHtml(FIGUREN[i][0]);b.insertBefore(e,b.lastChild);b.querySelector("b").insertAdjacentHTML("beforeend"," "+zeichen(FIGUREN[i][0]));b.classList.add("r-"+rangVon(FIGUREN[i][0])[1]);b.insertAdjacentHTML("afterbegin",rangHtml(FIGUREN[i][0]))});
-  const d=document.createElement("p");d.className="faehigda";const st=katzenStand();d.innerHTML=`<strong>${katzenName()} ${zeichen(S.figur||"")} ${rangHtml(S.figur||"")}</strong>`+faehigHtml(S.figur||"")+`<small>Katzenlevel ${st.level} · Laune ${launeBild(st.laune)} ${st.laune} %${st.aktiv?"":`<br>${istKater(S.figur||"")?"Seine":"Ihre"} Fähigkeit macht Pause. Kümmere dich um ${istKater(S.figur||"")?"ihn":"sie"}!`}</small>`;document.querySelector("#shop .vitrine").after(d);
+  const d=document.createElement("p");d.className="faehigda";const st=katzenStand();d.innerHTML=`<strong>${katzenName()} ${zeichen(S.figur||"")} ${rangHtml(S.figur||"")}</strong>`+faehigHtml(S.figur||"")+`${katzenBalken()}<small>Laune ${launeBild(st.laune)} ${st.laune} %${st.aktiv?"":`<br>${istKater(S.figur||"")?"Seine":"Ihre"} Fähigkeit macht Pause. Kümmere dich um ${istKater(S.figur||"")?"ihn":"sie"}!`}</small>`;document.querySelector("#shop .vitrine").after(d);
   if(!besetzt())neuesErklaeren(["faehig"]);
 };
 HILFE.faehig=["🐈","Neu: Katzen mit Fähigkeiten",[["✨","Jede Katze kann etwas anderes. Es steht im Shop unter ihrem Namen."],["👉","Es zählt die Katze, die du gerade gewählt hast. Du kannst jederzeit wechseln."],["⚖️","Im Online-Duell sind alle Katzen gleich stark."]]];
-HILFE.laune=["🧶","Neu: Deine Katze braucht dich",[["😻","Füttern, spielen, kämmen und streicheln machen deine Katze froh. Das geht unter Zuhause."],["😿","Kümmerst du dich lange nicht, macht ihre Fähigkeit Pause und du hast ein Leben weniger. Nach dem Pflegen ist alles sofort wieder gut."],["📈","Spielt ihr zusammen, steigt das Katzenlevel. Die Katze bringt dann mehr EP, und viele Fähigkeiten werden stärker."]]];
+HILFE.laune=["🧶","Neu: Deine Katze braucht dich",[["😻","Füttern, spielen, kämmen und streicheln machen deine Katze froh. Das geht unter Zuhause."],["😿","Kümmerst du dich lange nicht, macht ihre Fähigkeit Pause und du hast ein Leben weniger. Nach dem Pflegen ist alles sofort wieder gut."],["📈","Jedes gewonnene Level bringt deiner Katze 10 Punkte, jedes Pflegen 8. Ist der Balken voll, steigt das Katzenlevel. Die Katze bringt dann mehr EP, und viele Fähigkeiten werden stärker."]]];
 const meldeKatze=melde;melde=function(art){meldeKatze(art);if(art==="futter")katzePflegen("futter")};
 /* Höchstens einmal am Tag erinnern, wenn die Laune im Keller ist */
 setInterval(()=>{
@@ -8434,7 +8450,7 @@ const lebenText=n=>n===1?"1 Leben":n+" Leben";
 const leiste2=document.createElement("button");leiste2.id="lebensleiste";$("rahmen").before(leiste2);
 function leisteZeigen(){
   const p=spielerLevel(),a=lebenAktiv(),n=a?lebenStand():0;
-  const h=`<span class="epteil"><b>${p.l}</b><span><small>${katzenStand().aktiv?"Spielerlevel":"😿 "+katzenName()+" pflegen"}</small><i class="epbalken"><i style="width:${p.hat/p.braucht*100}%"></i></i></span></span>`+(a?`<span class="lebteil"><span class="pfoten">${Array.from({length:Math.max(lebenVoll(),n)},(_,i)=>`<i class="${i<n?"":"leer"}">${i<n?"😺":"😿"}</i>`).join("")}</span><small>${n<lebenVoll()?"+1 in "+lebenRest():"Leben voll"} · ${"⚡".repeat(S.blitz||0)||"⚡"} ${S.blitz||0}/${blitzZiel()}</small></span>`:"");
+  const h=`<span class="epteil"><b>${p.l}</b><span><small>${katzenStand().aktiv?"Spielerlevel":"😿 "+katzenName()+" pflegen"}</small><i class="epbalken"><i style="width:${p.hat/p.braucht*100}%"></i><em>${p.hat} von ${p.braucht}</em></i></span></span>`+(a?`<span class="lebteil"><span class="pfoten">${Array.from({length:Math.max(lebenVoll(),n)},(_,i)=>`<i class="${i<n?"":"leer"}">${i<n?"😺":"😿"}</i>`).join("")}</span><small>${n<lebenVoll()?"+1 in "+lebenRest():"Leben voll"} · ${"⚡".repeat(S.blitz||0)||"⚡"} ${S.blitz||0}/${blitzZiel()}</small></span>`:"");
   if(leiste2.dataset.h!==h){leiste2.dataset.h=h;leiste2.innerHTML=h;leiste2.setAttribute("aria-label",`Spielerlevel ${p.l}${a?", "+lebenText(n):""}`)}
 }
 leiste2.onclick=()=>{ton([660]);lebenAktiv()?lebenFenster():erklaeren("ep")};
@@ -8607,15 +8623,16 @@ let pflegeLauf=0;
 function pflegen(art="streicheln"){
   clearTimeout(timer);ende=true;++inselLauf;const nr=++pflegeLauf,f=S.figur||"",name=katzenName();ansicht("haus");zeigGems();haus.textContent="";haus.append(hausReiter("haus"));
   const kopf=document.createElement("div");kopf.className="besuch";const u=document.createElement("h2");u.textContent="Zeit mit "+name;kopf.append(knopfDorf("‹ Zimmer",()=>{ton([660]);zuhause()}),u);
-  const box=document.createElement("div"),laune=document.createElement("div"),leiste=document.createElement("div"),text=document.createElement("p");box.id="pflege";laune.className="freundstand";leiste.className="besuchtun";text.className="besuchtext";text.setAttribute("aria-live","polite");haus.append(kopf,box,laune,leiste,text);
+  const box=document.createElement("div"),laune=document.createElement("div"),leiste=document.createElement("div"),text=document.createElement("p"),stufe=document.createElement("div");let neuP=0;box.id="pflege";laune.className="freundstand";leiste.className="besuchtun";text.className="besuchtext";text.setAttribute("aria-live","polite");haus.append(kopf,box,laune,stufe,leiste,text);
   box.innerHTML='<div class="pflegering"><i></i></div>';const ring=box.querySelector(".pflegering i");let fort=0,ziel=1,feier=0;
-  const zeigen=()=>{const s=katzenStand();laune.innerHTML=`<b>${launeBild(s.laune)} Laune</b>${balken(s.laune,100)}<small>${FAEHIG[f][0]} ${s.aktiv?"aktiv":"macht Pause"} · Level ${s.level}</small>`;leiste.querySelectorAll("button").forEach(b=>b.setAttribute("aria-current",b.dataset.t===art?"true":"false"))};
+  const zeigen=()=>{const s=katzenStand();laune.innerHTML=`<b>${launeBild(s.laune)} Laune</b>${balken(s.laune,100)}<small>${FAEHIG[f][0]} ${s.aktiv?"aktiv":"macht Pause"}</small>`;stufe.innerHTML=katzenBalken(f,neuP);neuP=0;leiste.querySelectorAll("button").forEach(b=>{b.setAttribute("aria-current",b.dataset.t===art?"true":"false");const w=pflegeWarten(b.dataset.t),m=b.querySelector("small");m.textContent=w?"⏳ "+(w>36e5?Math.ceil(w/36e5)+" Std.":Math.ceil(w/6e4)+" Min."):s.braucht?"🐾 +8":"";m.className=w?"wartet":""})};
   const ringeln=()=>{ring.style.width=Math.min(100,fort/ziel*100)+"%"};
   function geschafft(){
-    fort=0;ringeln();feier=1.7;const r=katzePflegen(art),w=PFLEGEWORT[f]?.[art]||PFLEGEWORT[""][art];text.textContent=name+" "+w[Math.random()*w.length|0]+(r.plus?` Laune +${r.plus}!`:r.laune>99?" Die Laune ist schon bestens.":" Später hilft das wieder der Laune.");ton([523,659,784,1047]);miau(620);d3?.freude(r.plus?10:5);if(r.aufstieg)konfetti();zeigen();
+    fort=0;ringeln();feier=1.7;const r=katzePflegen(art);neuP=r.punkte;const w=PFLEGEWORT[f]?.[art]||PFLEGEWORT[""][art];text.textContent=name+" "+w[Math.random()*w.length|0]+(r.plus?` Laune +${r.plus}!`:r.laune>99?" Die Laune ist schon bestens.":"")+(r.punkte||!r.braucht?"":" Neue Punkte in "+zeitText(pflegeWarten(art)).trim().replace(/\.$/,"")+".");ton([523,659,784,1047]);miau(620);d3?.freude(r.plus?10:5);if(r.aufstieg)konfetti();zeigen();
   }
   const waehlen=a=>{art=a;fort=0;ziel={streicheln:9,kaemmen:12,futter:3,spielen:4}[a];text.textContent=PFLEGEN[a][2];ringeln();zeigen();d3?.werkzeug()};
-  for(const a in PFLEGEN){const b=document.createElement("button");b.dataset.t=a;b.innerHTML=`<span>${a==="kaemmen"?'<svg viewBox="0 0 32 32" width="34" height="34"><rect x="3" y="6" width="26" height="9" rx="4.500" fill="#ff7fa8"/><path d="M6 15v11M10 15v11M14 15v11M18 15v11M22 15v11M26 15v11" stroke="#b9476c" stroke-width="2.200" stroke-linecap="round"/></svg>':PFLEGEN[a][0]}</span>${PFLEGEN[a][1]}`;b.onclick=()=>{ton([660]);waehlen(a);if(!d3)geschafft()};leiste.append(b)}
+  for(const a in PFLEGEN){const b=document.createElement("button");b.dataset.t=a;b.innerHTML=`<span>${a==="kaemmen"?'<svg viewBox="0 0 32 32" width="34" height="34"><rect x="3" y="6" width="26" height="9" rx="4.500" fill="#ff7fa8"/><path d="M6 15v11M10 15v11M14 15v11M18 15v11M22 15v11M26 15v11" stroke="#b9476c" stroke-width="2.200" stroke-linecap="round"/></svg>':PFLEGEN[a][0]}</span>${PFLEGEN[a][1]}<small></small>`;b.onclick=()=>{ton([660]);waehlen(a);if(!d3)geschafft()};leiste.append(b)}
+  const uhr=setInterval(()=>{if(!box.isConnected||nr!==pflegeLauf)clearInterval(uhr);else if(!neuP&&feier<=0)zeigen()},3e4);
   const d3=pflege3(box,f,nr,{art:()=>art,weiter(n){if(feier>0)return;fort+=n;if(fort>=ziel)geschafft();else ringeln()},feiert:dt=>(feier=Math.max(0,feier-dt))>0,rest:()=>ziel-Math.floor(fort)});
   if(!d3){const k=katzenBild(f,S.hut||"");k.classList.add("pflegebild");box.append(k)}
   waehlen(art);scrollTo(0,0);if(!besetzt())neuesErklaeren(["laune"]);
@@ -8672,7 +8689,7 @@ function pflege3(box,f,nr,o){
 }
 /* Im Zimmer: Laune und der Weg zum Pflegen */
 function launeKarte(){
-  const s=katzenStand(),b=document.createElement("button"),n=katzenName();b.className="launekarte";b.append(katzenBild(S.figur||"",S.hut||""));const d=document.createElement("div");d.innerHTML=`<b></b>${balken(s.laune,100)}<small></small>`;d.querySelector("b").textContent=launeBild(s.laune)+" Zeit mit "+n;d.querySelector("small").textContent=s.aktiv?"Streicheln, kämmen, füttern, spielen":n+" vermisst dich. Die Fähigkeit macht Pause.";b.append(d);b.onclick=()=>{ton([660]);pflegen()};return b;
+  const s=katzenStand(),b=document.createElement("button"),n=katzenName();b.className="launekarte";b.append(katzenBild(S.figur||"",S.hut||""));const d=document.createElement("div");d.innerHTML=`<b></b>${balken(s.laune,100)}<small></small>${katzenBalken()}`;d.querySelector("b").textContent=launeBild(s.laune)+" Zeit mit "+n;d.querySelector("small").textContent=s.aktiv?"Streicheln, kämmen, füttern, spielen":n+" vermisst dich. Die Fähigkeit macht Pause.";b.append(d);b.onclick=()=>{ton([660]);pflegen()};return b;
 }
 const zuhausePflege=zuhause;zuhause=function(){zuhausePflege();haus.querySelector("#raum")?.before(launeKarte());const k=haus.querySelector("#tiere .tier:first-child");if(k&&!ruecken)haus.querySelectorAll("#tiere .tier").forEach(t=>{if(t.dataset.figur===(S.figur||"")){const alt=t.onclick;t.onclick=()=>{alt();katzePflegen("streicheln");haus.querySelector(".launekarte")?.replaceWith(launeKarte())}}})};
 </script>
@@ -8703,7 +8720,7 @@ function familie(){
   else if(S.korb){korb.innerHTML=`<h2>Pst, leise!</h2>${korbBild()}<p>${nameVon(S.korb.m)} und ${nameVon(S.korb.v)} haben ein Nest gebaut. Noch <b class="korbzeit">${zeitText(S.korb.bis-Date.now())}</b></p><p class="klein">Jeder Sieg auf der Karte verkürzt die Zeit um 30 Minuten.</p>`}
   else{korb.innerHTML=`<h2>Ein Nest für Kitten</h2>${korbBild()}<p>Haben sich ein Kater und eine Kätzin sehr lieb, zieht vielleicht ein Kitten bei euch ein. Es kommt nach beiden.</p><div class="reihe"><button class="korbneu">💞 Paar aussuchen</button></div>`;korb.querySelector("button").onclick=()=>{ton([660]);paarWaehlen()}}
   const t=document.createElement("h2");t.textContent="Deine Katzen";const r=document.createElement("div");r.className="regal famregal";d.append(t,r);
-  for(const k of eigeneKatzen().sort((a,b)=>!!kittenVon(b)-!!kittenVon(a))){const b=document.createElement("button"),q=kittenVon(k);b.className="ware r-"+rangVon(k)[1]+(k===(S.figur||"")?" an":"");b.innerHTML=rangHtml(k);const n=document.createElement("b");n.innerHTML=nameVon(k)+" "+zeichen(k);const s=document.createElement("small");s.textContent=q?["Baby","Jungkatze","Erwachsen"][kittenStufe(k)]:"Level "+katzenStand(k).level;b.append(katzenBild(k,""),n,s);b.onclick=()=>{ton([660]);steckbrief(k)};r.append(b)}
+  for(const k of eigeneKatzen().sort((a,b)=>!!kittenVon(b)-!!kittenVon(a))){const b=document.createElement("button"),q=kittenVon(k);b.className="ware r-"+rangVon(k)[1]+(k===(S.figur||"")?" an":"");b.innerHTML=rangHtml(k);const n=document.createElement("b");n.innerHTML=nameVon(k)+" "+zeichen(k);const s=document.createElement("small");s.textContent=(q?["Baby","Jungkatze","Erwachsen"][kittenStufe(k)]+" · ":"")+"Level "+katzenStand(k).level;b.append(katzenBild(k,""),n,s);{const z=katzenStand(k);b.insertAdjacentHTML("beforeend",z.braucht?balken(z.hat,z.braucht):balken(1,1))}b.onclick=()=>{ton([660]);steckbrief(k)};r.append(b)}
   scrollTo(0,0);if(!besetzt())neuesErklaeren(["familie"]);
 }
 /* ---- Paar aussuchen ---- */
@@ -8740,7 +8757,7 @@ function namenFeld(o,q,danach){
 function steckbrief(k){
   const q=kittenVon(k),s=katzenStand(k),f=FIGUREN.find(x=>x[0]===k),st=q?kittenStufe(k):2,an=k===(S.figur||""),e=S.pflege?.[k]?.ep||0;
   const o=fenster("Steckbrief",`<div class="sbkopf r-${rangVon(k)[1]}"><div class="sbbild"></div><div><b class="sbname">${nameVon(k)} ${zeichen(k)}</b>${rangHtml(k)}<small>${q?["Baby","Jungkatze","Erwachsen"][st]:f[3]||"Katzenretterin der ersten Stunde"}</small></div></div>
-  <dl class="sbliste"><dt>Katzenlevel</dt><dd>${s.level}</dd><dt>Laune</dt><dd>${launeBild(s.laune)} ${s.laune} %</dd>${q?`<dt>Wesen</dt><dd>${WESEN[q.c]||WESEN[0]}</dd><dt>Geburtstag</dt><dd>${new Date(q.t).toLocaleDateString("de-DE")}</dd>`:""}${st<2?`<dt>Wächst</dt><dd>${balken(e-(st?70:0),st?100:70)}</dd>`:""}</dl>
+  ${katzenBalken(k)}${s.braucht?'<p class="kwie">Gewonnenes Level +10, Pflegen +8</p>':""}<dl class="sbliste"><dt>Laune</dt><dd>${launeBild(s.laune)} ${s.laune} %</dd>${q?`<dt>Wesen</dt><dd>${WESEN[q.c]||WESEN[0]}</dd><dt>Geburtstag</dt><dd>${new Date(q.t).toLocaleDateString("de-DE")}</dd>`:""}${st<2?`<dt>Wächst</dt><dd>${balken(e-(st?70:0),st?100:70)}</dd>`:""}</dl>
   <div class="faehig">${faehigHtml(k)}</div>${q?'<h3>Eltern</h3><div class="sbeltern"></div>':""}${S.kitten.some(x=>x.v===k||x.m===k)?'<h3>Kinder</h3><div class="sbkinder sbeltern"></div>':""}<div class="reihe"><button class="sbwahl">${an?"🧶 Zeit verbringen":"✔ Mit "+nameVon(k)+" spielen"}</button></div>${q?'<div class="reihe sbklein"><button class="sbname2">✏️ Name</button><button class="sbweg">💌 Neue Familie finden</button></div>':""}`);
   o.classList.add("steckbrief");o.querySelector(".sbbild").append(katzenBild(k,an?S.hut||"":""));
   const mini=(box,x,n,rolle)=>{const b=document.createElement("button"),t=document.createElement("b"),r=document.createElement("small");t.textContent=n;r.textContent=rolle;b.append(FELL[x]?katzenBild(x,""):"🐾",t,r);const da=eigeneKatzen().includes(x);b.disabled=!da;b.onclick=()=>{o.remove();steckbrief(x)};box.append(b)};
@@ -9007,7 +9024,7 @@ function mondAus(sieg){
     const ep=(alt?15:36+M.g*2)+plus*10+(boss?25:0)+katzenEp();let katze="";
     if(boss&&!S.mond.b.includes(M.g)){S.mond.b.push(M.g);goldDazu(1+(kann("gold")?1:0),MONDBOSSE[M.g][0]+" besiegt");erfolg("mondboss");if(S.mond.b.length===10)erfolg("mondkoenig");const k=MONDBOSSE[M.g][6];if(k){const f=FIGUREN.find(x=>x[0]===k);if(!S.kauf.includes(f[1])){S.kauf.push(f[1]);katze=k}}}
     if(!S.erf.includes("mondflug"))erfolg("mondflug");epDazu(ep);sichern();zeigGems();o.classList.add("sieg");ton([523,659,784,1047,1319]);konfetti();
-    html=`<h2>${boss?MONDBOSSE[M.g][0]+" ist besiegt!":"Der Tank ist voll!"}</h2><div class="msterne">${[1,2,3].map(x=>`<i class="${x<=n?"da":""}" style="--i:${x}">★</i>`).join("")}</div><div class="eplohn"><span>💎 +${gems}</span><span>✨ +${ep} EP</span></div>${katze?`<div class="mneu" data-k="${katze}"></div><p><b>${nameVon(katze)}</b> ${zeichen(katze)} zieht bei dir ein!</p><div class="faehig">${faehigHtml(katze)}</div>`:n<3?`<p class="klein">Mehr Luft am Ende bringt mehr Sterne.</p>`:""}`;
+    html=`<h2>${boss?MONDBOSSE[M.g][0]+" ist besiegt!":"Der Tank ist voll!"}</h2><div class="msterne">${[1,2,3].map(x=>`<i class="${x<=n?"da":""}" style="--i:${x}">★</i>`).join("")}</div><div class="eplohn"><span>💎 +${gems}</span><span>✨ +${ep} EP</span></div>${katzenBalken(undefined,10)}${katze?`<div class="mneu" data-k="${katze}"></div><p><b>${nameVon(katze)}</b> ${zeichen(katze)} zieht bei dir ein!</p><div class="faehig">${faehigHtml(katze)}</div>`:n<3?`<p class="klein">Mehr Luft am Ende bringt mehr Sterne.</p>`:""}`;
   }
   setTimeout(()=>{if(!o.isConnected)return;const e=document.createElement("div");e.className="mende";e.innerHTML=html+`<div class="mknoepfe"><button class="mkarte">🌙 Karte</button><button class="mweiter">${sieg?i+1<MONDMAX?"Weiter ▶":"Fertig":"Nochmal"}</button></div>`;const k=e.querySelector(".mneu");if(k)k.append(katzenBild(k.dataset.k,""));o.append(e);
     e.querySelector(".mkarte").onclick=()=>{mondZu();mondKarte()};e.querySelector(".mweiter").onclick=()=>{mondZu();if(sieg&&(i+1>=MONDMAX||(i+1)%JEGEBIET===0)||lebenAktiv()&&!lebenStand())mondKarte();if(sieg?i+1<MONDMAX&&(i+1)%JEGEBIET:true)mondStart(sieg?i+1:i)}},sieg?1500:700);
@@ -9030,7 +9047,7 @@ karte();
 </script>
 <script>/* rangliste.js, eingebaut */
 window.CAT_ONLINE={"projekt":"cat-rescue-27f73","key":"AIzaSyBAk-VeYp1Eq5fZsB5w3b1vigec0Eyhg3c"};
-window.CAT_APP={"code":21,"name":"1.19","neu":["🚀 Ab Level 80 fliegt deine Katze mit der Rakete zum Mond: 150 neue Level warten","🫧 Schwebende Buchstaben, Sternbilder, Kratermemo und Meteore. Achte auf deinen Sauerstoff!","👾 Zehn Mondbosse bewachen ihre Gebiete","🌙 Fünf neue Katzen gibt es nur auf dem Mond","🧺 Deine Katzen können Kitten bekommen! Bau ihnen unter Zuhause bei „Familie“ ein Nest","🎲 Jedes Kitten ist einzigartig: Fell, Seltenheit und Fähigkeiten kommen von Mama und Papa","🐾 Gib ihm einen Namen und zieh es groß","📖 Im Steckbrief siehst du Eltern und Kinder","❤️ Du hast jetzt Leben, die sich von selbst auffüllen. Im Katzendorf kannst du dir neue verdienen","🧩 Drei neue Rätsel: Wortsalat, Wortsuche und Pfotenspur","🤚 Nimm dir Zeit für deine Katze: streicheln, kämmen, füttern und spielen mit dem Finger","✨ Jede Katze hat eine eigene Fähigkeit. Ist sie froh, hilft sie dir","⭐ Spielerlevel: Sammle Punkte und steig auf"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
+window.CAT_APP={"code":22,"name":"1.20","neu":["🐾 Neuer Balken: Du siehst jetzt genau, wie weit es bis zum nächsten Katzenlevel ist","⭐ Auch beim Spielerlevel stehen jetzt Zahlen im Balken","🚀 Ab Level 80 fliegt deine Katze mit der Rakete zum Mond: 150 neue Level warten","🫧 Schwebende Buchstaben, Sternbilder, Kratermemo und Meteore. Achte auf deinen Sauerstoff!","👾 Zehn Mondbosse bewachen ihre Gebiete","🌙 Fünf neue Katzen gibt es nur auf dem Mond","🧺 Deine Katzen können Kitten bekommen! Bau ihnen unter Zuhause bei „Familie“ ein Nest","🎲 Jedes Kitten ist einzigartig: Fell, Seltenheit und Fähigkeiten kommen von Mama und Papa","🐾 Gib ihm einen Namen und zieh es groß","📖 Im Steckbrief siehst du Eltern und Kinder","❤️ Du hast jetzt Leben, die sich von selbst auffüllen. Im Katzendorf kannst du dir neue verdienen","🧩 Drei neue Rätsel: Wortsalat, Wortsuche und Pfotenspur","🤚 Nimm dir Zeit für deine Katze: streicheln, kämmen, füttern und spielen mit dem Finger"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
 /* Cat Rescue: Rangliste, Erfolgsvergleich, Spielstand-Sicherung, Online-Bestenliste.
    Eigenes Skript, wird NACH dem Spielskript geladen. Nutzt aus dem Spiel nur:
    S, ERF, FIGUREN, $, sichern, ansicht, zeigeKarte, #modi, #haus.

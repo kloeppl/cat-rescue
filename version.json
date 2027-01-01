@@ -1,7 +1,9 @@
 {
-  "code": 21,
-  "name": "1.19",
+  "code": 22,
+  "name": "1.20",
   "neu": [
+    "🐾 Neuer Balken: Du siehst jetzt genau, wie weit es bis zum nächsten Katzenlevel ist",
+    "⭐ Auch beim Spielerlevel stehen jetzt Zahlen im Balken",
     "🚀 Ab Level 80 fliegt deine Katze mit der Rakete zum Mond: 150 neue Level warten",
     "🫧 Schwebende Buchstaben, Sternbilder, Kratermemo und Meteore. Achte auf deinen Sauerstoff!",
     "👾 Zehn Mondbosse bewachen ihre Gebiete",
@@ -12,9 +14,7 @@
     "📖 Im Steckbrief siehst du Eltern und Kinder",
     "❤️ Du hast jetzt Leben, die sich von selbst auffüllen. Im Katzendorf kannst du dir neue verdienen",
     "🧩 Drei neue Rätsel: Wortsalat, Wortsuche und Pfotenspur",
-    "🤚 Nimm dir Zeit für deine Katze: streicheln, kämmen, füttern und spielen mit dem Finger",
-    "✨ Jede Katze hat eine eigene Fähigkeit. Ist sie froh, hilft sie dir",
-    "⭐ Spielerlevel: Sammle Punkte und steig auf"
+    "🤚 Nimm dir Zeit für deine Katze: streicheln, kämmen, füttern und spielen mit dem Finger"
   ],
   "web": "https://kloeppl.github.io/cat-rescue/",
   "apk": "https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk",
