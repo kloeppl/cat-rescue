@@ -792,6 +792,38 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 .sbwahl{background:linear-gradient(#64d860,#279a3c);color:#fff;box-shadow:0 5px 0 #14602a,inset 0 3px 0 #fff5}.sbklein button{font-size:.82rem;padding:8px 4px;color:#fff;background:#ffffff26;box-shadow:inset 0 0 0 1px #fff6}
 @media (prefers-reduced-motion:reduce){.wach .korb,.korbohren,.kittenda{animation:none}}
 </style>
+<style>
+/* ===== Mond ===== */
+.planeten{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:16px;background:#0a1c4099}.planeten[hidden]{display:none}.planeten button{min-height:0;padding:6px;border:0;border-radius:12px;font-weight:bold;color:#fff;background:none;box-shadow:none}.planeten [aria-current=page]{color:#24356b;background:linear-gradient(#fff,#d9e6ff);box-shadow:0 2px 0 #0005}
+#map .mondrakete{font-size:30px}#map .mondtext{font-size:11px;fill:#fff;paint-order:stroke;stroke:#24356b;stroke-width:3px}.mondweg{cursor:pointer}
+body[data-v=mond]{background:linear-gradient(#070a20,#232a5c)}#mond{display:flex;flex-direction:column;gap:9px}#mond[hidden]{display:none}
+#mondweiter{display:flex;align-items:center;gap:12px;padding:10px 14px;border:0;border-radius:18px;text-align:left;color:#231a4a;background:linear-gradient(#f2eeff,#b9a8ff);box-shadow:0 5px 0 #5a48a8,inset 0 3px 0 #fff}#mondweiter span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#5a35c4;background:#fff}#mondweiter b{display:block;font-size:1.1rem}#mondweiter small{font-weight:normal}
+#mondliste{display:grid;gap:12px}.gebiet{position:relative;overflow:hidden;padding:12px 10px 14px;border-radius:22px;border:3px solid #ffffff40;box-shadow:0 8px 16px #0008;min-height:280px}.gebiet canvas{position:absolute;inset:0;width:100%;height:100%}.gebiet>:not(canvas){position:relative}.gebiet h2{margin:0;font-size:1.2rem;text-shadow:0 2px 4px #000}.gebiet p{margin:2px 0 0;font-size:.86rem;text-shadow:0 1px 3px #000}.gebiet.zu{filter:saturate(.3) brightness(.6)}
+.kraterweg{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 6px;margin-top:14px}.mk{position:relative;width:54px;height:54px;justify-self:center;min-height:0;padding:0;border:0;border-radius:50%;color:#3a3a52;background:radial-gradient(circle at 50% 62%,#6f6f88,#a9a9bd 62%,#dcdce8 66%);box-shadow:0 4px 8px #0008;translate:0 calc((var(--z)*var(--z) - 4*var(--z))*3px + 6px)}.mk b{font-size:1.1rem;color:#fff;text-shadow:0 1px 3px #000}.mk i{position:absolute;right:-7px;top:-8px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;font-size:.86rem;font-style:normal;background:#1c2350;box-shadow:0 0 0 2px #fff9}.mk small{position:absolute;left:-6px;right:-6px;bottom:-11px;color:#ffd84a;font-size:.84rem;text-shadow:0 1px 2px #000,0 0 3px #000}
+.mk.da{background:radial-gradient(circle at 40% 30%,#fff3b8,#ffc93a 60%,#e0921a)}.mk.frei{background:radial-gradient(circle at 40% 30%,#fff,#a98bff 60%,#6a45d4);box-shadow:0 0 0 4px #fff,0 0 22px #b9a0ff;animation:puls2 .8s ease-in-out infinite alternate}.mk.boss i{background:#d43a5a}.mk:disabled{opacity:.72}
+#regen.mondspiel{display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 0;color:#fff;background:#0a0d26}.mondspiel>canvas{position:absolute;inset:0;width:100%;height:100%}.mondspiel>:not(canvas){position:relative}#regen.mondspiel p{margin:0;font-size:1rem}
+.mkopf{display:flex;align-items:center;gap:8px}.mkopf>b{flex:1;min-width:0;text-align:center;font-size:.98rem;text-shadow:0 1px 3px #000}.mkopf button{width:auto;min-height:38px;padding:4px 12px;border:0;border-radius:99px;font-weight:bold;color:#fff;background:#ffffff2e;box-shadow:inset 0 0 0 1.500px #fff6}.mkopf button:disabled{opacity:.45}
+.mo2{display:flex;align-items:center;gap:8px;margin:8px 0;padding:4px 10px;border-radius:99px;background:#0a1c40c0}.mo2 span{position:relative;flex:1;height:14px;border-radius:9px;overflow:hidden;background:#0008}.mo2 span::before,.mo2 span::after{content:"";position:absolute;z-index:1;top:0;bottom:0;width:2px;background:#fff9;left:25%}.mo2 span::after{left:55%}.mo2 i{display:block;height:100%;border-radius:9px;background:linear-gradient(#bff4ff,#3fb8f0);transition:width .15s linear}.mo2::after{content:"★★★";color:#ffd84a;font-size:.86rem;min-width:2.6em}.mo2[data-s="2"]::after{content:"★★"}.mo2[data-s="1"]::after{content:"★"}.knapp .mo2 i{background:linear-gradient(#ff9a8a,#e03a3a)}.knapp .mo2{animation:pochen2 .6s infinite}
+.mfunk{padding:7px 12px 9px;border-radius:16px;text-align:center;background:#0c1638d9;box-shadow:inset 0 0 0 1.500px #7fd0ff88}.mfunk small{opacity:.8;font-size:.72rem}#regen .mfunk p{min-height:1.3em;font-weight:bold;line-height:1.3}.mfunk s{text-decoration:none;color:#5fb0e0;opacity:.7}
+.mwort{display:flex;justify-content:center;gap:4px;margin-top:5px}.mwort:empty{display:none}.mwort i{flex:0 1 32px;height:36px;display:grid;place-items:center;border-radius:9px;font-style:normal;font-weight:bold;font-size:clamp(.9rem,calc(86vw/var(--n,8)*.6),1.3rem);background:#ffffff1f;box-shadow:inset 0 0 0 1.500px #ffffff88}.mwort i.da{color:#231a4a;background:linear-gradient(#fff,#c9bcff);animation:pop .3s}
+.mfeld{flex:1;min-height:0;margin:6px 0 0}.mboden{flex:none;display:flex;align-items:flex-end;justify-content:space-between;height:112px;padding:0 20px calc(env(safe-area-inset-bottom,0px) + 8px);pointer-events:none}
+.mblase,.mmeteor,.mschleim{position:absolute;left:0;top:0;min-height:0;padding:0;border:0;border-radius:50%;font-weight:bold;color:#fff;touch-action:none;will-change:transform}.mblase{text-shadow:0 2px 3px #0009;background:radial-gradient(circle at 32% 26%,#ffffffe0 0 7%,#ffffff30 22%,#6f9dff66 70%,#c9a8ffb0);box-shadow:inset 0 0 0 2px #ffffffa0,0 0 14px #8fb8ff88}.mstern{background:radial-gradient(circle,#fff9d0,#ffcf4a 46%,#ff9a2a55 72%,#ff9a2a00);color:#4a2400;text-shadow:0 1px 0 #fff9;box-shadow:none}.mstern.an{background:radial-gradient(circle,#fff,#8cf0c0 50%,#3fd09055 74%,#0000);color:#0c4a30}
+.platzt{animation:platzen .25s forwards;pointer-events:none}@keyframes platzen{to{scale:1.7;opacity:0}}.mblase.nein{background:radial-gradient(circle,#ffb0a0,#d4483a);opacity:.8}.fort{opacity:0;transition:opacity .5s}.mlinie{position:absolute;height:4px;border-radius:4px;transform-origin:0 50%;background:linear-gradient(90deg,#8cf0c0,#fff);box-shadow:0 0 10px #8cf0c0}.mfeld.fertig .mstern.an{animation:puls2 .3s infinite alternate}.mfunke{position:absolute;font-style:normal;pointer-events:none}
+.mfeld.memo{display:grid;grid-template-columns:repeat(var(--s),1fr);gap:7px;align-content:center}.mkrater{min-height:0;aspect-ratio:1/.86;max-height:80px;padding:0;border:0;border-radius:50%;background:radial-gradient(ellipse at 50% 58%,#2c2a44,#5f5d78 58%,#d0d0de 64%,#8a8aa0);box-shadow:0 4px 8px #0007}.mkrater span{font-size:1.9rem;opacity:0;scale:.3;transition:.2s}.mkrater.auf span{opacity:1;scale:1}.mkrater.paar_{background:radial-gradient(ellipse at 50% 55%,#fff3b8,#ffcf4a 60%,#fff 66%)}
+.mfeld.fragen{display:grid;gap:9px;align-content:center}.mantwort{min-height:50px;border:0;border-radius:99px;font-weight:bold;font-size:1.02rem;color:#fff;background:linear-gradient(#7a6af0,#4a35b8);box-shadow:0 5px 0 #281a78,inset 0 2px 0 #fff6;animation:schweben 1.4s calc(var(--i)*-.4s) ease-in-out infinite alternate}.mantwort.ok{background:linear-gradient(#64d860,#279a3c)}.mantwort.no{background:linear-gradient(#e0645a,#a02c34)}
+.mmeteor{width:54px;height:54px;background:radial-gradient(circle at 35% 30%,#e0a878,#8a4a2c 65%,#4a2418);box-shadow:0 0 16px #ff8a3a,0 -12px 18px -4px #ffb04a}.mmeteor b{font-size:1.45rem;text-shadow:0 2px 3px #000}.mmeteor.luft{background:radial-gradient(circle at 32% 26%,#fff,#7fe0ff 50%,#2f9fe0);box-shadow:0 0 18px #7fe0ff}.mmeteor.luft b{font-size:1.1rem}
+.mboss{display:flex;align-items:center;gap:10px;margin-bottom:6px}.mboss .mbild{width:88px;height:88px;margin:-6px 0;animation:schweben 1.2s ease-in-out infinite alternate}.mboss>b{font-size:1.15rem;text-shadow:0 2px 4px #000}.mboss .blk{flex:1;height:14px;border-radius:9px;overflow:hidden;background:#0008;box-shadow:inset 0 0 0 1.500px #fff8}.mboss .blk i{display:block;height:100%;width:100%;background:linear-gradient(#ff9fc0,#e0325a);transition:width .3s}.mboss.au .malien{animation:wackel .3s;filter:brightness(1.6)}.mboss.wirft .mmaul{transform:scale(1.5);transform-origin:0 16px}.mboss.weg .mbild{transition:1s;transform:translateY(-240px) rotate(540deg) scale(.2)}.marm{animation:wiegen .9s calc(var(--i)*-.2s) ease-in-out infinite alternate}
+.mschleim{width:52px;height:52px;z-index:2;background:radial-gradient(circle at 34% 28%,#fff 0 8%,var(--f) 36%,#1a4a20);box-shadow:0 0 14px var(--f)}
+.mraum{position:relative}.mkatze{position:relative;width:84px;height:92px;animation:mhuepf 2.6s ease-in-out infinite alternate}.mkatze .kbild{width:84px;height:92px}.mhelm{position:absolute;left:3px;top:10px;width:76px;height:70px;border-radius:50%;background:radial-gradient(circle at 30% 24%,#ffffffb0 0 8%,#ffffff22 24%,#9fd8ff22 70%,#ffffff55);box-shadow:inset 0 0 0 3px #ffffffcc,0 0 10px #9fd8ff88}.mkatze.lang .mhelm{left:13px;top:12px;width:60px;height:60px}.mkatze.fett .mhelm{left:12px;top:22px;width:60px;height:50px}@keyframes mhuepf{to{transform:translateY(-16px) rotate(4deg)}}.mkatze.hopp .kbild{animation:freude2 .25s 2 alternate}
+.mrakete{width:76px;height:142px;margin-bottom:-6px;overflow:visible;filter:drop-shadow(0 5px 6px #0007)}.mflamme{opacity:0;transform-origin:40px 124px}.sieg .mflamme,.fliegt .mflamme{opacity:1;animation:mflamme .12s infinite alternate}@keyframes mflamme{to{transform:scaleY(1.5)}}.sieg .mraum{transition:transform .5s,opacity .2s .45s;transform:translateX(calc(100vw - 190px)) translateY(-50px) scale(.5);opacity:0}.sieg .mrakete{transition:transform 1.3s .55s cubic-bezier(.6,0,.9,.5);transform:translateY(-120vh)}.aus .mkatze{filter:grayscale(.5)}
+.mruf{position:absolute!important;left:50%;top:42%;transform:translate(-50%,-50%);padding:10px 20px;border-radius:99px;font-weight:bold;font-size:1.15rem;color:#3a1c00;background:linear-gradient(#fff6c8,#ffd45e);box-shadow:0 5px 14px #0009;animation:pop .4s;pointer-events:none;white-space:nowrap}
+.mende{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88%,360px);padding:18px 16px;border-radius:26px;text-align:center;background:linear-gradient(#5a3fc0,#2a1a78);box-shadow:0 14px 30px #000a,inset 0 0 0 3px #b9a0ff;animation:rein .4s}.mende h2{margin:0 0 8px}#regen .mende p{margin:7px 0}.msterne i{display:inline-block;font-style:normal;font-size:3rem;color:#0005;margin:0 3px}.msterne .da{color:#ffd23f;text-shadow:0 0 18px #ffb52e;animation:pop .5s calc(var(--i)*.18s) backwards}.mknoepfe{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:12px}.mknoepfe button{border:0;border-radius:16px;padding:13px 6px;font-weight:bold;color:#fff;background:#ffffff30}.mknoepfe .mweiter{color:#432100;background:linear-gradient(#ffc93d,#e58a10);box-shadow:0 5px 0 #8f5200,inset 0 2px 0 #fff9}.mneu svg{width:130px;height:130px;animation:wiegen 2s ease-in-out infinite}
+.reise{align-items:center;justify-content:flex-end}.mstart{display:flex;align-items:flex-end;margin-bottom:9vh;transition:transform 3s cubic-bezier(.6,0,.8,.6)}.mstart .mrakete{width:130px;height:240px}.fliegt .mstart{transform:translateY(-130vh)}.fliegt .mkatze{opacity:0}.da .mstart{transition:transform 1.6s;transform:none}.da .mkatze{opacity:1}#regen.mondspiel .mzahl{position:absolute;top:22%;left:0;right:0;text-align:center;font-size:clamp(2rem,9vw,4rem);text-shadow:0 4px 12px #000}.mskip{position:absolute!important;right:12px;bottom:14px;width:auto;padding:8px 14px;border:0;border-radius:99px;color:#fff;background:#0006;font-size:.84rem}.mrufbild .mrakete{height:150px}
+@media (max-height:700px){.mboden{height:88px}.mrakete{height:112px;width:60px}.mkatze,.mkatze .kbild{width:66px;height:74px}.mhelm{width:60px;height:56px;top:8px}.mkatze.lang .mhelm{left:10px;top:9px;width:48px;height:48px}.mkatze.fett .mhelm{left:9px;top:17px;width:48px;height:40px}.mboss .mbild{width:68px;height:68px}}
+@media (prefers-reduced-motion:reduce){.mantwort,.mkatze,.marm,.mboss .mbild,.mk.frei{animation:none}}
+/* Festfeuerwerk der Karte stört beim Buchstabensuchen */
+body:has(.mondspiel) #njfeuer{display:none}
+</style>
 </head>
 <body>
 <main>
@@ -6580,7 +6612,7 @@ function katze3(figur,hut,kind){
   const b=bau3();b.kugel(.34,a.brust||a.schn||"#ffffff",[0,.5,.2],[ft?1.35:.95,.95,.72],16);
   if(lg){b.kugel(.4,a.brust||"#fff",[0,.66,.18],[1.15,.75,.75],10);for(const q of[-1,1])b.kugel(.22,mix(h,d,.3),[q*.42,.52,-.34],[.7,1,1.2],8)}
   if(hut==="schal"){b.ring(.42,.13,"#e2483d",[0,.78,.12],[1.75,0,0]);b.kasten(.2,.5,.1,"#c9352b",[.24,.54,.5],[-.15,0,.12],.05)}
-  else{b.ring(.37,.06,BAND3[figur]||"#4f9fe8",[0,.76,.12],[1.8,0,0]);b.kugel(.1,"#ffd54a",[0,.63,.5],[1,1,1],8)}
+  else{b.ring(.37,.06,BAND3[figur]||ART[figur]?.band||"#4f9fe8",[0,.76,.12],[1.8,0,0]);b.kugel(.1,"#ffd54a",[0,.63,.5],[1,1,1],8)}
   innen.add(b.netz());
   const beine=[];for(const[x,z]of[[-.23,.2],[.23,.2],[-.26,-.42],[.26,-.42]]){const g=new T.Group,l=bau3(),dick=lg||ft?.18:.155;g.position.set(x*(ft?1.5:1),.33,z);l.add(new T.CapsuleGeometry(dick,.08,3,9),a.bein||mix(rh,rd,.25),[0,-.1,0]);l.kugel(dick*1.18,pf,[0,-.22,.05],[1,.66,1.25],10);g.add(l.netz());innen.add(g);beine.push(g)}
   const schwanz=new T.Group,s=bau3(),kurve=new T.CatmullRomCurve3([[0,0,0],[0,.04,-.26],[0,.34,-.42],[.05,.66,-.34],[.02,.86,-.44]].map(p=>new T.Vector3(...p)));
@@ -7116,7 +7148,7 @@ function gehe(i){
 function start(i,eigen){
   level=i;duell=!!eigen;
   if(eigen)wort=eigen;else neueRunde(woerter(i));
-  boss=!eigen&&i%3===2?1:0;bossStart(boss?(i-2)/3:null);halb=0;B.event=eventJetzt().szene;kleiden();const welt=eigen?Math.random()*WELT.length|0:Math.floor(i/6);neueWelt(welt,eigen?undefined:i);const kat=KATEGORIEN.find(c=>c[0]===S.thema);V.schmuck=!eigen&&S.thema&&kat?kat[5].split(" "):null;
+  boss=!eigen&&i%3===2?1:0;bossStart(boss?(i-2)/3:null);halb=0;B.event=eventJetzt().szene;kleiden();const welt=eigen?Math.random()*25|0:Math.floor(i/6);neueWelt(welt,eigen?undefined:i);const kat=KATEGORIEN.find(c=>c[0]===S.thema);V.schmuck=!eigen&&S.thema&&kat?kat[5].split(" "):null;
   letztes=wort;geraten=new Set();combo=0;jokerN={};sternMax=3;frisch="";$("combo").textContent="";$("raten").value="";$("spiel").classList.remove("loest");handicap=eigen?0:herzenWeg(i);fehler=handicap;ende=false;
   document.querySelectorAll("#tasten button").forEach(b=>{b.disabled=false;b.className=""});
   $("titel").textContent=duell?"Zu zweit":(boss?"Boss, Level ":"Level ")+(i+1);$("spiel").dataset.w=WELT[welt].wie??welt%10;
@@ -7162,11 +7194,11 @@ function bossWeiter(){
   boss=0;halb=1;wortGemerkt();funken("gut");neueRunde(woerter(level));ton([220,180,330],"sawtooth");
   bossWut();zeig();jokerStand();
 }
-const FIGUREN=[["","🧡 Mimi",0],["pablo","🩶 Pablo",1200,"Britisch Kurzhaar, grau"],["carlo","🧡 Carlo",1200,"Britisch Kurzhaar, creme-rot"],["milow","🖤 Milow",1200,"Britisch Kurzhaar, dunkelgrau"],["luna","❤️ Luna",{g:8},"Langhaar, rot"],["mia","🤍 Mia",{g:8},"Langhaar, weiß-rot"],["strolch","🤎 Strolch",1000,"Straßenkatze, braun getigert"],["lucy","🖤 Lucy",{g:6},"Kleine Glückskatze, schwarz-braun"],["schanz","💙 Schanz",{g:10},"Kartäuser, XXL"],["grau","🩶 Nebel",400],["schwarz","🖤 Onyx",500],["weiss","🤍 Flocke",600],["tiger","🐯 Tiger",700],["blau","💙 Saphir",900],["rosa","🩷 Zuckerwatte",900],["gold","💛 Goldie",{g:12}],["monty","🩶 Monty",1200,"Silber getigert, herrlich verpeilt"],["stella","🌌 Stella",1,"Sternenkatze","🔥 Tag 30 der Login-Serie"]];
+const FIGUREN=[["","🧡 Mimi",0],["pablo","🩶 Pablo",1200,"Britisch Kurzhaar, grau"],["carlo","🧡 Carlo",1200,"Britisch Kurzhaar, creme-rot"],["milow","🖤 Milow",1200,"Britisch Kurzhaar, dunkelgrau"],["luna","❤️ Luna",{g:8},"Langhaar, rot"],["mia","🤍 Mia",{g:8},"Langhaar, weiß-rot"],["strolch","🤎 Strolch",1000,"Straßenkatze, braun getigert"],["lucy","🖤 Lucy",{g:6},"Kleine Glückskatze, schwarz-braun"],["schanz","💙 Schanz",{g:10},"Kartäuser, XXL"],["grau","🩶 Nebel",400],["schwarz","🖤 Onyx",500],["weiss","🤍 Flocke",600],["tiger","🐯 Tiger",700],["blau","💙 Saphir",900],["rosa","🩷 Zuckerwatte",900],["gold","💛 Goldie",{g:12}],["monty","🩶 Monty",1200,"Silber getigert, herrlich verpeilt"],["stella","🌌 Stella",1,"Sternenkatze","🔥 Tag 30 der Login-Serie"],["cosmo","🚀 Cosmo",1,"Astronautenkatze","🌙 Boss im Meer der Ruhe"],["krater","🌑 Krater",1,"Dicke Mondkatze","🌙 Boss im Kristallfeld"],["nova","💫 Nova",1,"Sternenstaubkatze","🌙 Boss in der Silberwüste"],["aurora","🌠 Aurora",1,"Langhaar, Polarlicht","🌙 Boss am Eispol"],["orion","🪐 Orion",1,"Nachthimmelkatze","🌙 Boss im Mondpalast"]];
 /* Fell: [hell, dunkel] und Besonderheiten je Katze */
 const FELL={"":["#ffd08a","#e8821e"],grau:["#d5dae2","#7d8696"],schwarz:["#6a6472","#26222c"],weiss:["#ffffff","#d8d2c8"],rosa:["#ffd3e6","#ee78ac"],tiger:["#ffc46b","#d9741a"],blau:["#b9dcff","#3f7fd8"],gold:["#fff0a8","#e0a21a"],stella:["#7f6be0","#241c66"],
-  pablo:["#aeb2be","#787d8c"],carlo:["#f9d3a8","#dc9c60"],milow:["#7f8794","#3d434e"],luna:["#f6c988","#cf8a42"],mia:["#ee9d5a","#b45a24"],schanz:["#a3b2c6","#5d6c85"],monty:["#d6d9dd","#8b9097"],strolch:["#c79a6b","#7d5230"],lucy:["#5a4e58","#241d26"]};
-const ART={monty:{streifen:2,strich:"#33373e",auge:"#b9c545",schn:"#f3f3f2",brust:"#fbfaf7",pfote:"#d9dce0",bein:"#c9cdd2",nase:"#c4604c",nrand:"#1d1210",ohrgross:1,hoch:1,gestaunt:1,zunge:1,quer:1},stella:{sterne:1,glanz:1,auge:"#7ff0ff",schn:"#c9bcff",schwanz:"#4a3aa8",spitze:"#ffe27a",pfote:"#c9bcff",nase:"#ff9fe0",brust:"#a99bf2"},schanz:{bkh:1,fett:1,auge:"#f08a24",schn:"#c3cedc"},strolch:{streifen:2,auge:"#a8c94a",schn:"#f3e2c8",kerbe:1},lucy:{flecken:"#9a5a2c",fleck2:"#c07a40",schwanz:"#2e2730",spitze:"#9a5a2c",pfote:"#5a4a4c",schn:"#c08a5c",nase:"#6a3a3c",auge:"#d9a83c",klein:.88},pablo:{bkh:1,auge:"#8cc6f2",schn:"#b9bcc6",ohrf:"#6d7080",schwanz:"#747887",spitze:"#666a79",pfote:"#8b8f9d",nase:"#5b5d6b",rumpf:["#e2d8d0","#a29a9b"],brust:"#f7f0e8",gestaunt:1},carlo:{bkh:1,auge:"#c98930",schn:"#fdeedd",streifen:1,strich:"#c07a3c",pfote:"#fdeedd",nase:"#c9807a",brust:"#fdeedd",lid:1},milow:{bkh:1,auge:"#4a9cf0",schn:"#9aa2af"},luna:{lang:1,auge:"#d6952c",schn:"#fdebcd",streifen:1,strich:"#a5581a",brust:"#fbe3b8",pfote:"#f6d6a4",nase:"#ee8f98"},mia:{lang:1,auge:"#bf7f2e",gross:1,schn:"#ffffff",blesse:1,streifen:1,strich:"#94441a",brust:"#ffffff",pfote:"#ffffff",bein:"#f4ece4",spitze:"#ffe6cc",nase:"#f08494"},tiger:{streifen:2},"":{streifen:1},blau:{auge:"#4f86e0"},gold:{auge:"#d08a1a",glanz:1}};
+  pablo:["#aeb2be","#787d8c"],carlo:["#f9d3a8","#dc9c60"],milow:["#7f8794","#3d434e"],luna:["#f6c988","#cf8a42"],mia:["#ee9d5a","#b45a24"],schanz:["#a3b2c6","#5d6c85"],monty:["#d6d9dd","#8b9097"],strolch:["#c79a6b","#7d5230"],lucy:["#5a4e58","#241d26"],cosmo:["#d3ddf2","#6577a8"],krater:["#bdb9c8","#6f6a82"],nova:["#ffa6d4","#8d45c4"],aurora:["#a8f0d8","#3f90b8"],orion:["#454b80","#151936"]};
+const ART={cosmo:{bkh:1,auge:"#4fc8ff",schn:"#ffffff",brust:"#ffffff",pfote:"#ffffff",spitze:"#ffffff",streifen:1,strich:"#4a5a8c",band:"#ff8a3a",nase:"#ff8fa5"},krater:{bkh:1,fett:1,flecken:"#8d879e",fleck2:"#dad7e4",auge:"#ffce4a",schn:"#e8e5f0",band:"#7a5fe0",schwanz:"#9a95aa"},nova:{sterne:1,glanz:1,auge:"#ffd24a",schn:"#ffe6f5",brust:"#ffe6f5",pfote:"#ffe6f5",spitze:"#ffd24a",schwanz:"#b565e2",band:"#ffd24a"},aurora:{lang:1,glanz:1,auge:"#a67cff",schn:"#f4fffc",brust:"#e6fff7",pfote:"#f4fffc",spitze:"#d9b8ff",nase:"#ff9fc0",band:"#a67cff"},orion:{sterne:1,glanz:1,ohrgross:1,auge:"#ffcb45",schn:"#9aa1d4",streifen:1,strich:"#7f88d8",spitze:"#ffe27a",pfote:"#9aa1d4",brust:"#6f77b4",nase:"#ff9fb8",band:"#ffcb45"},monty:{streifen:2,strich:"#33373e",auge:"#b9c545",schn:"#f3f3f2",brust:"#fbfaf7",pfote:"#d9dce0",bein:"#c9cdd2",nase:"#c4604c",nrand:"#1d1210",ohrgross:1,hoch:1,gestaunt:1,zunge:1,quer:1},stella:{sterne:1,glanz:1,auge:"#7ff0ff",schn:"#c9bcff",schwanz:"#4a3aa8",spitze:"#ffe27a",pfote:"#c9bcff",nase:"#ff9fe0",brust:"#a99bf2"},schanz:{bkh:1,fett:1,auge:"#f08a24",schn:"#c3cedc"},strolch:{streifen:2,auge:"#a8c94a",schn:"#f3e2c8",kerbe:1},lucy:{flecken:"#9a5a2c",fleck2:"#c07a40",schwanz:"#2e2730",spitze:"#9a5a2c",pfote:"#5a4a4c",schn:"#c08a5c",nase:"#6a3a3c",auge:"#d9a83c",klein:.88},pablo:{bkh:1,auge:"#8cc6f2",schn:"#b9bcc6",ohrf:"#6d7080",schwanz:"#747887",spitze:"#666a79",pfote:"#8b8f9d",nase:"#5b5d6b",rumpf:["#e2d8d0","#a29a9b"],brust:"#f7f0e8",gestaunt:1},carlo:{bkh:1,auge:"#c98930",schn:"#fdeedd",streifen:1,strich:"#c07a3c",pfote:"#fdeedd",nase:"#c9807a",brust:"#fdeedd",lid:1},milow:{bkh:1,auge:"#4a9cf0",schn:"#9aa2af"},luna:{lang:1,auge:"#d6952c",schn:"#fdebcd",streifen:1,strich:"#a5581a",brust:"#fbe3b8",pfote:"#f6d6a4",nase:"#ee8f98"},mia:{lang:1,auge:"#bf7f2e",gross:1,schn:"#ffffff",blesse:1,streifen:1,strich:"#94441a",brust:"#ffffff",pfote:"#ffffff",bein:"#f4ece4",spitze:"#ffe6cc",nase:"#f08494"},tiger:{streifen:2},"":{streifen:1},blau:{auge:"#4f86e0"},gold:{auge:"#d08a1a",glanz:1}};
 const IRISFARBE={"":"#6fbf6a",grau:"#6db7d8",schwarz:"#f2c53d",weiss:"#6fb3f0",rosa:"#b07ae0",blau:"#3f6fd8",gold:"#d08a1a",tiger:"#7fbf4f"};
 kittenEinsetzen();
 /* Zeichnet eine Katze. id = Name des Farbverlaufs, ganz = mit allen Gesichtern fürs Spiel */
@@ -8272,13 +8304,18 @@ const FAEHIG={
   rosa:["🍬","Naschkatze","Das Tagesrätsel bringt zwei Leben"],
   gold:["👑","Goldnase","Neue Bosse bringen zwei Goldpfoten"],
   monty:["🌀","Verpeilter Finder","Findet öfter Sammelbilder"],
-  stella:["🌌","Sternenstaub","10 % mehr EP für alles"]
+  stella:["🌌","Sternenstaub","10 % mehr EP für alles"],
+  cosmo:["🫧","Tiefer Atem","Auf dem Mond hält die Luft länger"],
+  krater:["🪨","Schwerkraft","Auf dem Mond schwebt alles langsamer"],
+  nova:["🌟","Supernova","Der erste Fehler im Mondlevel kostet nichts"],
+  aurora:["🌈","Polarlicht","+8 EP für jeden Sieg, auf Erde und Mond"],
+  orion:["🏹","Sternenjäger","+8 💎 für jeden neuen Mondstern"]
 };
 /* Kater und Kätzinnen */
-const KATER=["pablo","carlo","milow","strolch","schanz","monty","grau","schwarz","tiger","blau"];
+const KATER=["pablo","carlo","milow","strolch","schanz","monty","grau","schwarz","tiger","blau","cosmo","krater","orion"];
 const istKater=k=>kittenVon(k)?kittenVon(k).g==="m":KATER.includes(k),zeichen=k=>istKater(k)?'<i class="kater" aria-label="Kater">♂</i>':'<i class="kaetzin" aria-label="Kätzin">♀</i>';
 /* Seltenheit, passend zum Preis */
-const RANG=[["Gewöhnlich","gew"],["Selten","selten"],["Episch","episch"],["Legendär","legende"]],SELTEN={blau:1,rosa:1,strolch:1,pablo:2,carlo:2,milow:2,monty:2,lucy:2,luna:3,mia:3,schanz:3,gold:3,stella:3};
+const RANG=[["Gewöhnlich","gew"],["Selten","selten"],["Episch","episch"],["Legendär","legende"]],SELTEN={blau:1,rosa:1,strolch:1,pablo:2,carlo:2,milow:2,monty:2,lucy:2,luna:3,mia:3,schanz:3,gold:3,stella:3,cosmo:1,krater:2,nova:2,aurora:3,orion:3};
 const rangNr=k=>kittenVon(k)?kittenVon(k).r:SELTEN[k]||0,rangVon=k=>RANG[rangNr(k)],rangHtml=k=>`<span class="rang ${rangVon(k)[1]}">${rangVon(k)[0]}</span>`;
 /* Laune und Katzenlevel: S.pflege[katze] = {l: Laune 0 bis 100, t: Zeitpunkt, ep: Katzenpunkte, z: {art: zuletzt}}
    Nur die gewählte Katze wird mit der Zeit unzufriedener, alle anderen ruhen sich aus. Unter 30 macht die Fähigkeit Pause,
@@ -8308,10 +8345,16 @@ const stark=n=>Math.round(n*(1+(katzenStand().level-1)*.06)*(kittenVon(S.figur)?
 const katzenName=()=>FIGUREN.find(f=>f[0]===(S.figur||""))[1].split(" ")[1];
 const faehigHtml=k=>kittenVon(k)?kittenVon(k).f.map(x=>faehigHtml(x)).join("<br>")+(kittenStufe(k)?"":"<br><i>Wirkt, sobald es größer ist</i>"):FAEHIG[k]?`<b>${FAEHIG[k][0]} ${FAEHIG[k][1]}</b>${FAEHIG[k][2]}`:"";
 const lebenVoll=()=>(kann("schanz")?6:5)-(pflegeDaten().l<=0?1:0),lebenDauer=()=>(kann("luna")?15-Math.floor(katzenStand().level/3):20)*6e4,blitzZiel=()=>kann("strolch")?2:3;
+/* Was die Katze nach einem Sieg dazugibt, auf Erde und Mond gleich. Liefert Diamanten */
+function katzenLohn(boss,neueSterne){
+  let g=0;if(kann(""))g+=stark(2);if(kann("mia")&&boss)g+=stark(25);if(kann("weiss"))g+=stark(4)*neueSterne;
+  if(kann("carlo")&&Math.random()<.25){const w=Math.random();if(w<.5){const n=stark(ganzzahl(10,30));S.gems+=n;meldung("🤪 "+katzenName()+" dreht durch: +"+n+" 💎")}else if(w<.8||!lebenDazu(1,katzenName()+" hat eins stibitzt")){meldung("🤪 "+katzenName()+" dreht durch: +30 EP");epDazu(30)}}
+  return g;
+}
+const katzenEp=()=>(kann("grau")?stark(5):0)+(kann("aurora")?stark(8):0)+(kann("schwarz")&&(new Date().getHours()+6)%24<12?stark(12):0)+(katzenStand().froh?5:0)+katzenStand().level-1;
 const fertigKatze=fertig;fertig=function(sieg){
   const weg=!duell&&!modus,alt=weg?S.sterne[level]||0:0,bosse=(S.bosse||[]).length;fertigKatze(sieg);if(!weg||!sieg)return;
-  katzenPunkte(10);let g=0;if(kann(""))g=stark(2);if(kann("mia")&&level%3===2)g=stark(25);if(kann("weiss"))g=stark(4)*Math.max(0,S.sterne[level]-alt);
-  if(kann("carlo")&&Math.random()<.25){const w=Math.random();if(w<.5){const n=stark(ganzzahl(10,30));S.gems+=n;meldung("🤪 "+katzenName()+" dreht durch: +"+n+" 💎")}else if(w<.8||!lebenDazu(1,katzenName()+" hat eins stibitzt")){meldung("🤪 "+katzenName()+" dreht durch: +30 EP");epDazu(30)}}
+  katzenPunkte(10);const g=katzenLohn(level%3===2,Math.max(0,S.sterne[level]-alt));
   if(kann("gold")&&S.bosse.length>bosse)goldDazu(1,katzenName()+" hat eine feine Nase");
   if(g){S.gems+=g;if($("info").textContent.length<60)$("info").textContent+=` ${katzenName()}: +${g} 💎`}
   sichern();zeigGems();
@@ -8357,7 +8400,7 @@ let epZeit=0;
 const fertigEp=fertig;fertig=function(sieg){
   const weg=!duell&&!modus,alt=weg?S.sterne[level]||0:0,tagNeu=modus==="tag"&&S.tag!==heute();fertigEp(sieg);epZeit=performance.now();
   if(!sieg||modus==="online"||duell&&!modus||modus==="vs")return;
-  let n;if(weg){const neu=S.sterne[level];n=(alt?15:30+Math.min(20,level/6|0))+Math.max(0,neu-alt)*10+(level%3===2?alt?10:25:0)+(kann("grau")?stark(5):0)+(kann("schwarz")&&(new Date().getHours()+6)%24<12?stark(12):0)+(katzenStand().froh?5:0)+katzenStand().level-1}else n=modus==="tag"?tagNeu?40:5:modus==="zeit"?20:12;
+  let n;if(weg){const neu=S.sterne[level];n=(alt?15:30+Math.min(20,level/6|0))+Math.max(0,neu-alt)*10+(level%3===2?alt?10:25:0)+katzenEp()}else n=modus==="tag"?tagNeu?40:5:modus==="zeit"?20:12;
   epDazu(n);const i=$("info");if(i.textContent.length<62)i.textContent+=" +"+n+" EP";
 };
 /* Erfolge und Bonusspiele, egal woher sie kommen */
@@ -8379,7 +8422,7 @@ function lebenStand(){
   return l.n;
 }
 const lebenRest=()=>{lebenStand();const s=Math.max(0,Math.ceil((lebenDauer()-(Date.now()-S.leben.seit))/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
-function lebenWeg(){if(!lebenAktiv())return;const n=lebenStand();if(!n)return;if(kann("pablo")&&level%3===2){meldung("😼 Pablos böser Blick: Der Boss lässt dir dein Leben");return}S.leben.n=n-1;sichern();leisteZeigen()}
+function lebenWeg(boss=level%3===2){if(!lebenAktiv())return;const n=lebenStand();if(!n)return;if(kann("pablo")&&boss){meldung("😼 Pablos böser Blick: Der Boss lässt dir dein Leben");return}S.leben.n=n-1;sichern();leisteZeigen()}
 /* Gutschreiben, auch fürs Dorf. Liefert, wie viele Leben wirklich dazukamen */
 function lebenDazu(n=1,grund=""){
   if(!lebenAktiv())return 0;const alt=lebenStand(),neu=klemm(alt+Math.round(n),alt,LEBENMAX),d=neu-alt;if(!d)return 0;
@@ -8495,7 +8538,7 @@ leisteZeigen();zeigeKarte();
 /* Meldungen stapeln sich nicht mehr über dem Rätsel: höchstens zwei zugleich, und während eines Levels warten sie */
 const meldungSofort=meldung,meldeSchlange=[];
 meldung=function(t){if(!meldeSchlange.includes(t))meldeSchlange.push(t);if(meldeSchlange.length>8)meldeSchlange.shift();meldungPumpe()};
-function meldungPumpe(){while(meldeSchlange.length&&meldungen.childElementCount<2&&($("spiel").hidden||ende))meldungSofort(meldeSchlange.shift())}
+function meldungPumpe(){while(meldeSchlange.length&&meldungen.childElementCount<2&&!document.querySelector(".mondspiel.laeuft")&&($("spiel").hidden||ende))meldungSofort(meldeSchlange.shift())}
 setInterval(meldungPumpe,400);
 </script>
 <script>
@@ -8725,9 +8768,269 @@ setInterval(()=>{
 ERF.push(["familie","Kleine Familie","Begrüße dein erstes Kitten."],["grossgezogen","Groß geworden","Ziehe ein Kitten groß."],["kittenleg","Seltener Schatz","Bekomme ein legendäres Kitten."]);
 HILFE.familie=["🧺","Neu: Deine Katzenfamilie",[["💞","Such eine Kätzin und einen Kater mit guter Laune und Katzenlevel 2 aus. Sie bauen ein Nest."],["🎲","Das Kitten kommt nach beiden. Fell, Seltenheit und Fähigkeiten sind jedes Mal eine Überraschung."],["🐾","Pflege das Kitten und spiel mit ihm, dann wird es groß. Im Steckbrief stehen seine Eltern."]]];
 </script>
+<script>
+/* ---- Wörter und Fragen für den Mond ---- WORT:Hinweis, Frage|richtig|falsch|falsch|falsch */
+const MONDWORTE=`MOND:Kreist um die Erde;STERN:Leuchtet nachts am Himmel;ROVER:Fahrzeug auf fremden Planeten;KRATER:Loch nach einem Einschlag;RAKETE:Fliegt mit viel Feuer ins All;HELM:Schützt den Kopf im Weltall;ANTENNE:Empfängt Funksignale;GALAXIE:Viele Milliarden Sterne zusammen;KOMET:Hat einen leuchtenden Schweif;ORBIT:Umlaufbahn um einen Planeten;SATURN:Planet mit großen Ringen;JUPITER:Der größte Planet bei uns;MARS:Der rote Planet;VENUS:Heißer Nachbar der Erde;MERKUR:Ganz nah an der Sonne;NEPTUN:Blauer Planet ganz weit draußen;URANUS:Planet, der auf der Seite liegt;PLANET:Kreist um eine Sonne;SONNE:Unser nächster Stern;ERDE:Unser blauer Heimatplanet;ASTRONAUT:Arbeitet im Weltall;SATELLIT:Kreist um die Erde und funkt;TELESKOP:Damit sieht man ferne Sterne;METEORIT:Stein, der aus dem All gefallen ist;SCHWERKRAFT:Zieht alles nach unten;SAUERSTOFF:Brauchen wir zum Atmen;RAUMANZUG:Kleidung für draußen im All;RAUMSCHIFF:Damit reist man zu Sternen;COUNTDOWN:Zehn, neun, acht, sieben;STERNBILD:Großer Wagen oder Orion;MILCHSTRASSE:Unsere Heimatgalaxie;MONDSTAUB:Feines graues Pulver da oben;VOLLMOND:Rund und hell am Himmel;HALBMOND:Nur eine Seite leuchtet;NEUMOND:Dann sieht man ihn gar nicht;FINSTERNIS:Wenn der Mond die Sonne verdeckt;LANDUNG:Ende eines Fluges;START:Der Anfang einer Reise;TREIBSTOFF:Füllt den Tank der Rakete;KAPSEL:Kleine Kabine für die Rückkehr;FUNKGERÄT:Damit spricht man mit der Erde;FLAGGE:Weht auf dem Mond nicht von selbst;FUSSABDRUCK:Bleibt im Mondstaub sehr lange;KRISTALL:Funkelnder Stein mit Ecken;ROBOTER:Maschine, die arbeiten kann;LASER:Ganz gebündeltes Licht;NEBEL:Wolke aus Gas und Staub;STERNSCHNUPPE:Da darf man sich etwas wünschen;POLARLICHT:Grünes Leuchten am Nordhimmel;SONNENSYSTEM:Sonne mit allen Planeten;WELTRAUM:Unendlich weit und dunkel;KOSMOS:Anderes Wort für Weltall;ALIEN:Wesen von einem anderen Stern;UFO:Fliegende Untertasse;KUPPEL:Rundes Dach der Mondbasis;LUFTSCHLEUSE:Tür zwischen innen und draußen;SOLARZELLE:Macht Strom aus Licht;TRIEBWERK:Gibt der Rakete Schub;STEUERUNG:Damit lenkt man ein Schiff;KOMPASS:Zeigt auf der Erde nach Norden;MANNSCHAFT:Alle an Bord zusammen;KAPITÄN:Hat an Bord das Sagen;ABENTEUER:Spannendes Erlebnis;TAUSENDFÜSSLER:Hat sehr viele Beine;STAUBWOLKE:Entsteht beim Landen;ECHO:Schall, der zurückkommt;SCHWEBEN:Ohne Gewicht in der Luft sein;PURZELBAUM:Im All geht er ganz leicht;DUNKELHEIT:Ohne jedes Licht;LICHTJAHR:Sehr große Entfernung im All;STERNWARTE:Dort stehen große Fernrohre;FERNROHR:Holt Weites ganz nah heran;ZEITREISE:Ausflug in gestern oder morgen;HYPERRAUM:Abkürzung in Zukunftsfilmen;MONDKALB:Sagenwesen und Schimpfwort;MONDFINSTERNIS:Die Erde wirft ihren Schatten`.split(";").map(x=>x.split(":")).filter(x=>x[1]&&/^[A-ZÄÖÜ]{3,12}$/.test(x[0]));
+const MONDFRAGEN=`Wer betrat 1969 als erster Mensch den Mond?|Neil Armstrong|Juri Gagarin|Alexander Gerst|Buzz Lightyear
+Wie lange braucht der Mond etwa um die Erde?|Einen Monat|Einen Tag|Eine Woche|Ein Jahr
+Welcher Planet hat die auffälligsten Ringe?|Saturn|Mars|Venus|Merkur
+Welcher Planet heißt der rote Planet?|Mars|Venus|Jupiter|Neptun
+Welcher Planet ist der Sonne am nächsten?|Merkur|Venus|Erde|Mars
+Welcher Planet ist der größte bei uns?|Jupiter|Saturn|Erde|Uranus
+Was ist die Sonne?|Ein Stern|Ein Planet|Ein Mond|Ein Komet
+Warum leuchtet der Mond?|Die Sonne strahlt ihn an|Er brennt|Er hat Lampen|Er glüht von innen
+Wie nennt man die Löcher auf dem Mond?|Krater|Kanäle|Brunnen|Gruben
+Wie viele Planeten hat unser Sonnensystem?|Acht|Sieben|Neun|Zehn
+Was hat ein Komet?|Einen Schweif|Ringe|Flügel|Einen Motor
+Wie heißt unsere Galaxie?|Milchstraße|Andromeda|Orion|Kosmos
+Wer flog 1961 als erster Mensch ins All?|Juri Gagarin|Neil Armstrong|Sigmund Jähn|Albert Einstein
+Was fehlt auf dem Mond zum Atmen?|Luft|Sand|Licht|Steine
+Was ist auf dem Mond anders als hier?|Man ist viel leichter|Man ist schwerer|Es regnet oft|Es ist immer warm
+Wie heißt die Raumstation über der Erde?|ISS|NASA|ESA|UFO
+Welches Tier war 1957 als erstes in der Umlaufbahn?|Hündin Laika|Kater Felix|Affe Albert|Maus Mini
+Wie heißt unser Nachbarplanet neben Mars?|Venus|Saturn|Neptun|Uranus
+Was sieht man bei Neumond?|Den Mond fast gar nicht|Den ganzen Mond|Einen halben Mond|Zwei Monde
+Wie lange braucht Sonnenlicht bis zur Erde?|Etwa 8 Minuten|Etwa 8 Sekunden|Etwa 8 Stunden|Etwa 8 Tage
+Womit misst man große Entfernungen im All?|Lichtjahre|Seemeilen|Kilogramm|Knoten
+Welcher Planet ist am weitesten von der Sonne weg?|Neptun|Uranus|Saturn|Jupiter
+Wie nennt man Astronauten aus Russland?|Kosmonauten|Aeronauten|Piloten|Matrosen
+Was ist eine Sternschnuppe?|Ein verglühendes Steinchen|Ein fallender Stern|Ein Flugzeug|Ein kleiner Mond
+Wie heißt die Landefähre der ersten Mondlandung?|Eagle|Falcon|Tiger|Mimi
+Welcher Planet ist der heißeste?|Venus|Merkur|Mars|Jupiter
+Was verursacht Ebbe und Flut vor allem?|Der Mond|Der Wind|Die Wolken|Die Fische
+Wie viele Monde hat die Erde?|Einen|Zwei|Keinen|Vier
+Wie nennt man eine Gruppe von Sternen als Figur?|Sternbild|Sternsuppe|Sternwarte|Sternstunde
+Wer entdeckte mit dem Fernrohr Monde am Jupiter?|Galileo Galilei|Isaac Newton|Marie Curie|Kolumbus
+Was passiert bei einer Sonnenfinsternis?|Der Mond verdeckt die Sonne|Die Sonne geht aus|Die Erde steht still|Die Sterne fallen
+Wie fühlen sich Astronauten in der Raumstation?|Schwerelos|Bleischwer|Eiskalt|Klatschnass
+Welcher Stern zeigt nach Norden?|Polarstern|Abendstern|Morgenstern|Hundestern
+Was ist der Abendstern in Wirklichkeit?|Die Venus|Der Mars|Ein Satellit|Der Mond
+Wie schwer wärst du auf dem Mond?|Ein Sechstel so schwer|Doppelt so schwer|Gleich schwer|Zehnmal so schwer
+Welcher Planet liegt quasi auf der Seite?|Uranus|Erde|Mars|Merkur
+Woraus besteht ein Komet vor allem?|Eis und Staub|Käse|Gold|Holz
+Wie heißt die Galaxie in unserer Nachbarschaft?|Andromeda|Kassiopeia|Pegasus|Milchstraße
+Was hören Astronauten draußen im All?|Nichts, es ist still|Lautes Rauschen|Musik|Donner
+Wie heißt ein Ort zum Beobachten der Sterne?|Sternwarte|Sternhalle|Leuchtturm|Sternmarkt`.split("\n").map(z=>z.split("|"));
+</script>
+<script>
+/* ---- Der Mond ---- Eigene Spielwelt ab 80 geschafften Erdleveln, mit eigenem Fortschritt.
+   S.mond = {s: [Sterne je Level], b: [besiegte Mondbosse], da: gelandet}. 150 Level in 10 Gebieten zu je 15.
+   Statt Herzen gibt es Sauerstoff: Er sinkt langsam, Richtiges füllt ihn etwas auf, Fehler kosten viel.
+   Nichts davon geht in Rangliste, Erdkarte oder S.sterne. Leben, EP, Diamanten und Katzen gelten überall.
+   Weitere Planeten können genauso als eigene Datei mit eigenem Feld dazukommen. */
+const MONDAB=80,MONDMAX=150,JEGEBIET=15;
+if(!S.mond||typeof S.mond!=="object"||!Array.isArray(S.mond.s))S.mond={s:[],b:[],da:false};
+S.mond.s=S.mond.s.slice(0,MONDMAX).map(n=>klemm(n|0,0,3));if(!Array.isArray(S.mond.b))S.mond.b=[];
+const mondOffen=()=>S.sterne.length>=MONDAB||S.mond.da;
+const GEBIETE=[
+ {n:"Meer der Ruhe",h:["#0a0d26","#2a3468"],b:["#c9c9d6","#7c7c92"],w:"fähre",z:"🚩"},
+ {n:"Kratertal",h:["#140a2a","#4a2f6a"],b:["#a899bd","#5c4d78"],w:"krater",z:"🕳️"},
+ {n:"Kristallfeld",h:["#04182e","#14607a"],b:["#8fc2cf","#3a6a82"],w:"kristall",z:"💎"},
+ {n:"Mondbasis",h:["#0c1230","#34508a"],b:["#b9bccb","#6a6f88"],w:"basis",z:"📡"},
+ {n:"Silberwüste",h:["#201428","#7a4a5a"],b:["#dccfc4","#9a8478"],w:"rover",z:"🚙"},
+ {n:"Schattenseite",h:["#03030c","#1c1440"],b:["#4c4a78","#23204a"],w:"pilze",z:"🍄"},
+ {n:"Eispol",h:["#041c30","#2a7a8a"],b:["#e4f6ff","#8ab8d6"],w:"eis",z:"🧊"},
+ {n:"Alienstadt",h:["#16052c","#6a1f7a"],b:["#7a5aa0","#3a2460"],w:"stadt",z:"🛸"},
+ {n:"Sternenwerft",h:["#1a0f1c","#8a4a30"],b:["#a89a98","#5e5054"],w:"werft",z:"🚀"},
+ {n:"Mondpalast",h:["#1a1040","#8a5a9a"],b:["#f0dca8","#b08a50"],w:"palast",z:"👑"}];
+/* Mondbosse: Name, Beiname, Farbe, Augen, Arme, Form, Katze, die danach einzieht */
+const MONDBOSSE=[["Blubb","der Schleimling","#7fe06a",1,4,0,"cosmo"],["Grummsel","der Kratergeist","#b98cff",3,6,1],["Zackzack","das Kristallmonster","#5fe0f0",2,4,2,"krater"],["Piepmax","der verrückte Roboter","#b8c4d8",1,2,3],["Staubi","der Sandwurm","#e8b070",2,0,4,"nova"],["Funzel","das Laternenwesen","#ffd24a",1,6,1],["Frosto","der Eiskrake","#a8e4ff",2,8,0,"aurora"],["Zwoink","der Alienkönig","#ff7ad0",3,4,1],["Schraubo","der Schrottriese","#d98a5a",2,4,3],["Mampf","der Mondfresser","#8a7aff",5,8,0,"orion"]];
+const mondArt=i=>{const j=i%JEGEBIET,g=Math.floor(i/JEGEBIET);return j===14?"boss":j===4||j===9?"meteor":["schwebe","bild","memo","quiz"][(j+(j>4)*-1+(j>9)*-1+g+8)%4]};
+const MONDARTEN={schwebe:["🫧","Schwebewort"],bild:["✨","Sternbild"],memo:["🕳️","Kratermemo"],quiz:["🛰️","Funkquiz"],meteor:["☄️","Meteorschauer"],boss:["👾","Mondboss"]};
+const RUHE_=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* ---- Landschaft ---- einmal gemalt, danach nur noch kopiert */
+function mondMalen(c,nr,w,h,hor=.72){
+  const G=GEBIETE[nr],q=Math.min(2,devicePixelRatio||1);c.width=w*q;c.height=h*q;const g=c.getContext("2d");g.scale(q,q);let sam=97+nr*31;const z=()=>(sam=(sam*16807)%2147483647)/2147483647;
+  const v=g.createLinearGradient(0,0,0,h*hor);v.addColorStop(0,G.h[0]);v.addColorStop(1,G.h[1]);g.fillStyle=v;g.fillRect(0,0,w,h);
+  for(let i=0;i<w*h/2600;i++){const r=.4+z()*1.3;g.globalAlpha=.35+z()*.65;g.fillStyle=["#fff","#cfe0ff","#ffe9c0"][z()*3|0];g.beginPath();g.arc(z()*w,z()*h*hor,r,0,7);g.fill()}g.globalAlpha=1;
+  const nb=(x,y,r,f)=>{const n=g.createRadialGradient(x,y,0,x,y,r);n.addColorStop(0,f);n.addColorStop(1,"#0000");g.fillStyle=n;g.fillRect(x-r,y-r,2*r,2*r)};nb(w*.2,h*.3,w*.6,G.h[1]+"88");nb(w*.85,h*.5,w*.5,mix(G.h[1],"#ff8fd0",.3)+"55");
+  /* Erde am Himmel */
+  const er=Math.min(w,h)*.085,ex=w*.83,ey=h*.2;nb(ex,ey,er*2.4,"#6fb8ff66");g.save();g.beginPath();g.arc(ex,ey,er,0,7);g.clip();g.fillStyle="#2f7fd8";g.fillRect(ex-er,ey-er,2*er,2*er);g.fillStyle="#58b85a";for(const[a,b,r,s]of[[-.4,-.3,.45,.3],[.35,.1,.4,.5],[-.2,.55,.35,.22],[.5,-.6,.3,.2]]){g.beginPath();g.ellipse(ex+a*er,ey+b*er,r*er,s*er,.5,0,7);g.fill()}g.strokeStyle="#ffffffcc";g.lineWidth=er*.13;for(const[a,b]of[[-.5,0],[.1,-.45],[.1,.4]]){g.beginPath();g.moveTo(ex+(a-.35)*er,ey+b*er);g.quadraticCurveTo(ex+a*er,ey+(b-.16)*er,ex+(a+.5)*er,ey+b*er);g.stroke()}const s=g.createRadialGradient(ex-er*.4,ey-er*.4,er*.2,ex,ey,er*1.1);s.addColorStop(0,"#0000");s.addColorStop(1,"#020820cc");g.fillStyle=s;g.fillRect(ex-er,ey-er,2*er,2*er);g.restore();
+  const H=h*hor,huegel=(y,a,f,p)=>{g.fillStyle=f;g.beginPath();g.moveTo(0,h);for(let x=0;x<w+6;x+=6)g.lineTo(x,y+Math.sin(x/w*6.3*p+nr)*a+Math.sin(x/w*17+nr*2)*a*.3);g.lineTo(w,h);g.fill()};
+  huegel(H-h*.05,h*.022,mix(G.b[1],G.h[1],.55),1);
+  const u=Math.min(w,h*.62)/360,kugel=(x,y,r,f,rand)=>{const k=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);k.addColorStop(0,mix(f,"#ffffff",.5));k.addColorStop(.6,f);k.addColorStop(1,rand||mix(f,"#0a0620",.45));g.fillStyle=k;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+  const viel=(f,...p)=>{g.fillStyle=f;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();g.fill()};
+  const turm_=(x,y,b,ho,f,licht)=>{g.fillStyle=f;g.fillRect(x-b/2,y-ho,b,ho);g.fillStyle="#0003";g.fillRect(x,y-ho,b/2,ho);if(licht)for(let a=y-ho+6*u;a<y-6*u;a+=9*u)for(let c=x-b/2+4*u;c<x+b/2-4*u;c+=8*u)if(z()<.7){g.fillStyle=licht;g.fillRect(c,a,4*u,5*u)}};
+  const krat=(x,y,r)=>{g.fillStyle=mix(G.b[1],"#0a0620",.35);g.beginPath();g.ellipse(x,y,r,r*.3,0,0,7);g.fill();g.fillStyle=mix(G.b[1],"#0a0620",.1);g.beginPath();g.ellipse(x,y+r*.07,r*.86,r*.21,0,0,7);g.fill();g.strokeStyle=mix(G.b[0],"#ffffff",.45);g.lineWidth=Math.max(1,r*.07);g.beginPath();g.ellipse(x,y,r,r*.3,0,.15,3);g.stroke()};
+  const X=w*.27,Y=H+2*u;
+  ({
+    "fähre"(){viel("#8a8f9c",X-34*u,Y,X-20*u,Y-26*u,X+20*u,Y-26*u,X+34*u,Y,X+29*u,Y,X+15*u,Y-20*u,X-15*u,Y-20*u,X-29*u,Y);viel("#e0b23f",X-22*u,Y-20*u,X+22*u,Y-20*u,X+18*u,Y-38*u,X-18*u,Y-38*u);viel("#d8dce6",X-15*u,Y-38*u,X+15*u,Y-38*u,X+11*u,Y-62*u,X-11*u,Y-62*u);viel("#33415e",X-7*u,Y-46*u,X-1*u,Y-46*u,X-2*u,Y-55*u,X-7*u,Y-55*u);g.strokeStyle="#e8ecf5";g.lineWidth=2*u;g.beginPath();g.moveTo(X+62*u,Y);g.lineTo(X+62*u,Y-46*u);g.stroke();viel("#ff6f91",X+62*u,Y-46*u,X+90*u,Y-46*u,X+90*u,Y-28*u,X+62*u,Y-28*u);g.font=12*u+"px sans-serif";g.fillText("🐾",X+68*u,Y-32*u)},
+    krater(){for(const[a,r]of[[.2,58],[.62,40],[.9,30]]){const x=w*a;g.fillStyle=mix(G.b[0],"#3a2a5a",.25);g.beginPath();g.ellipse(x,Y+4*u,r*1.25*u,r*.5*u,0,3.14,6.29);g.fill();g.fillStyle="#1c1230";g.beginPath();g.ellipse(x,Y-r*.36*u,r*.8*u,r*.16*u,0,0,7);g.fill();nb(x,Y-r*.36*u,r*.9*u,"#c48cff66")}},
+    kristall(){for(const[a,ho,f]of[[.1,60,"#5fe0f0"],[.17,96,"#9ff0ff"],[.24,70,"#4fb8e8"],[.33,44,"#b8a0ff"],[.6,52,"#9ff0ff"],[.66,34,"#b8a0ff"],[.93,66,"#5fe0f0"]]){const x=w*a,k=ho*u;nb(x,Y-k*.5,k*.8,f+"55");viel(f,x-k*.17,Y,x-k*.2,Y-k*.7,x,Y-k,x+k*.2,Y-k*.7,x+k*.17,Y);viel("#ffffff66",x-k*.17,Y,x-k*.2,Y-k*.7,x,Y-k,x-k*.03,Y);viel("#0a204044",x+k*.05,Y,x+k*.06,Y-k*.66,x+k*.2,Y-k*.7,x+k*.17,Y)}},
+    basis(){for(const[a,r]of[[.14,44],[.38,30],[.62,24]]){const x=w*a;g.fillStyle="#8fa0c4";g.fillRect(x-r*1.1*u,Y-7*u,r*2.2*u,9*u);g.fillStyle="#bfe4ff";g.beginPath();g.arc(x,Y-6*u,r*u,3.14,6.29);g.fill();nb(x,Y-12*u,r*u,"#ffe9a088");g.strokeStyle="#ffffffaa";g.lineWidth=1.6*u;for(const k of[.35,.7]){g.beginPath();g.ellipse(x,Y-6*u,r*k*u,r*u,0,3.14,6.29);g.stroke()}g.fillStyle="#4fa85a";g.beginPath();g.arc(x-r*.3*u,Y-10*u,r*.22*u,0,7);g.arc(x+r*.25*u,Y-9*u,r*.18*u,0,7);g.fill()}const x=w*.8;g.strokeStyle="#c8d0e4";g.lineWidth=3*u;g.beginPath();g.moveTo(x,Y);g.lineTo(x,Y-44*u);g.stroke();g.fillStyle="#e8ecf5";g.beginPath();g.ellipse(x-4*u,Y-50*u,20*u,11*u,-.6,0,7);g.fill();kugel(x-12*u,Y-60*u,3.5*u,"#ff5f6f")},
+    rover(){g.fillStyle=mix(G.b[0],"#ffffff",.15);g.beginPath();g.moveTo(w*.45,Y+8*u);g.quadraticCurveTo(w*.7,Y-50*u,w,Y-4*u);g.lineTo(w,Y+8*u);g.fill();viel("#e8ecf5",X-34*u,Y-16*u,X+34*u,Y-16*u,X+28*u,Y-28*u,X-28*u,Y-28*u);viel("#2f5a9a",X-36*u,Y-34*u,X+14*u,Y-34*u,X+18*u,Y-29*u,X-32*u,Y-29*u);g.strokeStyle="#c8d0e4";g.lineWidth=3*u;g.beginPath();g.moveTo(X+20*u,Y-28*u);g.lineTo(X+20*u,Y-50*u);g.stroke();viel("#d8dce6",X+12*u,Y-60*u,X+30*u,Y-60*u,X+30*u,Y-49*u,X+12*u,Y-49*u);kugel(X+24*u,Y-54*u,4*u,"#5fd0ff");for(const k of[-26,0,26]){kugel(X+k*u,Y-8*u,9*u,"#4a4a5a");kugel(X+k*u,Y-8*u,4*u,"#c8d0e4")}},
+    pilze(){for(const[a,ho,f]of[[.1,74,"#7a5fff"],[.22,104,"#3fe0c0"],[.34,60,"#ff6fd0"],[.66,50,"#3fe0c0"],[.92,84,"#7a5fff"]]){const x=w*a,k=ho*u;g.fillStyle="#b9b4e0";g.fillRect(x-k*.06,Y-k*.8,k*.12,k*.8);nb(x,Y-k*.85,k*.7,f+"77");g.fillStyle=f;g.beginPath();g.ellipse(x,Y-k*.75,k*.4,k*.32,0,3.14,6.29);g.fill();g.fillStyle="#ffffffcc";for(const[b,c,r]of[[-.2,-.85,.05],[.05,-.97,.06],[.22,-.82,.045]]){g.beginPath();g.arc(x+b*k,Y+c*k,r*k,0,7);g.fill()}}},
+    eis(){for(let i=0;i<5;i++){const n=g.createLinearGradient(0,h*.12,0,h*.5);n.addColorStop(0,"#0000");n.addColorStop(.5,["#4fffc0","#7fd0ff","#b08cff"][i%3]+"44");n.addColorStop(1,"#0000");g.fillStyle=n;g.beginPath();g.moveTo(w*(i*.22-.1),h*.5);g.quadraticCurveTo(w*(i*.22),h*.28,w*(i*.22+.02),h*.1);g.lineTo(w*(i*.22+.34),h*.13);g.quadraticCurveTo(w*(i*.22+.28),h*.3,w*(i*.22+.3),h*.5);g.fill()}for(const[a,ho]of[[.06,70],[.16,110],[.27,80],[.38,46],[.62,40],[.88,90],[.97,60]]){const x=w*a,k=ho*u;viel("#bfe8ff",x-k*.24,Y+3*u,x-k*.04,Y-k,x+k*.24,Y+3*u);viel("#ffffffb0",x-k*.24,Y+3*u,x-k*.04,Y-k,x,Y+3*u)}},
+    stadt(){for(const[a,b,ho,f]of[[.06,30,90,"#3a2070"],[.17,24,130,"#4a2a8a"],[.28,34,78,"#351c66"],[.38,18,104,"#4a2a8a"],[.64,26,70,"#351c66"],[.95,32,110,"#3a2070"]]){const x=w*a;turm_(x,Y+3*u,b*u,ho*u,f,["#5fffe0","#ff7ad0","#ffe27a"][z()*3|0]);kugel(x,Y-ho*u,b*.5*u,"#ff7ad0");}for(const[a,b]of[[.3,.34],[.6,.42]]){const x=w*a,y=h*b;g.fillStyle="#c8d0e4";g.beginPath();g.ellipse(x,y,20*u,6*u,0,0,7);g.fill();g.fillStyle="#9ff0ffcc";g.beginPath();g.ellipse(x,y-3*u,10*u,9*u,0,3.14,6.29);g.fill();nb(x,y+8*u,22*u,"#7fffc066")}},
+    werft(){for(const[a,ho,f]of[[.12,108,"#e8ecf5"],[.34,80,"#ffb84a"],[.9,94,"#7fd0ff"]]){const x=w*a,k=ho*u;g.fillStyle="#6a5a58";g.fillRect(x+k*.2,Y-k*1.05,k*.07,k*1.05);for(let i=0;i<5;i++)g.fillRect(x+k*.08,Y-k*(.15+i*.2),k*.16,k*.03);viel("#d8483a",x-k*.24,Y,x-k*.12,Y-k*.35,x+k*.12,Y-k*.35,x+k*.24,Y);g.fillStyle=f;g.beginPath();g.moveTo(x-k*.13,Y-k*.06);g.lineTo(x-k*.13,Y-k*.6);g.quadraticCurveTo(x-k*.1,Y-k*.88,x,Y-k);g.quadraticCurveTo(x+k*.1,Y-k*.88,x+k*.13,Y-k*.6);g.lineTo(x+k*.13,Y-k*.06);g.fill();kugel(x,Y-k*.6,k*.07,"#4fa0e8")}},
+    palast(){for(const[a,b,ho]of[[.07,20,80],[.17,30,112],[.28,22,92],[.37,16,64]]){const x=w*a;turm_(x,Y+3*u,b*u,ho*u,"#f3dca0","#ffb84a");kugel(x,Y-ho*u,b*.62*u,"#c07ae0");viel("#ffe27a",x-2*u,Y-(ho+b*.55)*u,x,Y-(ho+b*.55+14)*u,x+2*u,Y-(ho+b*.55)*u)}nb(w*.2,Y-60*u,110*u,"#ffe9a055");kugel(w*.93,Y-10*u,18*u,"#ffe27a")}
+  })[G.w]();
+  const bo=g.createLinearGradient(0,H-h*.02,0,h);bo.addColorStop(0,G.b[0]);bo.addColorStop(1,G.b[1]);huegel(H+3*u,h*.008,bo,.7);
+  for(let i=0;i<9;i++){const y=H+(h-H)*(.14+z()*.8);krat(z()*w,y,(8+z()*26)*u*(1+(y-H)/(h-H)*.6))}for(let i=0;i<16;i++){const x=z()*w,y=H+(h-H)*(.1+z()*.85),r=(1.5+z()*3.5)*u;g.fillStyle="#0003";g.beginPath();g.ellipse(x+r*.4,y+r*.5,r*1.2,r*.5,0,0,7);g.fill();kugel(x,y,r,G.b[0])}
+}
+/* ---- Figuren ---- */
+const raketeBild=(t=0)=>`<svg class="mrakete" viewBox="0 0 80 150" aria-hidden="true"><defs><linearGradient id="mrk" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e9f5"/><stop offset="1" stop-color="#9aa6c4"/></linearGradient></defs><g class="mflamme"><path d="M28 124Q40 168 52 124Z" fill="#ff8a3a"/><path d="M33 124Q40 150 47 124Z" fill="#ffe27a"/></g><path d="M20 92L4 126Q14 122 24 124ZM60 92L76 126Q66 122 56 124Z" fill="#e0486a"/><path d="M40 4Q64 34 61 84Q60 108 54 124H26Q20 108 19 84Q16 34 40 4Z" fill="url(#mrk)"/><path d="M40 4Q53 20 58 42H22Q27 20 40 4Z" fill="#e0486a"/><rect x="32" y="74" width="16" height="42" rx="8" fill="#25305a"/><rect class="mtank" x="34" y="${114-38*t}" width="12" height="${38*t}" rx="6" fill="#6fe08a"/><circle cx="40" cy="57" r="11" fill="#25305a"/><circle cx="40" cy="57" r="8" fill="#8fdcff"/><path d="M35 53q3-4 7-3" stroke="#fff" stroke-width="2" fill="none"/></svg>`;
+function alienBild(n){const[,,f,au,arme,form]=MONDBOSSE[n],d=mix(f,"#1a0a30",.4),h=mix(f,"#ffffff",.45);let s=`<svg class="malien" viewBox="-70 -70 140 140" aria-hidden="true"><defs><radialGradient id="mal${n}" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="${h}"/><stop offset=".5" stop-color="${f}"/><stop offset="1" stop-color="${d}"/></radialGradient></defs>`;
+  s+=`<g fill="none" stroke="${d}" stroke-width="9" stroke-linecap="round">`;for(let i=0;i<arme;i++){const a=(i-(arme-1)/2)/Math.max(1,arme-1),x=a*64;s+=`<path class="marm" style="--i:${i}" d="M${x*.6} 22Q${x*1.25} ${36+i%2*8} ${x*.95} ${58-Math.abs(a)*14}"/>`}s+="</g>";
+  s+=[`<path d="M-46 24Q-52 -46 0 -48Q52 -46 46 24Q34 38 22 26Q10 40 0 28Q-10 40 -22 26Q-34 38 -46 24Z" fill="url(#mal${n})"/>`,`<path d="M-34 32Q-60 -6 -38 -34Q0 -64 38 -34Q60 -6 34 32Q0 46 -34 32Z" fill="url(#mal${n})"/><path d="M-22 -42Q-34 -60 -28 -66M22 -42Q34 -60 28 -66" stroke="${d}" stroke-width="5" fill="none"/><circle cx="-28" cy="-64" r="6" fill="#ffe27a"/><circle cx="28" cy="-64" r="6" fill="#ffe27a"/>`,`<path d="M0 -58L40 -26L48 18L16 38H-16L-48 18L-40 -26Z" fill="url(#mal${n})"/><path d="M0 -58L10 -20L40 -26M10 -20L-14 0L-40 -26M-14 0L-48 18M10 -20L48 18" stroke="#fff8" stroke-width="2" fill="none"/>`,`<rect x="-42" y="-42" width="84" height="74" rx="16" fill="url(#mal${n})"/><path d="M0 -42V-58" stroke="${d}" stroke-width="5"/><circle cy="-61" r="7" fill="#ff5f6f"/><path d="M-34 22h.1M34 22h.1M-34 -32h.1M34 -32h.1" stroke="#0005" stroke-width="7" stroke-linecap="round"/>`,`<path d="M-30 44Q-44 20 -30 4Q-50 -22 -24 -40Q0 -56 24 -40Q50 -22 30 4Q44 20 30 44Z" fill="url(#mal${n})"/><path d="M-32 6Q0 18 32 6M-34 28Q0 40 34 28" stroke="${d}" stroke-width="4" fill="none"/>`][form];
+  const aug=au===5?[[-26,-14,8],[-10,-24,9],[10,-24,9],[26,-14,8],[0,-5,10]]:au===3?[[-20,-12,11],[0,-25,11],[20,-12,11]]:au===2?[[-17,-14,14],[17,-14,14]]:[[0,-14,21]];
+  s+=aug.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle class="mpup" cx="${x}" cy="${y+r*.15}" r="${r*.55}" fill="#1a1030"/><circle cx="${x-r*.2}" cy="${y-r*.15}" r="${r*.2}" fill="#fff"/>`).join("")+`<path class="mmaul" d="M-20 12Q0 30 20 12Q0 18 -20 12Z" fill="#5a1038"/><path d="M-10 15l4 6 4-5M6 16l4 5 3-6" fill="#fff"/>`;return s+"</svg>"}
+const astroKatze=()=>{const d=document.createElement("div");d.className="mkatze";d.append(katzenBild(S.figur||"",""));d.insertAdjacentHTML("beforeend",'<i class="mhelm"></i>');const a=ART[S.figur||""];if(a?.lang)d.classList.add("lang");if(a?.fett)d.classList.add("fett");return d};
+
+/* ---- Mondkarte ---- */
+const mondSeite=document.createElement("section");mondSeite.id="mond";mondSeite.hidden=true;$("karte").after(mondSeite);
+const ansichtMond=ansicht;ansicht=function(v){ansichtMond(v);mondSeite.hidden=v!=="mond";if(v==="karte"&&mondSeite.contains(leiste2))$("rahmen").before(leiste2);if(v==="mond")document.querySelector('#leiste [data-v="karte"]').setAttribute("aria-current","page")};
+const mondSterne=()=>S.mond.s.reduce((a,b)=>a+b,0);
+function planeten(an){const d=document.createElement("div");d.className="planeten";for(const[v,t,f]of[["karte","🌍 Erde",()=>zeigeKarte()],["mond","🌙 Mond",()=>mondKarte()]]){const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-current",v===an?"page":"false");b.onclick=()=>{if(v===an)return;ton([660,880]);f()};d.append(b)}return d}
+const erdPlaneten=planeten("karte");$("startzeile").before(erdPlaneten);
+const karteMond=karte;karte=function(){
+  karteMond();erdPlaneten.hidden=!mondOffen();
+  /* Wegweiser zur Rakete bei Level 80 */
+  if(MONDAB<=KARTE){const[x,y]=pos(MONDAB-1),s=x>200?-1:1,g=el("g",{class:"mondweg",role:"button",tabindex:0,"aria-label":"Rakete zum Mond"},$("map"));el("text",{x:x+s*56,y:y-14,class:"mondrakete"},g,"🚀");el("text",{x:x+s*56,y:y+4,class:"mondtext"},g,mondOffen()?"Zum Mond!":"ab Level 80");g.onclick=()=>mondOffen()?mondKarte():meldung("🚀 Schaffe Level 80, dann startet die Rakete zum Mond")}
+};
+function mondKarte(){
+  clearTimeout(timer);ende=true;if(!S.mond.da){mondReise();return}
+  ansicht("mond");zeigGems();mondSeite.textContent="";mondSeite.append(planeten("mond"));const n=S.mond.s.length,w=document.createElement("button");w.id="mondweiter";const a=mondArt(Math.min(n,MONDMAX-1));
+  w.innerHTML=n<MONDMAX?`<span>▶</span><div><b>Mondlevel ${n+1} ${MONDARTEN[a][0]}</b><small>${MONDARTEN[a][1]} · ⭐ ${mondSterne()}</small></div>`:`<span>👑</span><div><b>Alles geschafft!</b><small>⭐ ${mondSterne()} von ${MONDMAX*3}</small></div>`;w.onclick=()=>{if(n<MONDMAX){ton([660]);mondStart(n)}};mondSeite.append(w,leiste2);leisteZeigen();
+  const liste=document.createElement("div");liste.id="mondliste";mondSeite.append(liste);const gz=Math.min(GEBIETE.length-1,Math.floor(n/JEGEBIET));
+  /* erst das aktuelle Gebiet, dann das nächste als Vorschau, dann die früheren */
+  for(const g of[gz,gz+1,...Array.from({length:gz},(_,x)=>gz-1-x)].filter(g=>g<GEBIETE.length)){const G=GEBIETE[g],zu=g*JEGEBIET>n,k=document.createElement("div"),c=document.createElement("canvas"),b=MONDBOSSE[g],katze=b[6]&&FIGUREN.find(f=>f[0]===b[6]);k.className="gebiet"+(zu?" zu":"");k.append(c);k.insertAdjacentHTML("beforeend",`<h2>${G.z} ${G.n}</h2><p>${zu?"Besiege vorher "+MONDBOSSE[g-1][0]:`⭐ ${S.mond.s.slice(g*JEGEBIET,(g+1)*JEGEBIET).reduce((x,y)=>x+y,0)} von ${JEGEBIET*3}`}${katze?` · ${S.kauf?.includes(katze[1])?"✔":"🎁"} ${nameVon(b[6])}`:""}</p>`);
+    const r=document.createElement("div");r.className="kraterweg";for(let j=0;j<JEGEBIET;j++){const i=g*JEGEBIET+j,st=S.mond.s[i],frei=i<=n,x=document.createElement("button"),art_=mondArt(i);x.className="mk"+(st?" da":frei?" frei":"")+(art_==="boss"?" boss":"");x.disabled=!frei;x.style.setProperty("--z",Math.floor(j/5)%2?4-j%5:j%5);x.style.gridArea=`${3-Math.floor(j/5)}/${1+(Math.floor(j/5)%2?4-j%5:j%5)}`;x.setAttribute("aria-label","Mondlevel "+(i+1)+", "+MONDARTEN[art_][1]);x.innerHTML=`<i>${MONDARTEN[art_][0]}</i><b>${frei?i+1:"🔒"}</b><small>${st?"★".repeat(st):""}</small>`;x.onclick=()=>{ton([660]);mondStart(i)};r.append(x)}
+    k.append(r);liste.append(k);requestAnimationFrame(()=>{if(c.isConnected&&k.clientWidth)mondMalen(c,g,k.clientWidth,k.clientHeight,.5)})}
+  scrollTo(0,0);if(!besetzt())neuesErklaeren(["mond"]);
+}
+/* ---- Die erste Reise ---- */
+function mondReise(){
+  if($("regen"))return;
+  const o=document.createElement("div");o.id="regen";o.className="mondspiel reise";const c=document.createElement("canvas");o.append(c);o.insertAdjacentHTML("beforeend",`<div class="mstart">${raketeBild(1)}</div><p class="mzahl">3</p><button class="mskip">Überspringen</button>`);document.body.append(o);mondMalen(c,0,o.clientWidth,o.clientHeight,.8);o.querySelector(".mstart").append(astroKatze());
+  let t=[],fertig_=false;const schluss=()=>{if(fertig_)return;fertig_=true;t.forEach(clearTimeout);S.mond.da=true;sichern();o.remove();mondKarte();konfetti()},z=o.querySelector(".mzahl");o.querySelector(".mskip").onclick=schluss;
+  ["3","2","1","Start!"].forEach((x,i)=>t.push(setTimeout(()=>{z.textContent=x;ton([i<3?440:880],"square");if(i===3)o.classList.add("fliegt")},i*800)));t.push(setTimeout(()=>{z.textContent="Willkommen auf dem Mond!";o.classList.add("da")},4300),setTimeout(schluss,6300));
+}
+
+/* ---- Ein Mondlevel ---- */
+let MS=null;
+const mondKind=()=>S.stufe==="kinder";
+function mondWort(M,von,bis){
+  const g=M.g,pool=Math.random()<.55?MONDWORTE.filter(x=>x[0].length>=von&&x[0].length<=bis):PAKETE.slice(mondKind()?0:Math.min(8,2+g),mondKind()?3:Math.min(25,9+g*2)).flat().filter(x=>x.length>=von&&x.length<=bis&&H[x]).map(x=>[x,H[x]]);
+  const l=pool.length>8?pool:MONDWORTE;return ziehen(l,"mwort",x=>x[0],40);
+}
+function mondStart(i){
+  if(MS)return;if(lebenAktiv()&&!lebenStand()){lebenFenster();return}
+  clearTimeout(timer);const g=Math.floor(i/JEGEBIET),a=mondArt(i),o=document.createElement("div");o.id="regen";o.className="mondspiel laeuft a-"+a;
+  o.innerHTML=`<canvas></canvas><div class="mkopf"><button class="mraus" aria-label="Aufhören">✕</button><b>${MONDARTEN[a][0]} ${i+1} · ${MONDARTEN[a][1]}</b><span class="mjoker"><button class="mluft" aria-label="Luftflasche">🫧 <small></small></button></span></div><div class="mo2"><b>O₂</b><span><i></i></span></div><div class="mfunk"><small>📻 Funkspruch</small><p></p><div class="mwort"></div></div><div class="mfeld"></div><div class="mboden"><div class="mraum"></div>${raketeBild(0)}</div>`;
+  document.body.append(o);const q=x=>o.querySelector(x),c=q("canvas");mondMalen(c,g,o.clientWidth,o.clientHeight,.84);q(".mraum").append(astroKatze());
+  const M=MS={i,g,a,o,q,o2:100,fehler:0,dinge:[],fort:0,pause:true,ende:false,luft:0,schutz:kann("nova"),t:0,spaet:[]};
+  M.zehr=({bild:.8,memo:.9,quiz:.85,meteor:1.25,boss:.58}[a]||.88)*(1.05+g*.05)*(mondKind()?.5:S.stufe==="profi"?1.15:1)*(kann("cosmo")?.83:1);M.tempo=(15+g*4.2)*(mondKind()?.6:1)*(kann("krater")?.65:1);
+  q(".mraus").onclick=()=>mondPause();q(".mluft").onclick=()=>{const p=mondLuftPreis();if(M.ende||S.gems<p)return;S.gems-=p;M.luft++;M.o2=Math.min(100,M.o2+30);sichern();ton([523,784]);mondO2()};
+  mondO2();MONDSPIEL[a](M);const los=()=>{M.pause=false;M.alt=performance.now();requestAnimationFrame(mondTick)};
+  const neu=["mondluft","mond_"+a].filter(x=>HILFE[x]&&!S.erklaert.includes(x));neu.length?neuesErklaeren(neu,los):los();
+}
+const mondLuftPreis=()=>20*2**MS.luft;
+function mondO2(){const M=MS;if(!M)return;const i=M.q(".mo2 i");i.style.width=klemm(M.o2,0,100)+"%";M.o.classList.toggle("knapp",M.o2<25);M.q(".mo2").dataset.s=M.o2>=55?3:M.o2>=25?2:1;const p=mondLuftPreis();M.q(".mluft small").textContent="💎 "+p;M.q(".mluft").disabled=S.gems<p||M.o2>95}
+function mondTick(jetzt){
+  const M=MS;if(!M||M.ende||!M.o.isConnected)return;requestAnimationFrame(mondTick);const dt=Math.min(.05,(jetzt-M.alt)/1000);M.alt=jetzt;if(M.pause||document.hidden||document.querySelector("#rad"))return;
+  M.t+=dt;M.o2-=M.zehr*dt;mondSchweben(M,dt);M.tick?.(dt);if(M.ende)return;if(M.o2<=0){mondAus(false);return}
+  if((M.takt=(M.takt||0)+dt)>.15){M.takt=0;mondO2()}
+}
+const spaeter=(M,ms,f)=>setTimeout(()=>{if(MS===M&&!M.ende)f()},ms);
+/* Buchstaben treiben in der Schwerelosigkeit, prallen ab und weichen einander aus */
+function mondSchweben(M,dt){
+  const W=M.fw,H_=M.fh;for(const d of M.dinge){if(d.fest)continue;d.x+=d.vx*dt;d.y+=d.vy*dt;if(d.x<d.r){d.x=d.r;d.vx=Math.abs(d.vx)}if(d.x>W-d.r){d.x=W-d.r;d.vx=-Math.abs(d.vx)}if(d.y<d.r){d.y=d.r;d.vy=Math.abs(d.vy)}if(d.y>H_-d.r){d.y=H_-d.r;d.vy=-Math.abs(d.vy)}}
+  for(let a=0;a<M.dinge.length;a++)for(let b=a+1;b<M.dinge.length;b++){const p=M.dinge[a],q=M.dinge[b];if(p.fest||q.fest)continue;const x=q.x-p.x,y=q.y-p.y,w=Math.hypot(x,y)||1,s=p.r+q.r;if(w<s){const k=(s-w)/2/w;p.x-=x*k;p.y-=y*k;q.x+=x*k;q.y+=y*k;[p.vx,q.vx]=[q.vx,p.vx];[p.vy,q.vy]=[q.vy,p.vy]}}
+  for(const d of M.dinge)d.e.style.transform=`translate(${(d.x-d.r).toFixed(1)}px,${(d.y-d.r).toFixed(1)}px)`;
+}
+function mondMessen(M){const f=M.q(".mfeld");M.fw=f.clientWidth;M.fh=f.clientHeight;return f}
+function mondBlasen(M,zeichen,tun,klasse="mblase"){
+  const f=mondMessen(M);M.dinge.forEach(d=>d.e.remove());M.dinge=[];const n=zeichen.length,r=klemm(Math.sqrt(M.fw*M.fh/n/3.14)*.66,20,31),sp=Math.max(1,Math.floor(M.fw/(r*2.25))),ze=Math.ceil(n/sp);
+  mischen(zeichen).forEach((z,i)=>{const e=document.createElement("button");e.className=klasse;e.textContent=z;e.dataset.z=z;e.style.width=e.style.height=2*r+"px";e.style.fontSize=r*.95+"px";const a=Math.random()*6.283,v=M.tempo*(.7+Math.random()*.6),d={e,z,r,x:(i%sp+.5)*M.fw/sp,y:(Math.floor(i/sp)+.5)*M.fh/ze,vx:Math.cos(a)*v,vy:Math.sin(a)*v};e.onpointerdown=ev=>{ev.preventDefault();if(!M.ende&&!M.pause)tun(d)};e.onclick=ev=>{if(ev.detail===0&&!M.ende&&!M.pause)tun(d)};f.append(e);M.dinge.push(d)});mondSchweben(M,0);
+}
+/* Der Hinweis kommt als Funkspruch Zeichen für Zeichen an */
+function mondFunk(M,text,sofort){const p=M.q(".mfunk p"),nr=M.funknr=(M.funknr||0)+1;if(sofort||RUHE_()){p.textContent=text;return}let n=0;p.innerHTML="<span></span><s></s>";const z=()=>{if(MS!==M||M.funknr!==nr)return;if(!M.pause)n++;p.firstChild.textContent=text.slice(0,n);p.lastChild.textContent=text.slice(n).replace(/\S/g,()=>"▒░▓"[Math.random()*3|0]);if(n<text.length)setTimeout(z,mondKind()?45:90+M.g*14)};z()}
+function mondFort(M,w){M.fort=w;const t=klemm(w,0,1),r=M.q(".mtank");r.setAttribute("y",114-38*t);r.setAttribute("height",38*t)}
+function mondGut(M,o2=5,x,y){M.o2=Math.min(100,M.o2+o2);ton([660,990]);M.q(".mkatze").classList.remove("hopp");void M.o.offsetWidth;M.q(".mkatze").classList.add("hopp");mondFunken(M,x,y,"✨")}
+function mondSchlecht(M,o2=13,x,y){if(M.schutz){M.schutz=false;ton([880,440]);meldungMond(M,"🌟 Supernova schützt dich");return}M.fehler++;M.o2-=mondKind()?o2*.6:o2;ton([180,120],"sawtooth");M.o.classList.remove("ruck");void M.o.offsetWidth;M.o.classList.add("ruck");mondFunken(M,x,y,"💨");mondO2();if(M.o2<=0)mondAus(false)}
+function mondFunken(M,x,y,z){if(x===undefined||RUHE_())return;const f=M.q(".mfeld");for(let i=0;i<5;i++){const e=document.createElement("i");e.className="mfunke";e.textContent=z;const a=i*1.257+Math.random();e.style.cssText=`left:${x}px;top:${y}px`;f.append(e);e.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*44}px),calc(-50% + ${Math.sin(a)*44}px)) scale(.4)`,opacity:0}],{duration:520}).onfinish=()=>e.remove()}}
+function meldungMond(M,t){const e=document.createElement("div");e.className="mruf";e.textContent=t;M.o.append(e);setTimeout(()=>e.remove(),1700)}
+const mondFelder=(M,w,da)=>{M.q(".mwort").innerHTML=[...w].map((c,i)=>`<i class="${da(c,i)?"da":""}">${da(c,i)?c:""}</i>`).join("");M.q(".mwort").style.setProperty("--n",w.length)};
+const falscheBuchst=(w,n)=>mischen([..."ENISRATDHULCGMOBWFKZPV"].filter(c=>!w.includes(c))).slice(0,n);
+/* Ein Schwebewort: alle Buchstaben finden, Reihenfolge egal */
+function schwebeWort(M,danach,bis=12){
+  const[w,hin]=mondWort(M,mondKind()?3:4+(M.g>>2),mondKind()?6:Math.min(bis,7+(M.g>>1))),da=new Set;M.wort=w;mondFunk(M,hin);mondFelder(M,w,c=>da.has(c));
+  const arten=[...new Set(w)],n=mondKind()?4:Math.min(10,5+(M.g>>1));
+  mondBlasen(M,[...arten,...falscheBuchst(w,Math.min(n,17-arten.length))],d=>{
+    if(w.includes(d.z)){da.add(d.z);M.dinge=M.dinge.filter(x=>x!==d);d.e.classList.add("platzt");d.e.disabled=true;setTimeout(()=>d.e.remove(),260);mondFelder(M,w,c=>da.has(c));mondGut(M,4,d.x,d.y);const a=da.size/arten.length;danach(a);}
+    else{d.e.classList.add("nein");M.dinge=M.dinge.filter(x=>x!==d);setTimeout(()=>d.e.remove(),300);mondSchlecht(M,M.a==="boss"?9:13,d.x,d.y)}});
+}
+const MONDSPIEL={
+  schwebe(M){const r=mondKind()||M.g<2?2:3;let k=0;const neu=()=>schwebeWort(M,a=>{mondFort(M,(k+a)/r);if(a<1)return;if(++k>=r)mondAus(true);else spaeter(M,750,neu)});neu()},
+  /* Sternbild: Buchstaben in der richtigen Reihenfolge verbinden */
+  bild(M){
+    const r=mondKind()||M.g<3?2:3;let k=0;const neu=()=>{const[w,hin]=mondWort(M,mondKind()?3:5,mondKind()?5:Math.min(10,7+(M.g>>1)));let n=0,alt=null;M.wort=w;mondFunk(M,hin);mondFelder(M,w,(c,i)=>i<n);
+      mondBlasen(M,[...w,...falscheBuchst(w,mondKind()?1:Math.min(5,2+(M.g>>1)))],d=>{if(d.fest)return;
+        if(d.z!==w[n]){d.e.classList.remove("nein");void d.e.offsetWidth;d.e.classList.add("nein");mondSchlecht(M,11,d.x,d.y);return}
+        n++;d.fest=true;d.e.classList.add("an");if(alt){const l=document.createElement("i"),x=d.x-alt.x,y=d.y-alt.y;l.className="mlinie";l.style.cssText=`left:${alt.x}px;top:${alt.y}px;width:${Math.hypot(x,y)}px;transform:rotate(${Math.atan2(y,x)}rad)`;M.q(".mfeld").prepend(l)}alt=d;mondFelder(M,w,(c,i)=>i<n);mondGut(M,2.5,d.x,d.y);mondFort(M,(k+n/w.length)/r);
+        if(n===w.length){if(++k>=r)spaeter(M,350,()=>mondAus(true));else{M.q(".mfeld").classList.add("fertig");spaeter(M,900,()=>{M.q(".mfeld").classList.remove("fertig");M.q(".mfeld").querySelectorAll(".mlinie").forEach(x=>x.remove());neu()})}}},"mblase mstern")};neu()},
+  /* Kratermemo: gleiche Bilder finden */
+  memo(M){
+    const paare=mondKind()?6:Math.min(10,6+(M.g>>1)),bilder=mischen(["🚀","🛸","🪐","⭐","☄️","👽","🌍","🛰️","🔭","🌙","🤖","💎","🐭","🐟"]).slice(0,paare),l=mischen([...bilder,...bilder]),f=M.q(".mfeld"),sp=paare>8?5:4;let auf=[],da=0,gesehen=new Set,sperre=false;
+    M.q(".mfunk p").textContent="Finde die Paare in den Kratern.";f.classList.add("memo");f.style.setProperty("--s",sp);
+    l.forEach((z,i)=>{const b=document.createElement("button");b.className="mkrater";b.innerHTML=`<span>${z}</span>`;b.setAttribute("aria-label","Krater "+(i+1));b.onclick=()=>{if(M.pause||M.ende||sperre||b.classList.contains("auf"))return;b.classList.add("auf");ton([520+i*18]);auf.push([b,z,i]);if(auf.length<2)return;
+      const[[x,u,ui],[y,v,vi]]=auf;auf=[];if(u===v){x.classList.add("paar_");y.classList.add("paar_");mondGut(M,7);mondFort(M,++da/paare);if(da===paare)spaeter(M,400,()=>mondAus(true))}
+      else{sperre=true;/* Ein Fehler ist es erst, wenn man das passende Bild schon gesehen hat */if(gesehen.has(vi)||l.some((t,k)=>t===u&&k!==ui&&gesehen.has(k)))mondSchlecht(M,9);gesehen.add(ui);gesehen.add(vi);spaeter(M,750,()=>{x.classList.remove("auf");y.classList.remove("auf");sperre=false})}gesehen.add(ui);gesehen.add(vi)};f.append(b)})},
+  /* Funkquiz: fünf Fragen rund um das Weltall */
+  quiz(M){
+    const r=mondKind()?4:5+(M.g>=5);let k=0;const f=M.q(".mfeld");f.classList.add("fragen");const neu=()=>{const s=ziehen(Math.random()<.7||mondKind()?MONDFRAGEN:[...QUIZ.mittel,...QUIZ.schwer],"mfrage",x=>x[0],32);mondFunk(M,s[0],mondKind()||M.g<2);f.textContent="";let zu=false;
+      mischen(s.slice(1)).forEach((a,i)=>{const b=document.createElement("button");b.className="mantwort";b.style.setProperty("--i",i);b.textContent=a;b.onclick=()=>{if(zu||M.pause||M.ende)return;zu=true;const gut=a===s[1];for(const x of f.children)if(x.textContent===s[1])x.classList.add("ok");if(gut){mondGut(M,8);k++}else{b.classList.add("no");mondSchlecht(M,15)}mondFort(M,k/r);if(k>=r)spaeter(M,500,()=>mondAus(true));else spaeter(M,gut?700:1700,neu)};f.append(b)})};neu()},
+  /* Meteorschauer: nur die Meteore mit passenden Buchstaben antippen */
+  meteor(M){
+    const r=mondKind()?2:3;let k=0,w,da,nach=0,luft=6;mondMessen(M);const f=M.q(".mfeld"),neu=()=>{const x=mondWort(M,4,mondKind()?6:8);w=x[0];da=new Set;M.wort=w;M.q(".mfunk p").textContent=x[1];mondFelder(M,w,c=>da.has(c))};neu();M.stein=[];
+    M.tick=dt=>{nach-=dt;luft-=dt;if(nach<=0&&!M.warte){nach=(mondKind()?1.05:.82-M.g*.03);const offen_=[...new Set(w)].filter(c=>!da.has(c)),sauer=luft<=0;if(sauer)luft=9;const z=sauer?"O₂":offen_.length&&Math.random()<.5?offen_[Math.random()*offen_.length|0]:falscheBuchst(w,1)[0],r_=27,e=document.createElement("button");e.className="mmeteor"+(sauer?" luft":"");e.innerHTML=`<b>${z}</b>`;const s={e,z,x:r_+Math.random()*(M.fw-2*r_),y:-r_,r:r_,vx:(Math.random()-.5)*26,vy:(mondKind()?48:66+M.g*8)*(.85+Math.random()*.4)*(kann("krater")?.8:1)};
+        e.onpointerdown=ev=>{ev.preventDefault();if(s.weg||M.ende||M.pause)return;s.weg=true;e.classList.add("platzt");setTimeout(()=>e.remove(),250);if(sauer){mondGut(M,14,s.x,s.y);return}
+          if(w.includes(z)&&!da.has(z)){da.add(z);mondFelder(M,w,c=>da.has(c));mondGut(M,4,s.x,s.y);const a=da.size/new Set(w).size;mondFort(M,(k+a)/r);if(a>=1){if(++k>=r)mondAus(true);else{M.warte=true;spaeter(M,700,()=>{M.warte=false;neu()})}}}else if(!w.includes(z))mondSchlecht(M,10,s.x,s.y)};f.append(e);M.stein.push(s)}
+      M.stein=M.stein.filter(s=>{if(s.weg)return false;s.x=klemm(s.x+s.vx*dt,s.r,M.fw-s.r);s.y+=s.vy*dt;if(s.y>M.fh+40){s.e.remove();return false}s.e.style.transform=`translate(${s.x-s.r}px,${s.y-s.r}px)`;return true})}},
+  /* Mondboss: Wörter finden und dabei Schleimkugeln wegtippen */
+  boss(M){
+    const B_=MONDBOSSE[M.g],r=mondKind()||M.g<4?2:3,f=M.q(".mfeld");let k=0,wurf=4;const b=document.createElement("div");b.className="mboss";b.innerHTML=`<div class="mbild">${alienBild(M.g)}</div><b>${B_[0]}</b><span class="blk"><i></i></span>`;M.q(".mfunk").before(b);M.o.classList.add("mitboss");mondMessen(M);M.ball=[];
+    const neu=()=>schwebeWort(M,a=>{const l=1-(k+a)/r;b.querySelector(".blk i").style.width=l*100+"%";mondFort(M,1-l);b.classList.remove("au");void b.offsetWidth;b.classList.add("au");if(a<1)return;if(++k>=r){b.classList.add("weg");spaeter(M,700,()=>mondAus(true))}else{meldungMond(M,B_[0]+" ist wütend!");spaeter(M,800,neu)}},9);neu();
+    M.tick=dt=>{wurf-=dt;if(wurf<=0&&k<r){wurf=(mondKind()?5.5:3.9-M.g*.15)*(.8+Math.random()*.4);b.classList.remove("wirft");void b.offsetWidth;b.classList.add("wirft");ton([300,240],"square");const e=document.createElement("button");e.className="mschleim";e.style.setProperty("--f",B_[2]);e.setAttribute("aria-label","Schleimkugel wegtippen");const s={e,x:M.fw/2,y:0,t:0,zx:M.fw*(.15+Math.random()*.7),d:mondKind()?3.2:Math.max(1.5,2.5-M.g*.09)};e.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation();if(s.weg||M.ende)return;s.weg=true;e.classList.add("platzt");setTimeout(()=>e.remove(),220);ton([700,900]);mondFunken(M,s.x,s.y,"💚")};f.append(e);M.ball.push(s)}
+      M.ball=M.ball.filter(s=>{if(s.weg)return false;s.t+=dt/s.d;s.x=M.fw/2+(s.zx-M.fw/2)*s.t;s.y=M.fh*s.t;const q=.7+s.t*.7;s.e.style.transform=`translate(${s.x-26}px,${s.y-26}px) scale(${q})`;if(s.t>=1){s.e.remove();mondSchlecht(M,7,s.x,M.fh-10);return false}return true})}}
+};
+function mondPause(){const M=MS;if(!M||M.ende||M.pause)return;M.pause=true;const o=fenster("Pause",`<p>${lebenAktiv()&&M.fehler?"Wenn du jetzt aufhörst, verlierst du ein Leben.":"Möchtest du zurück zur Mondkarte?"}</p><div class="reihe"><button class="raus">Zur Mondkarte</button></div>`);o.classList.add("epauf");const z=o.querySelector(".zu");z.textContent="Weiterspielen";z.onclick=()=>{o.remove();M.pause=false;M.alt=performance.now()};o.querySelector(".raus").onclick=()=>{o.remove();if(M.fehler)lebenWeg(M.a==="boss");mondZu();mondKarte()}}
+function mondZu(){const M=MS;if(!M)return;M.ende=true;M.o.remove();MS=null}
+/* ---- Gewonnen oder keine Luft mehr ---- */
+function mondAus(sieg){
+  const M=MS;if(!M||M.ende)return;M.ende=true;M.dinge.forEach(d=>d.e.classList.add("fort"));const o=M.o,i=M.i;o.classList.remove("laeuft");let html="";
+  if(!sieg){lebenWeg(M.a==="boss");o.classList.add("aus");ton([300,220,160],"sine");html=`<h2>Die Luft ist alle!</h2><p>${M.wort?"Gesucht war: <b>"+M.wort+"</b>. ":""}${katzenName()} ist schnell zurück in die Kapsel gehüpft.</p><p>${lebenAktiv()?`😺 Noch ${lebenText(lebenStand())}`:""}</p>`}
+  else{
+    const n=M.o2>=55?3:M.o2>=25?2:1,alt=S.mond.s[i]||0,plus=Math.max(0,n-alt),boss=M.a==="boss";let gems=(alt?3:12+M.g)+plus*5+(boss?alt?8:30:0)+katzenLohn(boss,plus);if(kann("orion"))gems+=stark(8)*plus;S.mond.s[i]=Math.max(alt,n);S.gems+=gems;melde("sieg");if(M.fehler===0)melde("perfekt");katzenPunkte(10);if(S.korb)S.korb.bis-=18e5;
+    const ep=(alt?15:36+M.g*2)+plus*10+(boss?25:0)+katzenEp();let katze="";
+    if(boss&&!S.mond.b.includes(M.g)){S.mond.b.push(M.g);goldDazu(1+(kann("gold")?1:0),MONDBOSSE[M.g][0]+" besiegt");erfolg("mondboss");if(S.mond.b.length===10)erfolg("mondkoenig");const k=MONDBOSSE[M.g][6];if(k){const f=FIGUREN.find(x=>x[0]===k);if(!S.kauf.includes(f[1])){S.kauf.push(f[1]);katze=k}}}
+    if(!S.erf.includes("mondflug"))erfolg("mondflug");epDazu(ep);sichern();zeigGems();o.classList.add("sieg");ton([523,659,784,1047,1319]);konfetti();
+    html=`<h2>${boss?MONDBOSSE[M.g][0]+" ist besiegt!":"Der Tank ist voll!"}</h2><div class="msterne">${[1,2,3].map(x=>`<i class="${x<=n?"da":""}" style="--i:${x}">★</i>`).join("")}</div><div class="eplohn"><span>💎 +${gems}</span><span>✨ +${ep} EP</span></div>${katze?`<div class="mneu" data-k="${katze}"></div><p><b>${nameVon(katze)}</b> ${zeichen(katze)} zieht bei dir ein!</p><div class="faehig">${faehigHtml(katze)}</div>`:n<3?`<p class="klein">Mehr Luft am Ende bringt mehr Sterne.</p>`:""}`;
+  }
+  setTimeout(()=>{if(!o.isConnected)return;const e=document.createElement("div");e.className="mende";e.innerHTML=html+`<div class="mknoepfe"><button class="mkarte">🌙 Karte</button><button class="mweiter">${sieg?i+1<MONDMAX?"Weiter ▶":"Fertig":"Nochmal"}</button></div>`;const k=e.querySelector(".mneu");if(k)k.append(katzenBild(k.dataset.k,""));o.append(e);
+    e.querySelector(".mkarte").onclick=()=>{mondZu();mondKarte()};e.querySelector(".mweiter").onclick=()=>{mondZu();if(sieg&&(i+1>=MONDMAX||(i+1)%JEGEBIET===0)||lebenAktiv()&&!lebenStand())mondKarte();if(sieg?i+1<MONDMAX&&(i+1)%JEGEBIET:true)mondStart(sieg?i+1:i)}},sieg?1500:700);
+}
+ERF.push(["mondflug","Ein kleiner Schritt","Gewinne dein erstes Mondlevel."],["mondboss","Alienbezwinger","Besiege einen Mondboss."],["mondkoenig","König des Mondes","Besiege alle zehn Mondbosse."]);
+Object.assign(HILFE,{
+  mond:["🌙","Willkommen auf dem Mond",[["🗺️","Hier gibt es 150 eigene Level in zehn Gebieten. Deine Erdlevel bleiben, wie sie sind."],["👾","Am Ende jedes Gebiets wartet ein Mondboss. Manche bewachen eine Katze, die es nur hier gibt."],["🌍","Oben wechselst du jederzeit zwischen Erde und Mond."]]],
+  mondluft:["🫧","Achte auf deine Luft",[["🫧","Auf dem Mond hast du Sauerstoff statt Herzen. Er wird langsam weniger."],["✅","Richtiges füllt ihn ein wenig auf, Fehler kosten viel Luft."],["⭐","Je mehr Luft am Ende übrig ist, desto mehr Sterne bekommst du."]]],
+  mond_schwebe:["🫧","Schwebewort",[["📻","Der Hinweis kommt als Funkspruch an."],["👆","Tippe die schwebenden Buchstaben an, die im Wort vorkommen. Die Reihenfolge ist egal."]]],
+  mond_bild:["✨","Sternbild",[["⭐","Verbinde die Sterne in der richtigen Reihenfolge zum gesuchten Wort."],["🌌","Nicht alle Sterne gehören dazu."]]],
+  mond_memo:["🕳️","Kratermemo",[["🕳️","In den Kratern sind Paare versteckt. Decke immer zwei auf."],["🧠","Luft kostet es nur, wenn du das passende Bild schon gesehen hattest."]]],
+  mond_quiz:["🛰️","Funkquiz",[["📻","Fragen aus dem Weltall: Tippe die richtige Antwort an."]]],
+  mond_meteor:["☄️","Meteorschauer",[["☄️","Tippe nur Meteore an, deren Buchstabe im Wort fehlt."],["🫧","Blaue Kugeln bringen dir neue Luft."]]],
+  mond_boss:["👾","Mondboss",[["🫧","Finde die Wörter, jeder Treffer schwächt das Monster."],["💚","Tippe Schleimkugeln weg, bevor sie unten ankommen."]]]
+});
+/* Nach Level 80 einmal Bescheid sagen */
+setInterval(()=>{if(S.mond.da||S.mondruf||S.sterne.length<MONDAB||$("karte").hidden||document.hidden||besetzt()||performance.now()<8000||performance.now()-gehtLos<2500||serieHeute()&&serieGezeigt!==heute())return;
+  S.mondruf=1;sichern();const o=fenster("Die Rakete ist bereit!",`<div class="mrufbild">${raketeBild(1)}</div><p>Du hast 80 Level geschafft. ${katzenName()} sitzt schon im Raumanzug. Fliegt ihr zum Mond?</p><div class="reihe"><button class="hin">🚀 Zum Mond</button></div>`);o.classList.add("epauf");o.querySelector(".zu").textContent="Später";o.querySelector(".hin").onclick=()=>{o.remove();mondKarte()}},1400);
+karte();
+</script>
 <script>/* rangliste.js, eingebaut */
 window.CAT_ONLINE={"projekt":"cat-rescue-27f73","key":"AIzaSyBAk-VeYp1Eq5fZsB5w3b1vigec0Eyhg3c"};
-window.CAT_APP={"code":20,"name":"1.18","neu":["🧺 Deine Katzen können Kitten bekommen! Bau ihnen unter Zuhause bei „Familie“ ein Nest","🎲 Jedes Kitten ist einzigartig: Fell, Seltenheit und Fähigkeiten kommen von Mama und Papa","🐾 Gib ihm einen Namen und zieh es groß","📖 Im Steckbrief siehst du Eltern und Kinder","❤️ Du hast jetzt Leben, die sich von selbst auffüllen. Im Katzendorf kannst du dir neue verdienen","🧩 Drei neue Rätsel: Wortsalat, Wortsuche und Pfotenspur","🤚 Nimm dir Zeit für deine Katze: streicheln, kämmen, füttern und spielen mit dem Finger","✨ Jede Katze hat eine eigene Fähigkeit. Ist sie froh, hilft sie dir","⭐ Spielerlevel: Sammle Punkte und steig auf","🗺️ Neue Welten öffnen sich mit Sternen","🔔 Im Dorf klingt jetzt alles viel sanfter: Schnurren, leises Miauen und ruhiger Wind","🕯️ Am Erinnerungsbaum kannst du Blumen hinlegen und eine Kerze anzünden","🏘️ Das Katzendorf läuft flüssiger, und alle Katzen sind noch süßer: Sie sitzen, putzen sich, schlafen und hüpfen","🔎 Jeden Tag etwas zu tun: Fundstücke suchen, mit Kätzchen Fangen und Verstecken spielen, Päckchen bringen, angeln"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
+window.CAT_APP={"code":21,"name":"1.19","neu":["🚀 Ab Level 80 fliegt deine Katze mit der Rakete zum Mond: 150 neue Level warten","🫧 Schwebende Buchstaben, Sternbilder, Kratermemo und Meteore. Achte auf deinen Sauerstoff!","👾 Zehn Mondbosse bewachen ihre Gebiete","🌙 Fünf neue Katzen gibt es nur auf dem Mond","🧺 Deine Katzen können Kitten bekommen! Bau ihnen unter Zuhause bei „Familie“ ein Nest","🎲 Jedes Kitten ist einzigartig: Fell, Seltenheit und Fähigkeiten kommen von Mama und Papa","🐾 Gib ihm einen Namen und zieh es groß","📖 Im Steckbrief siehst du Eltern und Kinder","❤️ Du hast jetzt Leben, die sich von selbst auffüllen. Im Katzendorf kannst du dir neue verdienen","🧩 Drei neue Rätsel: Wortsalat, Wortsuche und Pfotenspur","🤚 Nimm dir Zeit für deine Katze: streicheln, kämmen, füttern und spielen mit dem Finger","✨ Jede Katze hat eine eigene Fähigkeit. Ist sie froh, hilft sie dir","⭐ Spielerlevel: Sammle Punkte und steig auf"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
 /* Cat Rescue: Rangliste, Erfolgsvergleich, Spielstand-Sicherung, Online-Bestenliste.
    Eigenes Skript, wird NACH dem Spielskript geladen. Nutzt aus dem Spiel nur:
    S, ERF, FIGUREN, $, sichern, ansicht, zeigeKarte, #modi, #haus.
@@ -8837,7 +9140,7 @@ const sauber=t=>String(t??"").replace(/[\p{C}<>]/gu,"").replace(/\s+/g," ").trim
 /* ---------- Profil ----------
    Steht als kurzer Code im Feld f: "~" + Katze, Rahmen, Farbe, Titel, Kostüm, je eine Ziffer zur Basis 36.
    Ältere Versionen schreiben dort nur den Katzennamen. Die Listen nur hinten verlängern, nie umsortieren. */
-const KATZEN=["","grau","schwarz","weiss","rosa","tiger","blau","gold","pablo","carlo","luna","mia","milow","strolch","lucy","schanz","stella","monty"],
+const KATZEN=["","grau","schwarz","weiss","rosa","tiger","blau","gold","pablo","carlo","luna","mia","milow","strolch","lucy","schanz","stella","monty","cosmo","krater","nova","aurora","orion"],
   KOSTUEME=["","schleife","schal","brille","party","zylinder","zauber","krone","stern","horn"];
 const hatErf=e=>w=>w.e.split(",").includes(e);
 /* Besondere Rahmen und Hintergründe je Event: [Eventname, Zeichen, Rahmenname, Rahmenfarben, Hintergrundname, hell, dunkel, Motive] */
@@ -9169,7 +9472,7 @@ function gekauft(){
 /* Alles zur Auswahl eines Reiters: {v, name, da: gehört mir, offen: darf ich kaufen, preis, wie} */
 function auswahl(teil,w){
   const frei=gekauft(),kurz=t=>t.replace(/^\S+ /,"");
-  if(teil==="k")return FIGUREN.filter(f=>KATZEN.includes(f[0])).map(([v,n,preis,,wie])=>({v,name:kurz(n),da:!v||(S.kauf||[]).includes(n)||frei.includes("k"+v),offen:!wie,preis,wie:wie?"Login-Serie":"",kauf(){(S.kauf??=[]).push(n)}}));
+  if(teil==="k")return FIGUREN.filter(f=>KATZEN.includes(f[0])).map(([v,n,preis,,wie])=>({v,name:kurz(n),da:!v||(S.kauf||[]).includes(n)||frei.includes("k"+v),offen:!wie,preis,wie:wie?wie.includes("Login-Serie")?"Login-Serie":wie.replace(/^\S+ /,""):"",kauf(){(S.kauf??=[]).push(n)}}));
   if(teil==="h")return HUETE.filter(h=>KOSTUEME.includes(h[0])).map(([v,name,preis,,wie])=>({v,name,da:!v||(S.huete||[]).includes(v)||frei.includes("h"+v),offen:!wie,preis,wie:wie?"Login-Serie":"",kauf(){(S.huete??=[]).push(v)}}));
   return{r:RAHMEN,c:FARBEN,t:TITEL}[teil].map(([name,preis,ok,wie],v)=>({v,name,da:!preis||frei.includes(teil+v),offen:!ok||ok(w),preis,wie,kauf(){frei.push(teil+v)}}));
 }
@@ -9180,7 +9483,7 @@ function profilSeite(){
   const nimm=o=>{l.profil={...p,[profilTeil]:o.v};probe=null;sichern();profilSeite();profilMelden()};
   const m=neu("div",null,"liga-kauf");m.setAttribute("aria-live","polite");
   if(x){
-    if(!x.offen)m.append(neu("p","🔒 "+x.name+": "+(x.wie==="Login-Serie"?"Das gibt es nur in der Login-Serie.":(EVENTGABEN.some(e=>x.wie===e[1]+" "+e[0])?"Schaffe zuerst das Event „"+x.wie+"“, ":"Du brauchst zuerst: "+x.wie+", ")+"dann kostet es "+preisText(x.preis)+".")));
+    if(!x.offen)m.append(neu("p","🔒 "+x.name+": "+(x.wie==="Login-Serie"?"Das gibt es nur in der Login-Serie.":x.wie.startsWith("Boss ")?"Diese Katze gibt es nur auf dem Mond. Besiege dort den "+x.wie+".":(EVENTGABEN.some(e=>x.wie===e[1]+" "+e[0])?"Schaffe zuerst das Event „"+x.wie+"“, ":"Du brauchst zuerst: "+x.wie+", ")+"dann kostet es "+preisText(x.preis)+".")));
     else if(!reicht(x.preis))m.append(neu("p","🔒 "+x.name+" kostet "+preisText(x.preis)+". Dir fehlen noch "+fehltText(x.preis)+"."),knopf("Zur Wechselstube",()=>{probe=null;laden();scrollTo(0,0);document.querySelector(".wechsel")?.scrollIntoView({block:"center"})}));
     else m.append(knopf("🔓 "+x.name+" für "+preisText(x.preis)+" freischalten",()=>{if(x.da||!reicht(x.preis))return;zahle(x.preis);x.kauf();zeigGems();konfetti();ton([523,659,784,1047]);nimm(x)}));
   }else m.append(neu("p","Tippe etwas an, um es anzuprobieren. Du hast "+S.gems+" 💎 und "+goldText(goldStand())+"."));
@@ -9505,6 +9808,9 @@ if(APP&&typeof fenster==="function"){
 
 /* Zurück-Taste der App: true = im Spiel erledigt, false = App schließen */
 window.catZurueck=()=>{
+  /* Mond: erst ein offenes Fenster schließen, dann Pause, am Ende zur Mondkarte */
+  const mo=document.querySelector("#regen.mondspiel");
+  if(mo){const z=document.querySelector("#rad .zu")||mo.querySelector(".mkarte,.mskip");if(z)z.click();else if(mo.classList.contains("laeuft"))mondPause();return true}
   if($("regen"))return true;
   if($("liga-anmeldung"))return false;
   /* offenes Fenster (Glücksrad, Aufgaben) zuerst schließen */

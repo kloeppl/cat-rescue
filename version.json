@@ -1,7 +1,11 @@
 {
-  "code": 20,
-  "name": "1.18",
+  "code": 21,
+  "name": "1.19",
   "neu": [
+    "🚀 Ab Level 80 fliegt deine Katze mit der Rakete zum Mond: 150 neue Level warten",
+    "🫧 Schwebende Buchstaben, Sternbilder, Kratermemo und Meteore. Achte auf deinen Sauerstoff!",
+    "👾 Zehn Mondbosse bewachen ihre Gebiete",
+    "🌙 Fünf neue Katzen gibt es nur auf dem Mond",
     "🧺 Deine Katzen können Kitten bekommen! Bau ihnen unter Zuhause bei „Familie“ ein Nest",
     "🎲 Jedes Kitten ist einzigartig: Fell, Seltenheit und Fähigkeiten kommen von Mama und Papa",
     "🐾 Gib ihm einen Namen und zieh es groß",
@@ -10,12 +14,7 @@
     "🧩 Drei neue Rätsel: Wortsalat, Wortsuche und Pfotenspur",
     "🤚 Nimm dir Zeit für deine Katze: streicheln, kämmen, füttern und spielen mit dem Finger",
     "✨ Jede Katze hat eine eigene Fähigkeit. Ist sie froh, hilft sie dir",
-    "⭐ Spielerlevel: Sammle Punkte und steig auf",
-    "🗺️ Neue Welten öffnen sich mit Sternen",
-    "🔔 Im Dorf klingt jetzt alles viel sanfter: Schnurren, leises Miauen und ruhiger Wind",
-    "🕯️ Am Erinnerungsbaum kannst du Blumen hinlegen und eine Kerze anzünden",
-    "🏘️ Das Katzendorf läuft flüssiger, und alle Katzen sind noch süßer: Sie sitzen, putzen sich, schlafen und hüpfen",
-    "🔎 Jeden Tag etwas zu tun: Fundstücke suchen, mit Kätzchen Fangen und Verstecken spielen, Päckchen bringen, angeln"
+    "⭐ Spielerlevel: Sammle Punkte und steig auf"
   ],
   "web": "https://kloeppl.github.io/cat-rescue/",
   "apk": "https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk",
