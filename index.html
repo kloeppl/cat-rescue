@@ -783,6 +783,13 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 #pult .kbalken{margin:0 0 8px;padding:6px 12px 9px;border-radius:14px;background:#0a1c40b3}#spiel:not(.vorbei) #pult .kbalken{display:none}.kwie{min-height:0!important;margin:0 0 4px!important;font-size:.8rem;opacity:.85}.famregal .ware>.balken{width:88%;height:6px;margin:3px auto 2px}.famregal .ware>.balken i{background:linear-gradient(#ffc2dc,#f0569a)}
 @media (prefers-reduced-motion:reduce){.kbalken.neu .balken i{animation:none}}
 #pflege~.besuchtun small{display:block;margin-top:1px;font-size:.7rem;font-weight:bold;color:#b02a6a;white-space:nowrap}#pflege~.besuchtun small.wartet{color:#7a6040}
+
+/* ===== Erledigt bis morgen ===== */
+.bis{white-space:nowrap;font-weight:bold;font-variant-numeric:tabular-nums}.erledigt{filter:grayscale(.75);opacity:.72}#modi .erledigt .bis{display:block;margin-top:2px;font-size:.84rem}
+.aufgabe.da{border-color:#fff3;background:#0003;color:#ffffffb8}.aufgabe.da>span{filter:none}.aufgabe.da .balken{opacity:.5}.aufgabe.da>b{text-align:center;font-size:.76rem;line-height:1.35}
+.besuchtun .da{filter:grayscale(.75);opacity:.72}.besuchtun .da small{display:block;margin-top:1px;font-size:.7rem}
+#modi .holen{animation:holen 1.5s ease-in-out infinite}@keyframes holen{50%{transform:scale(1.045);box-shadow:0 5px 0 #0005,0 0 20px #ffe27a,inset 0 3px 0 #fff5}}@media (prefers-reduced-motion:reduce){#modi .holen{animation:none}}
+#rad.epauf .liga-gaben{justify-content:center;margin:8px 0}
 </style>
 <style>
 /* ===== Familie, Körbchen, Steckbrief ===== */
@@ -2322,7 +2329,7 @@ function serieHolen(){
 function serieZeigen(){
   if($("rad"))return;const h=serieHeute(),l=S.login,n=h?h.n:l.n,start=n-1-(n-1)%7,naechst=SERIENPREISE.find(p=>p[0]>(h?n-1:n));
   const kaertchen=WOCHENLOHN.map((_,i)=>{const t=start+i+1,da=h?t<n:t<=n,jetzt=h&&t===n,z=i===6?"🎁":i===3?"🎮":"💎";return`<div class="stag${da?" da":""}${jetzt?" jetzt":""}${i===6?" gross":""}"><small>Tag ${t}</small><span>${da?"✅":z}</span><b>${serienLohn(t)}</b></div>`}).join("");
-  const satz=!h?"Heute schon abgeholt. Bis morgen!":h.schutz?"🐾 Deine Schutzpfote hat die Serie gerettet!":h.neu?"Eine neue Serie beginnt. Diesmal schaffst du mehr!":n===1?"Komm jeden Tag vorbei, die Belohnung wächst.":"Schön, dass du wieder da bist!";
+  const satz=!h?"Heute schon abgeholt. Die nächste Belohnung gibt es in "+bisText()+".":h.schutz?"🐾 Deine Schutzpfote hat die Serie gerettet!":h.neu?"Eine neue Serie beginnt. Diesmal schaffst du mehr!":n===1?"Komm jeden Tag vorbei, die Belohnung wächst.":"Schön, dass du wieder da bist!";
   const o=fenster("🔥 Login-Serie: "+(n===1?"Tag 1":n+" Tage"),`<p class="ssatz">${satz}</p><div class="swoche">${kaertchen}</div><p class="sziel">${naechst?`Tag ${naechst[0]}: ${naechst[3]}${balken(h?n-1:n,naechst[0])}`:"Alle Sonderpreise gewonnen!"}</p><p class="spfote">🐾 Schutzpfote: ${(l?.schutz??1)&&!h?.schutz?"bereit. Fehlt mal ein Tag, bleibt die Serie.":"verbraucht. Am 7. Tag jeder Woche gibt es eine neue."}</p>`);
   o.classList.add("serie");const zu=o.querySelector(".zu");if(!h)return o;zu.textContent=`Abholen: +${serienLohn(n)} 💎`;
   zu.onclick=()=>{const r=serieHolen();if(!r)return o.remove();ton([523,659,784,1047,1319]);konfetti();const t=o.querySelector(".jetzt");t.className=t.className.replace("jetzt","da neu");t.querySelector("span").textContent="✅";o.querySelector(".ssatz").innerHTML=`+${r.lohn} 💎${r.extra.map(e=>"<br>"+e).join("")}`;zu.textContent="Weiter";zu.onclick=()=>o.remove()};
@@ -2467,7 +2474,7 @@ function katzendorf(){
   const P=(a,r,h=0)=>{const x=r*Math.sin(a+dreh),z=r*Math.cos(a+dreh);return{x:cx+x*s*(1+z*.0012),y:cy+(z*.56-h)*s,z,f:(1+z*.0022)*s}};
   const mass=()=>{const d=Math.min(2,devicePixelRatio||1);br=box.clientWidth;ho=box.clientHeight;c.width=br*d;c.height=ho*d;s=Math.min(br/310,ho/330);cx=br/2;cy=ho*.52;c._d=d};new ResizeObserver(mass).observe(box);mass();
   const flocke=(x,y,f,art)=>teile.push({x,y,vx:(Math.random()-.5)*90,vy:-60-Math.random()*90,l:1.2,f,art});
-  const kisteAuf=()=>{if(!geladen){sag("Schatzkiste","Morgen liegt hier wieder etwas für dich.");return false}const n=10+fertig*2;geladen=false;S.kiste=heute();eventZeigen();haus.querySelector(".reiter .punkt")?.classList.remove("punkt");S.gems+=n;sichern();zeigGems();ton([523,659,784,1047]);sag(`+${n} 💎 aus der Schatzkiste`,"Jeden Tag liegt ein neuer Schatz hier. Je mehr Bauwerke im Dorf fertig sind, desto größer ist er.");konfetti();return true};
+  const kisteAuf=()=>{if(!geladen){sag("Schatzkiste","Hier liegt wieder etwas für dich in "+zeitText(morgenUm()-Date.now()).trim());return false}const n=10+fertig*2;geladen=false;S.kiste=heute();eventZeigen();haus.querySelector(".reiter .punkt")?.classList.remove("punkt");S.gems+=n;sichern();zeigGems();ton([523,659,784,1047]);sag(`+${n} 💎 aus der Schatzkiste`,"Jeden Tag liegt ein neuer Schatz hier. Je mehr Bauwerke im Dorf fertig sind, desto größer ist er.");konfetti();return true};
   const antippen=t=>{
     if(t.katze){t.katze.herz=1.5;t.katze.hop=1;miau(520+Math.random()*260);for(let i=0;i<7;i++)flocke(t.x,t.y-t.h*.6,["#ff6f91","#ffb3d0"][i%2],"herz");sag(t.katze.n,t.katze.f==="monty"?["schnuppert neugierig an allem, was komisch riecht.","starrt gebannt in die Luft. Da war doch was?","hat vergessen, wohin er wollte.","hat dich sehr lieb."][Math.random()*4|0]:["schnurrt zufrieden.","möchte noch mehr Streicheleinheiten.","hat dich sehr lieb.","zeigt dir das Dorf."][Math.random()*4|0])}
     else if(t.kiste&&!t.da){cam.ziel=null;laufen(.39,62,()=>antippen({...t,da:1}))}
@@ -6883,8 +6890,8 @@ function dorf3d(d){
   /* ---- Hinweise und Anzeige ---- */
   let infoUhr=0;const sagen=(titel,text,dauer=7,...kn)=>{clearTimeout(infoUhr);d.sag(titel,text,...kn);if(dauer)infoUhr=setTimeout(()=>d.info.classList.add("weg"),dauer*1000)};
   const hud=document.createElement("button");hud.className="dorfheute";box.append(hud);
-  const zaehlen=()=>{const t=dorfTag();hud.innerHTML=`<span>${FUNDE3[jz][0]} ${t.fund.length}/${FUNDZAHL}</span><span>🐾 ${t.w.length}/3</span><span>🐟 ${Math.min(3,t.fisch)}/3</span>`;hud.setAttribute("aria-label","Heute im Dorf");hud.classList.toggle("fertig",dorfFertig())};zaehlen();
-  hud.onclick=()=>{const t=dorfTag(),z=(b,x,a,c)=>`<div class="aufgabe${a>=c?" da":""}"><span>${a>=c?"✅":b}</span><div>${x}${a<c&&lebenDa()?" ❤️":""}${balken(Math.min(a,c),c)}</div><b>${Math.min(a,c)}/${c}</b></div>`;ton([660]);fenster("🏘️ Heute im Dorf",z(FUNDE3[jz][0],"Finde die versteckten Fundstücke. Lauf einfach darüber.",t.fund.length,FUNDZAHL)+z("🐾","Spiel mit den drei Kätzchen. Sie haben eine Sprechblase über dem Kopf.",t.w.length,3)+z("🎣","Angle drei Fische am Teich.",t.fisch,3)+`<p>${dorfFertig()?"Alles geschafft! Morgen gibt es Neues zu entdecken.":(lebenDa()?"Jede Aufgabe bringt dir ein Leben ❤️ für die Levelkarte. ":"Jede Aufgabe bringt 10 💎 extra. ")+"Alle drei zusammen bringen 1 Goldpfote "+GPF+"."}</p>`)};
+  const zaehlen=()=>{const t=dorfTag();hud.innerHTML=dorfFertig()?`<span>✅ Neu in ${bisText()}</span>`:`<span>${FUNDE3[jz][0]} ${t.fund.length}/${FUNDZAHL}</span><span>🐾 ${t.w.length}/3</span><span>🐟 ${Math.min(3,t.fisch)}/3</span>`;hud.setAttribute("aria-label","Heute im Dorf");hud.classList.toggle("fertig",dorfFertig())};zaehlen();
+  hud.onclick=()=>{const t=dorfTag(),z=(b,x,a,c)=>`<div class="aufgabe${a>=c?" da":""}"><span>${a>=c?"✅":b}</span><div>${x}${a<c&&lebenDa()?" ❤️":""}${balken(Math.min(a,c),c)}</div><b>${a>=c?"Neu in<br>"+bisText():a+"/"+c}</b></div>`;ton([660]);fenster("🏘️ Heute im Dorf",z(FUNDE3[jz][0],"Finde die versteckten Fundstücke. Lauf einfach darüber.",t.fund.length,FUNDZAHL)+z("🐾","Spiel mit den drei Kätzchen. Sie haben eine Sprechblase über dem Kopf.",t.w.length,3)+z("🎣","Angle drei Fische am Teich.",t.fisch,3)+`<p>${dorfFertig()?"Alles geschafft! Bald gibt es Neues zu entdecken.":(lebenDa()?"Jede Aufgabe bringt dir ein Leben ❤️ für die Levelkarte. ":"Jede Aufgabe bringt 10 💎 extra. ")+"Alle drei zusammen bringen 1 Goldpfote "+GPF+"."}</p>`)};
   const lohn=(n,x,y)=>{S.gems+=n;/* Jede fertige Aufgabe bringt außerdem Erfahrung und ein Leben */const q=dorfTag();for(const[k,a,z,name]of[["f",q.fund.length,FUNDZAHL,"Alles gefunden"],["k",q.w.length,3,"Mit allen Kätzchen gespielt"],["a",q.fisch,3,"Drei Fische geangelt"]])if(a>=z&&!q["l"+k]){q["l"+k]=1;dorfLohn(name,25)}sichern();zeigGems();steigt("💎",x,2.2,y,3);zaehlen();dorfPruefen();zaehlen()};
 
   /* ---- Die eigene Katze ---- */
@@ -7447,7 +7454,7 @@ const fertigAlt=fertig;fertig=function(sieg){
   if(sieg&&(!duell||modus))geschafft()
   if(sieg&&modus==="tag"){
     if(S.tag!==heute()){const gestern=new Date(Date.now()-864e5).toLocaleDateString("sv");S.tserie=S.tag===gestern?(S.tserie||0)+1:1;S.tag=heute();const l=30+5*Math.min(S.tserie,10);S.gems+=l;$("info").textContent="Tagesrätsel gelöst! +"+l+" 💎, Serie: "+S.tserie+" Tag(e)";konfetti()}
-    else $("info").textContent="Heute schon belohnt. Morgen gibt es ein neues Rätsel.";
+    else $("info").textContent="Heute schon belohnt. Ein neues Rätsel gibt es in "+zeitText(morgenUm()-Date.now()).trim();
   }
   if(sieg&&modus==="zeit"){S.gems+=20;$("info").textContent="Rechtzeitig mit "+rest+" s Rest! +20 💎";konfetti()}
   if(modus==="vs"){$("info").textContent=sieg?"🏆 Spieler "+spieler+" rettet die Katze und gewinnt!":"Niemand gewinnt. Die Katze wartet noch.";if(sieg)konfetti()}
@@ -7687,7 +7694,7 @@ function fenster(titel,inhalt){
 }
 function aufgabenZeigen(){
   clearTimeout(timer);const l=aufgabenHeute();
-  fenster("📋 Heute zu tun",l.map(([id,bild,t,z])=>{const n=Math.min(z,S.auf.n[id]||0);return`<div class="aufgabe${n>=z?" da":""}"><span>${n>=z?"✅":bild}</span><div>${t} (${n}/${z})${balken(n,z)}</div><b>10 💎</b></div>`}).join("")+"<p>Alle drei geschafft: +25 💎 extra. Dazu gibt es 1 Goldpfote. Morgen gibt es neue Aufgaben.</p>");
+  fenster("📋 Heute zu tun",l.map(([id,bild,t,z])=>{const n=Math.min(z,S.auf.n[id]||0);return`<div class="aufgabe${n>=z?" da":""}"><span>${n>=z?"✅":bild}</span><div>${t} (${n}/${z})${balken(n,z)}</div><b>${n>=z?"Neu in<br>"+bisText():"10 💎"}</b></div>`}).join("")+"<p>Alle drei geschafft: +25 💎 extra. Dazu gibt es 1 Goldpfote.</p>");
 }
 
 /* Events nach Kalender: Feste im Jahr, dazwischen wechselnde Wochen */
@@ -8460,7 +8467,7 @@ const lebenPreis=()=>150*2**(S.lebenkauf?.[0]===heute()?S.lebenkauf[1]:0);
 function lebenFenster(){
   const n=lebenStand(),p=spielerLevel(),preis=lebenPreis(),leer=!n;
   const o=fenster(leer?"Keine Leben mehr":"Deine Leben",`<div class="pfoten gross">${Array.from({length:Math.max(lebenVoll(),n)},(_,i)=>`<i class="${i<n?"":"leer"}">${i<n?"😺":"😿"}</i>`).join("")}</div><p>${n<lebenVoll()?`Nächstes Leben in <b class="lebzeit">${lebenRest()}</b>`:"Alle Leben sind da. Viel Spaß!"}</p>
-  <div class="lebwege"><button data-l="tag"><span>📅</span><div><b>Tagesrätsel</b><small>${S.tag===heute()?"Heute schon gelöst":"Lösen bringt 1 Leben"}</small></div></button><button data-l="dorf"><span>🏘️</span><div><b>Ins Katzendorf</b><small>Geht auch ohne Leben</small></div></button><button data-l="kauf"><span>💎</span><div><b>1 Leben für ${preis}</b><small>Wird heute jedes Mal teurer</small></div></button><button data-l="frei"><span>🎮</span><div><b>Freie Runden</b><small>Spielen ohne Risiko</small></div></button></div>
+  <div class="lebwege"><button data-l="tag"><span>📅</span><div><b>Tagesrätsel</b><small>${S.tag===heute()?"Gelöst! "+bisText():"Lösen bringt 1 Leben"}</small></div></button><button data-l="dorf"><span>🏘️</span><div><b>Ins Katzendorf</b><small>Geht auch ohne Leben</small></div></button><button data-l="kauf"><span>💎</span><div><b>1 Leben für ${preis}</b><small>Wird heute jedes Mal teurer</small></div></button><button data-l="frei"><span>🎮</span><div><b>Freie Runden</b><small>Spielen ohne Risiko</small></div></button></div>
   <p class="lebinfo">⚡ Drei Blitzsiege, ein neuer Erfolg oder eine neue Welt bringen auch Leben. Spielerlevel ${p.l}: noch ${p.braucht-p.hat} EP bis Level ${p.l+1}.</p>`);
   o.classList.add("lebda");if(leer)o.querySelector(".radkasten").classList.add("lebleer");
   const b=k=>o.querySelector(`[data-l=${k}]`);b("tag").disabled=S.tag===heute();b("kauf").disabled=S.gems<preis||n>=lebenVoll();
@@ -8625,7 +8632,7 @@ function pflegen(art="streicheln"){
   const kopf=document.createElement("div");kopf.className="besuch";const u=document.createElement("h2");u.textContent="Zeit mit "+name;kopf.append(knopfDorf("‹ Zimmer",()=>{ton([660]);zuhause()}),u);
   const box=document.createElement("div"),laune=document.createElement("div"),leiste=document.createElement("div"),text=document.createElement("p"),stufe=document.createElement("div");let neuP=0;box.id="pflege";laune.className="freundstand";leiste.className="besuchtun";text.className="besuchtext";text.setAttribute("aria-live","polite");haus.append(kopf,box,laune,stufe,leiste,text);
   box.innerHTML='<div class="pflegering"><i></i></div>';const ring=box.querySelector(".pflegering i");let fort=0,ziel=1,feier=0;
-  const zeigen=()=>{const s=katzenStand();laune.innerHTML=`<b>${launeBild(s.laune)} Laune</b>${balken(s.laune,100)}<small>${FAEHIG[f][0]} ${s.aktiv?"aktiv":"macht Pause"}</small>`;stufe.innerHTML=katzenBalken(f,neuP);neuP=0;leiste.querySelectorAll("button").forEach(b=>{b.setAttribute("aria-current",b.dataset.t===art?"true":"false");const w=pflegeWarten(b.dataset.t),m=b.querySelector("small");m.textContent=w?"⏳ "+(w>36e5?Math.ceil(w/36e5)+" Std.":Math.ceil(w/6e4)+" Min."):s.braucht?"🐾 +8":"";m.className=w?"wartet":""})};
+  const zeigen=()=>{const s=katzenStand();laune.innerHTML=`<b>${launeBild(s.laune)} Laune</b>${balken(s.laune,100)}<small>${FAEHIG[f][0]} ${s.aktiv?"aktiv":"macht Pause"}</small>`;stufe.innerHTML=katzenBalken(f,neuP);neuP=0;leiste.querySelectorAll("button").forEach(b=>{b.setAttribute("aria-current",b.dataset.t===art?"true":"false");const w=pflegeWarten(b.dataset.t),m=b.querySelector("small");m.innerHTML=w?bisText(Date.now()+w):s.braucht?"🐾 +8":"";m.className=w?"wartet":"";b.classList.toggle("erledigt",!!w)})};
   const ringeln=()=>{ring.style.width=Math.min(100,fort/ziel*100)+"%"};
   function geschafft(){
     fort=0;ringeln();feier=1.7;const r=katzePflegen(art);neuP=r.punkte;const w=PFLEGEWORT[f]?.[art]||PFLEGEWORT[""][art];text.textContent=name+" "+w[Math.random()*w.length|0]+(r.plus?` Laune +${r.plus}!`:r.laune>99?" Die Laune ist schon bestens.":"")+(r.punkte||!r.braucht?"":" Neue Punkte in "+zeitText(pflegeWarten(art)).trim().replace(/\.$/,"")+".");ton([523,659,784,1047]);miau(620);d3?.freude(r.plus?10:5);if(r.aufstieg)konfetti();zeigen();
@@ -9045,9 +9052,36 @@ setInterval(()=>{if(S.mond.da||S.mondruf||S.sterne.length<MONDAB||$("karte").hid
   S.mondruf=1;sichern();const o=fenster("Die Rakete ist bereit!",`<div class="mrufbild">${raketeBild(1)}</div><p>Du hast 80 Level geschafft. ${katzenName()} sitzt schon im Raumanzug. Fliegt ihr zum Mond?</p><div class="reihe"><button class="hin">🚀 Zum Mond</button></div>`);o.classList.add("epauf");o.querySelector(".zu").textContent="Später";o.querySelector(".hin").onclick=()=>{o.remove();mondKarte()}},1400);
 karte();
 </script>
+<script>
+/* ---- Erledigt bis morgen ---- Alles, was täglich oder nach einer Wartezeit wiederkommt, wird ausgegraut
+   und zeigt im Feld, wann es wieder geht. bisText(zeitpunkt) liefert einen Countdown, der von selbst läuft. */
+const morgenUm=()=>{const d=new Date();return+new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)};
+const uhrText=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),z=n=>String(n).padStart(2,"0"),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+":"+z(m):m)+":"+z(s%60)};
+function bisText(t=morgenUm()){return`<span class="bis" data-bis="${t}">⏳ ${uhrText(t-Date.now())}</span>`}
+function erledigtMalen(){
+  const feld=(name,fertig,text,sonst)=>{const b=document.querySelector(`[data-m="${name}"]`);b.classList.toggle("erledigt",fertig);b.querySelector("small").innerHTML=fertig?text+bisText():sonst};
+  const l=aufgabenHeute(),n=l.filter(x=>(S.auf.n[x[0]]||0)>=x[3]).length,h=serieHeute(),s=document.querySelector('[data-m="Login-Serie"]');
+  feld("Tagesrätsel",S.tag===heute(),"Gelöst! ","Jeden Tag ein neues Wort");
+  feld("Glücksrad",S.rad===heute(),"Goldrad offen, gratis ","Heute noch gratis drehen!");
+  feld("Aufgaben",n===l.length,"Alle geschafft! ",n?n+" von "+l.length+" geschafft":"Drei Ziele, extra 💎");
+  feld("Login-Serie",!h,"Tag "+(S.login?.n||1)+" abgeholt ","Belohnung abholen!");s.classList.toggle("holen",!!h);
+}
+const eventZeigenBis=eventZeigen;eventZeigen=function(){eventZeigenBis();erledigtMalen()};
+const ansichtBis=ansicht;ansicht=function(v){ansichtBis(v);if(v==="spielarten")eventZeigen()};
+/* Ein gelöstes Tagesrätsel bringt nichts mehr, darum startet es erst morgen wieder */
+document.querySelector('[data-m="Tagesrätsel"]').onclick=()=>{ton([660]);if(S.tag!==heute())tages();else{meldung("📅 Heute schon gelöst. Das nächste Rätsel kommt in "+uhrText(morgenUm()-Date.now()));eventZeigen()}};
+let bisTag=heute();
+setInterval(()=>{
+  if(document.hidden)return;
+  for(const b of document.querySelectorAll(".besuchtun .da"))if(!b.querySelector(".bis"))b.insertAdjacentHTML("beforeend",`<small>${bisText()}</small>`);
+  for(const e of document.querySelectorAll(".bis")){const r=e.dataset.bis-Date.now();e.textContent=r>0?"⏳ "+uhrText(r):"Jetzt wieder!"}
+  if(bisTag!==heute()){bisTag=heute();eventZeigen()}
+},1000);
+eventZeigen();
+</script>
 <script>/* rangliste.js, eingebaut */
 window.CAT_ONLINE={"projekt":"cat-rescue-27f73","key":"AIzaSyBAk-VeYp1Eq5fZsB5w3b1vigec0Eyhg3c"};
-window.CAT_APP={"code":22,"name":"1.20","neu":["🐾 Neuer Balken: Du siehst jetzt genau, wie weit es bis zum nächsten Katzenlevel ist","⭐ Auch beim Spielerlevel stehen jetzt Zahlen im Balken","🚀 Ab Level 80 fliegt deine Katze mit der Rakete zum Mond: 150 neue Level warten","🫧 Schwebende Buchstaben, Sternbilder, Kratermemo und Meteore. Achte auf deinen Sauerstoff!","👾 Zehn Mondbosse bewachen ihre Gebiete","🌙 Fünf neue Katzen gibt es nur auf dem Mond","🧺 Deine Katzen können Kitten bekommen! Bau ihnen unter Zuhause bei „Familie“ ein Nest","🎲 Jedes Kitten ist einzigartig: Fell, Seltenheit und Fähigkeiten kommen von Mama und Papa","🐾 Gib ihm einen Namen und zieh es groß","📖 Im Steckbrief siehst du Eltern und Kinder","❤️ Du hast jetzt Leben, die sich von selbst auffüllen. Im Katzendorf kannst du dir neue verdienen","🧩 Drei neue Rätsel: Wortsalat, Wortsuche und Pfotenspur","🤚 Nimm dir Zeit für deine Katze: streicheln, kämmen, füttern und spielen mit dem Finger"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
+window.CAT_APP={"code":23,"name":"1.21","neu":["🏆 Mondlevel und Mondsterne zählen jetzt in der Rangliste mit","🌙 Warst du auf dem Mond? Dann gehört dir der Mond-Rahmen fürs Profil. Du kannst ihn wählen, musst aber nicht","⏳ Was für heute erledigt ist, wird grau und zeigt, wann es wieder geht","🐾 Neuer Balken: Du siehst jetzt genau, wie weit es bis zum nächsten Katzenlevel ist","⭐ Auch beim Spielerlevel stehen jetzt Zahlen im Balken","🚀 Ab Level 80 fliegt deine Katze mit der Rakete zum Mond: 150 neue Level warten","🫧 Schwebende Buchstaben, Sternbilder, Kratermemo und Meteore. Achte auf deinen Sauerstoff!","👾 Zehn Mondbosse bewachen ihre Gebiete","🌙 Fünf neue Katzen gibt es nur auf dem Mond","🧺 Deine Katzen können Kitten bekommen! Bau ihnen unter Zuhause bei „Familie“ ein Nest","🎲 Jedes Kitten ist einzigartig: Fell, Seltenheit und Fähigkeiten kommen von Mama und Papa","🐾 Gib ihm einen Namen und zieh es groß","📖 Im Steckbrief siehst du Eltern und Kinder"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
 /* Cat Rescue: Rangliste, Erfolgsvergleich, Spielstand-Sicherung, Online-Bestenliste.
    Eigenes Skript, wird NACH dem Spielskript geladen. Nutzt aus dem Spiel nur:
    S, ERF, FIGUREN, $, sichern, ansicht, zeigeKarte, #modi, #haus.
@@ -9183,7 +9217,9 @@ const RAHMEN=[["Holz",0,,,"#b9793f"],["Himmel",120,,,"#6fd0ff"],["Rosa",120,,,"#
   ["Eis",{g:4},w=>w.l>=80,"80 Level","conic-gradient(#fff,#8fdcff,#e8fbff,#4fb2f0,#fff)","❄️"],
   ["Galaxie",{g:6},w=>w.l>=120,"120 Level","conic-gradient(#2b1a6b,#b04dff,#1b2f8f,#ff6bd0,#2b1a6b)","🌌"],
   ["Krone",{g:10},w=>w.s>=300,"300 Sterne","linear-gradient(135deg,#ffe27a,#c97a00,#ffe27a)","👑"],
-  ...EVENTGABEN.map(([n,z,r,f])=>[r,{g:5},medaille(n),z+" "+n,"conic-gradient("+f+")",z])];
+  ...EVENTGABEN.map(([n,z,r,f])=>[r,{g:5},medaille(n),z+" "+n,"conic-gradient("+f+")",z]),
+  /* Geschenk: Preis 0 mit Bedingung heißt, er gehört einem, sobald die Bedingung erfüllt ist */
+  ["Mond",0,()=>!!S.mond?.da,"Flug zum Mond","conic-gradient(#fffbe0,#b9c0e8,#6a6fb0,#fff3b0,#8f97d0,#fffbe0)","🌙"]];
 /* Hintergründe: [Name, Preis, Bedingung, Text dazu, hell, dunkel, Motive] */
 const FARBEN=[["Blau",0,,,"#8fd3ff","#3b6fc0"],["Lila",100,,,"#d9b3ff","#6a35c9"],["Rosa",100,,,"#ffc2dd","#e0508f"],["Grün",100,,,"#c2f5a8","#3a9a4a"],["Orange",100,,,"#ffdf9e","#ef7f1a"],["Türkis",100,,,"#b0fff0","#1a9c9c"],["Rot",100,,,"#ffb3a8","#c42f3a"],["Nacht",200,,,"#5b5fa8","#141640"],
   ...EVENTGABEN.map(([n,z,,,b,c1,c2,m])=>[b,500,medaille(n),z+" "+n,c1,c2,m])];
@@ -9213,7 +9249,12 @@ const titelVon=f=>TITEL[profilLesen(f).t][0];
 function profilKarte(f,name,gr=84){const k=neu("div",null,"liga-pk");k.append(avatar(f,gr),neu("b",name),neu("small",titelVon(f)));return k}
 /* Montag dieser Woche als fortlaufende Zahl, für alle gleich (Ortszeit) */
 const woche=()=>{const d=new Date();return Math.floor((Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)+3)/7)};
-const punkte=()=>S.sterne.reduce((a,b)=>a+(b||0),0)*100+S.erf.length*250+(S.gerettet||0)*20;
+/* Mond: Level und Sterne zählen überall mit. Im Feld e steht zusätzlich "M-" + je zwei Zeichen Level und Sterne (Basis 36),
+   damit Karte und Vergleich Erde und Mond trennen können. Ältere Versionen überlesen das. */
+const mondZahl=()=>{const s=(Array.isArray(S.mond?.s)?S.mond.s:[]).filter(Boolean);return{l:s.length,s:s.reduce((a,b)=>a+b,0)}};
+const mondCode=()=>{const m=mondZahl(),z=n=>n.toString(36).padStart(2,"0");return m.l?",M-"+z(m.l)+z(m.s):""};
+const mondLesen=x=>{const m=/(?:^|,)M-([0-9a-z]{2})([0-9a-z]{2})(?:,|$)/.exec(x.e||"");return m?{l:Math.min(150,x.l,parseInt(m[1],36)),s:Math.min(450,x.s,parseInt(m[2],36))}:{l:0,s:0}};
+const punkte=()=>(S.sterne.reduce((a,b)=>a+(b||0),0)+mondZahl().s)*100+S.erf.length*250+(S.gerettet||0)*20;
 function liga(){
   const l=S.liga??={};
   l.id??=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,"0")).join("");
@@ -9237,9 +9278,9 @@ const levelLesen=v=>LV_LANG.test(v)?v.match(/../g).map(t=>{const w=ZIFF.indexOf(
 const NEUE=["d","v","x","b1","b2","b3","b4"];
 function ich(){
   const l=liga(),p=punkte();
-  return{i:l.id,n:l.name||"Du",p,w:Math.max(0,p-l.start),k:l.woche,s:S.sterne.reduce((a,b)=>a+(b||0),0),
-    l:S.sterne.filter(Boolean).length,g:S.gerettet||0,t:S.tserie||0,f:profilCode(),/* Das Haus reist in der Erfolgsliste mit: Unbekannte Einträge überlesen alle Versionen, neue Regeln sind nicht nötig */
-    e:S.erf.join(",")+","+hausCode()+(window.geschenkCode?.()||""),
+  return{i:l.id,n:l.name||"Du",p,w:Math.max(0,p-l.start),k:l.woche,s:S.sterne.reduce((a,b)=>a+(b||0),0)+mondZahl().s,
+    l:S.sterne.filter(Boolean).length+mondZahl().l,g:S.gerettet||0,t:S.tserie||0,f:profilCode(),/* Das Haus reist in der Erfolgsliste mit: Unbekannte Einträge überlesen alle Versionen, neue Regeln sind nicht nötig */
+    e:S.erf.join(",")+mondCode()+","+hausCode()+(window.geschenkCode?.()||""),
     ...levelwerte(),x:zahl(l.siege,99999),b1:zahl(S.fangrekord,9999999),b2:zahl(S.rekorde?.turm,9999999),b3:zahl(S.rekorde?.mond,9999999),b4:zahl(S.rekorde?.konzert,9999999)};
 }
 /* Fremde Karten nie ungeprüft übernehmen */
@@ -9325,8 +9366,8 @@ const LISTEN={
   w:["p","Diese Woche","r",pkt,"Die Wochenwertung startet jeden Montag neu. So hat jeder wieder die Chance auf Gold."],
   p:["p","Gesamt","p",pkt,"Punkte gibt es für Sterne, Erfolge und gerettete Katzen."],
   x:["p","Duellsiege","x",stk,"Wer hat die meisten Online-Duelle gewonnen?"],
-  l:["l","Level","l",n=>"Level "+n,"Wer ist am weitesten? Gezählt werden geschaffte Level."],
-  s:["l","Sterne","s",n=>n+" ⭐","Alle Sterne aus den Leveln zusammen."],
+  l:["l","Level","l",n=>n+" Level","Wer ist am weitesten? Gezählt werden geschaffte Level auf der Erde und auf dem Mond."],
+  s:["l","Sterne","s",n=>n+" ⭐","Alle Sterne von der Erde und vom Mond zusammen."],
   d:["l","Zeit","d",sekunden,"Deine Bestzeit pro Level im Durchschnitt. Du bist dabei, sobald du "+VERSUCHE_NOETIG+" Level auf Zeit geschafft hast. Gemessen wird ab dieser Version, ältere Level kannst du einfach noch einmal spielen."],
   b1:["b","🐟 Fischregen","b1",pkt,"Dein Rekord im Fischregen."],
   b2:["b","🐈 Katzenturm","b2",pkt,"Dein Rekord im Katzenturm."],
@@ -9444,7 +9485,7 @@ function vergleich(x){
     r.append(ca);if(x)r.append(cb);t.append(r)};
   zeile("","Du",x&&x.n,true);
   const y=x||m;
-  for(const[n,f] of[["🏆 Punkte",o=>o.p],["📅 Diese Woche",wochenwert],["⭐ Sterne",o=>o.s],["🗺️ Level geschafft",o=>o.l],["🐈 Gerettet",o=>o.g],["🔥 Tagesserie",o=>o.t],["⚔️ Duellsiege",o=>o.x],["🐟 Fischregen",o=>o.b1],["🐈 Katzenturm",o=>o.b2],["🌙 Mondsprung",o=>o.b3],["🎵 Konzert",o=>o.b4]])zeile(n,f(m),f(y));
+  for(const[n,f] of[["🏆 Punkte",o=>o.p],["📅 Diese Woche",wochenwert],["⭐ Sterne",o=>o.s],["🗺️ Level geschafft",o=>o.l],["🌙 davon auf dem Mond",o=>mondLesen(o).l],["🐈 Gerettet",o=>o.g],["🔥 Tagesserie",o=>o.t],["⚔️ Duellsiege",o=>o.x],["🐟 Fischregen",o=>o.b1],["🐈 Katzenturm",o=>o.b2],["🌙 Mondsprung",o=>o.b3],["🎵 Konzert",o=>o.b4]])zeile(n,f(m),f(y));
   zeile("⏱ Zeit pro Level",m.d?sekunden(m.d):"–",y.d?sekunden(y.d):"–");
   if(x&&m.d&&y.d&&m.d!==y.d)t.lastChild.children[m.d<y.d?1:2].className="liga-besser";
   box.append(kasten(null,t));
@@ -9491,7 +9532,7 @@ function auswahl(teil,w){
   const frei=gekauft(),kurz=t=>t.replace(/^\S+ /,"");
   if(teil==="k")return FIGUREN.filter(f=>KATZEN.includes(f[0])).map(([v,n,preis,,wie])=>({v,name:kurz(n),da:!v||(S.kauf||[]).includes(n)||frei.includes("k"+v),offen:!wie,preis,wie:wie?wie.includes("Login-Serie")?"Login-Serie":wie.replace(/^\S+ /,""):"",kauf(){(S.kauf??=[]).push(n)}}));
   if(teil==="h")return HUETE.filter(h=>KOSTUEME.includes(h[0])).map(([v,name,preis,,wie])=>({v,name,da:!v||(S.huete||[]).includes(v)||frei.includes("h"+v),offen:!wie,preis,wie:wie?"Login-Serie":"",kauf(){(S.huete??=[]).push(v)}}));
-  return{r:RAHMEN,c:FARBEN,t:TITEL}[teil].map(([name,preis,ok,wie],v)=>({v,name,da:!preis||frei.includes(teil+v),offen:!ok||ok(w),preis,wie,kauf(){frei.push(teil+v)}}));
+  return{r:RAHMEN,c:FARBEN,t:TITEL}[teil].map(([name,preis,ok,wie],v)=>({v,name,da:!preis&&(!ok||ok(w))||frei.includes(teil+v),offen:!ok||ok(w),preis,wie,kauf(){frei.push(teil+v)}}));
 }
 function profilSeite(){
   const l=liga(),p=profil(),w=ich(),liste=auswahl(profilTeil,w),y=scrollY;leer();box.append(neu("h2","🎨 Mein Profil"));
@@ -9500,7 +9541,7 @@ function profilSeite(){
   const nimm=o=>{l.profil={...p,[profilTeil]:o.v};probe=null;sichern();profilSeite();profilMelden()};
   const m=neu("div",null,"liga-kauf");m.setAttribute("aria-live","polite");
   if(x){
-    if(!x.offen)m.append(neu("p","🔒 "+x.name+": "+(x.wie==="Login-Serie"?"Das gibt es nur in der Login-Serie.":x.wie.startsWith("Boss ")?"Diese Katze gibt es nur auf dem Mond. Besiege dort den "+x.wie+".":(EVENTGABEN.some(e=>x.wie===e[1]+" "+e[0])?"Schaffe zuerst das Event „"+x.wie+"“, ":"Du brauchst zuerst: "+x.wie+", ")+"dann kostet es "+preisText(x.preis)+".")));
+    if(!x.offen)m.append(neu("p","🔒 "+x.name+": "+(x.wie==="Login-Serie"?"Das gibt es nur in der Login-Serie.":!x.preis&&x.wie==="Flug zum Mond"?"Flieg ab Level 80 zum Mond, dann bekommst du ihn geschenkt.":x.wie.startsWith("Boss ")?"Diese Katze gibt es nur auf dem Mond. Besiege dort den "+x.wie+".":(EVENTGABEN.some(e=>x.wie===e[1]+" "+e[0])?"Schaffe zuerst das Event „"+x.wie+"“, ":"Du brauchst zuerst: "+x.wie+", ")+"dann kostet es "+preisText(x.preis)+".")));
     else if(!reicht(x.preis))m.append(neu("p","🔒 "+x.name+" kostet "+preisText(x.preis)+". Dir fehlen noch "+fehltText(x.preis)+"."),knopf("Zur Wechselstube",()=>{probe=null;laden();scrollTo(0,0);document.querySelector(".wechsel")?.scrollIntoView({block:"center"})}));
     else m.append(knopf("🔓 "+x.name+" für "+preisText(x.preis)+" freischalten",()=>{if(x.da||!reicht(x.preis))return;zahle(x.preis);x.kauf();zeigGems();konfetti();ton([523,659,784,1047]);nimm(x)}));
   }else m.append(neu("p","Tippe etwas an, um es anzuprobieren. Du hast "+S.gems+" 💎 und "+goldText(goldStand())+"."));
@@ -9523,6 +9564,13 @@ function profilSeite(){
 }
 /* Kopfbild neu malen und die Änderung gebündelt melden */
 let profilUhr;
+/* Wer auf dem Mond war, bekommt den Mond-Rahmen einmal gezeigt. Er wird nur auf Wunsch gleich benutzt */
+setInterval(()=>{
+  const l=S.liga;if(!S.mond?.da||!l?.name||l.mondgabe||document.hidden||besetzt()||$("mond").hidden&&$("karte").hidden||performance.now()<5000)return;
+  l.mondgabe=1;sichern();const r=RAHMEN.findIndex(x=>x[0]==="Mond"),o=fenster("🎁 Ein Geschenk vom Mond",'<div class="liga-gaben"></div><p>Der Mond-Rahmen für dein Profil gehört jetzt dir. Alle sehen ihn in der Rangliste und im Online-Duell. Du kannst ihn jederzeit unter „Mein Profil“ wählen.</p><div class="reihe"><button class="hin">🌙 Gleich benutzen</button></div>');
+  o.classList.add("epauf");o.querySelector(".liga-gaben").append(avatar({...profil(),r},110));o.querySelector(".zu").textContent="Später";ton([523,659,784,1047]);
+  o.querySelector(".hin").onclick=()=>{o.remove();l.profil={...profil(),r};sichern();profilMelden();window.meldung?.("🌙 Dein neuer Rahmen ist dran")};
+},1500);
 function profilMelden(){kopfbild();clearTimeout(profilUhr);profilUhr=setTimeout(()=>hochladen(true),2500)}
 const kopfKnopf=knopf(null,()=>{clearTimeout(timer);ende=true;ansicht("liga");probe=null;liga().name?profilSeite():zeige();scrollTo(0,0)});
 kopfKnopf.id="liga-ich";kopfKnopf.setAttribute("aria-label","Mein Profil");
@@ -9761,7 +9809,7 @@ function hochladen(sofort){
   gemeldet=Date.now();online.senden().catch(()=>{gemeldet=0});
 }
 /* ---------- Katzendorf ----------  Mitspieler ziehen als Nachbarn ein */
-const nachbar=x=>{const p=profilLesen(x.f);return{i:x.i,n:x.n,k:p.k,hut:p.h,l:x.l,g:gabenLesen(x.e),b:baumLesen(x.e),h:hausLesen(x.e.split(",").find(t=>t.startsWith("H-")))||hausErsatz(x.i)}};
+const nachbar=x=>{const p=profilLesen(x.f);return{i:x.i,n:x.n,k:p.k,hut:p.h,l:x.l-mondLesen(x).l,g:gabenLesen(x.e),b:baumLesen(x.e),h:hausLesen(x.e.split(",").find(t=>t.startsWith("H-")))||hausErsatz(x.i)}};
 function dorfListe(){
   const l=liga(),alle=new Map(online.spieler);for(const f of l.freunde)if(!alle.has(f.i))alle.set(f.i,f);alle.delete(l.id);
   const freund=new Set(l.freunde.map(f=>f.i));
