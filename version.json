@@ -1,7 +1,9 @@
 {
-  "code": 24,
-  "name": "1.22",
+  "code": 25,
+  "name": "1.23",
   "neu": [
+    "☁️ Neue Welten liegen jetzt unter Wolken. Erreichst du eine, ziehen die Wolken auf und deine Katze feiert mit dir",
+    "🌙 Was dich auf dem Mond erwartet, erfährst du erst dort",
     "📱 Für iPhone und iPad: Das Spiel lässt sich aus Safari auf den Home-Bildschirm legen und startet dann wie eine App",
     "🏆 Mondlevel und Mondsterne zählen jetzt in der Rangliste mit",
     "🌙 Warst du auf dem Mond? Dann gehört dir der Mond-Rahmen fürs Profil. Du kannst ihn wählen, musst aber nicht",
@@ -12,9 +14,7 @@
     "🫧 Schwebende Buchstaben, Sternbilder, Kratermemo und Meteore. Achte auf deinen Sauerstoff!",
     "👾 Zehn Mondbosse bewachen ihre Gebiete",
     "🌙 Fünf neue Katzen gibt es nur auf dem Mond",
-    "🧺 Deine Katzen können Kitten bekommen! Bau ihnen unter Zuhause bei „Familie“ ein Nest",
-    "🎲 Jedes Kitten ist einzigartig: Fell, Seltenheit und Fähigkeiten kommen von Mama und Papa",
-    "🐾 Gib ihm einen Namen und zieh es groß"
+    "🧺 Deine Katzen können Kitten bekommen! Bau ihnen unter Zuhause bei „Familie“ ein Nest"
   ],
   "web": "https://kloeppl.github.io/cat-rescue/",
   "apk": "https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk",

@@ -846,6 +846,18 @@ body[data-v=mond]{background:linear-gradient(#070a20,#232a5c)}#mond{display:flex
 /* Festfeuerwerk der Karte stört beim Buchstabensuchen */
 body:has(.mondspiel) #njfeuer{display:none}
 </style>
+<style>
+/* ===== Welten Stück für Stück ===== */
+#map .nebel{filter:none;cursor:pointer}#map .nebel:active{transform:none}#map .nebel .nfrage{font-size:54px;fill:#4a78c8}#map .nebel .ntitel{font-size:21px;fill:#1f3f7a}#map .nebel .nzeile{font-size:15px;fill:#24406e}#map .nebel .nklein{font-size:13px;fill:#4a5f86}
+.nebel circle{animation:none!important}
+.gebiet.staub{min-height:0;padding:20px 16px;text-align:center;filter:none;border-style:dashed;background:radial-gradient(circle at 20% 30%,#ffffff22,transparent 40%),radial-gradient(circle at 80% 70%,#ffffff26,transparent 45%),linear-gradient(#4a4a68,#2c2c48)}.sfrage{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 8px;border-radius:50%;font-size:2.3rem;font-weight:bold;color:#3a3a5c;background:radial-gradient(circle at 40% 30%,#fff,#b9b9cf)}
+#rad.weltgruss{overflow:hidden;align-items:end;place-items:end center;padding:0 12px calc(env(safe-area-inset-bottom,0px) + 16px);background:#8fc0f0}#rad.mondgruss{background:#14163a}
+.weltgruss>.wbild{position:absolute;inset:0;width:auto;max-width:none;padding:0;margin:0;border-radius:0;background:none;box-shadow:none;animation:none;transform:scale(1.25);transition:transform 2.2s .3s ease-out}.weltgruss.offen>.wbild{transform:none}.wbild canvas,.wkarte,.wkarte svg{display:block;width:100%;height:100%}.wkarte #map{border-radius:0;box-shadow:none}.wkarte *{animation:none!important;filter:none!important}
+.weltgruss>.wwolken{position:absolute;inset:0;width:auto;max-width:none;padding:0;margin:0;background:none;box-shadow:none;border-radius:0;animation:none;pointer-events:none}.wwolken i{position:absolute;top:var(--y);width:76%;height:25%;border-radius:50%;background:radial-gradient(ellipse at 45% 32%,#fff 30%,#dbe9ff 70%);box-shadow:0 14px 26px #2b5a9a44;transition:transform 1.7s var(--d) cubic-bezier(.5,0,.3,1),opacity 1.7s var(--d)}.wwolken .l{left:-18%}.wwolken .r{right:-18%}.mondgruss .wwolken i{background:radial-gradient(ellipse at 45% 32%,#c9c9da 30%,#8a8aa6 70%)}.offen .wwolken .l{transform:translateX(-130%) scale(1.2);opacity:.3}.offen .wwolken .r{transform:translateX(130%) scale(1.2);opacity:.3}
+.weltgruss>.wkatze{position:absolute;left:50%;bottom:52%;z-index:1;width:130px;padding:0;margin:0 0 0 -65px;background:none;box-shadow:none;animation:none;opacity:0;transform:translateY(60px) scale(.4)}.weltgruss.offen>.wkatze{opacity:1;transform:none;transition:.6s 1.2s cubic-bezier(.3,1.6,.5,1)}.wkatze>svg{width:130px;height:140px}
+.weltgruss>.wkasten{position:relative;z-index:2;opacity:0;transform:translateY(40px)}.weltgruss.offen>.wkasten{opacity:1;transform:none;transition:.5s 1.3s}.wgratul{display:block;text-align:center;font-weight:bold;letter-spacing:.02em}.wlos{display:block;width:100%;border:0;border-radius:16px;padding:14px;font-weight:bold;font-size:1.1rem;color:#432100;background:linear-gradient(#ffc93d,#e58a10);box-shadow:0 5px 0 #8f5200,inset 0 2px 0 #fff9}#rad.weltgruss .zu{margin-top:12px;color:#fff;background:#ffffff2b;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.weltgruss *{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
 </head>
 <body>
 <main>
@@ -7128,7 +7140,7 @@ const pos=i=>[[60,170,280,170][i%4],(KARTE-1-i)*74+90];
 function el(n,a,p,t){const e=document.createElementNS("http://www.w3.org/2000/svg",n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;p.append(e);return e}
 function setzen(i){const[x,y]=pos(i);$("figur").style.transform=`translate(${x-(x<100?31:36)}px,${y+16}px)`}
 function karte(){
-  KARTE=Math.min(MAX,6*(Math.floor(offen()/6)+3));const m=$("map"),HOEHE=KARTE*74+40;m.textContent="";m.setAttribute("viewBox","0 0 340 "+HOEHE);
+  KARTE=Math.min(MAX,6*((S.tor??Math.floor(offen()/6))+2));const m=$("map"),HOEHE=KARTE*74+40;m.textContent="";m.setAttribute("viewBox","0 0 340 "+HOEHE);
   const ORTE=[["Wiese","#8fd16a","🌷","🐑","🏡"],["Wald","#3f8a52","🌲","🦊","🍄"],["Wüste","#f0c46a","🌵","🐫","☀️"],["Tropen","#3fc4c0","🌴","🦜","🥥"],["Schnee","#dbe9ff","⛄","🐧","🏔️"],["Kirschgarten","#ffc9de","🌸","🦢","⛩️"],["Zuckerland","#ff9fd6","🍭","🧁","🍩"],["Spukwald","#6b4a94","🎃","👻","🦇"],["Unterwasser","#2f9fd0","🐠","🐙","🐬"],["Weltall","#3b2c80","🪐","🚀","👽"],...NEUWELT.map(w=>[w.name,w.farbe,...w.deko])];
   ORTE.slice(0,KARTE/6).forEach(([name,farbe,...deko],k)=>{
     const top=(KARTE-6-6*k)*74+40;
@@ -7744,7 +7756,7 @@ function geschafft(){
 }
 function albumZeigen(o){
   S.album??=[];const d=document.createElement("div");
-  d.innerHTML=`<h2>📖 Sammelalbum ${S.album.length}/${ALBUM.length*5}</h2>`+ALBUM.map(([n,l],w)=>`<span class="albumname">${n}</span><div class="album">${l.map((b,i)=>S.album.includes(w+"-"+i)?`<div>${b}</div>`:'<div class="fehlt">?</div>').join("")}</div>`).join("")+`<h2>⚔️ Besiegte Bosse ${(S.bosse||[]).length}/${BOSSE.length}</h2><div class="album bosse">${BOSSE.map((b,i)=>(S.bosse||[]).includes(i)?`<div>${b[1]}<small>${b[2]}</small></div>`:'<div class="fehlt">?</div>').join("")}</div><h2>🏅 Medaillen</h2><p>${(S.medaillen||[]).join("<br>")||"Noch keine. Schaffe das aktuelle Event!"}</p>`;
+  d.innerHTML=`<h2>📖 Sammelalbum ${S.album.length}/${ALBUM.length*5}</h2>`+ALBUM.map(([n,l],w)=>`<span class="albumname">${w>S.tor&&!S.album.some(x=>x.startsWith(w+"-"))?`Welt ${w+1} ist noch verborgen`:n}</span><div class="album">${l.map((b,i)=>S.album.includes(w+"-"+i)?`<div>${b}</div>`:'<div class="fehlt">?</div>').join("")}</div>`).join("")+`<h2>⚔️ Besiegte Bosse ${(S.bosse||[]).length}/${BOSSE.length}</h2><div class="album bosse">${BOSSE.map((b,i)=>(S.bosse||[]).includes(i)?`<div>${b[1]}<small>${b[2]}</small></div>`:'<div class="fehlt">?</div>').join("")}</div><h2>🏅 Medaillen</h2><p>${(S.medaillen||[]).join("<br>")||"Noch keine. Schaffe das aktuelle Event!"}</p>`;
   o.append(d);
 }
 function karteMitte(){const f=$("rahmen");f.scrollTop=pos(position)[1]*f.clientWidth/340-f.clientHeight*.6}
@@ -8490,8 +8502,8 @@ function torPruefen(k){
   S.tor=k;S.gems+=40;if(lebenStand()<lebenVoll())S.leben={n:lebenVoll(),seit:Date.now()};sichern();zeigGems();return"neu";
 }
 function torFenster(k){
-  const w=k-1,hat=weltSterne(w),ziel=torZiel(),l=[0,1,2,3,4,5].map(j=>6*w+j).filter(i=>(S.sterne[i]||0)<3).sort((a,b)=>S.sterne[a]-S.sterne[b]).slice(0,4);
-  const o=fenster("Das Sternentor ist noch zu",`<div class="torbild">⭐<b>${hat}/${ziel}</b></div><p>Für ${ALBUM[k][0]} brauchst du ${ziel} Sterne aus ${ALBUM[w][0]}. Es ${ziel-hat===1?"fehlt noch 1":"fehlen noch "+(ziel-hat)}. Hier kannst du sie holen:</p><div class="torlevel">${l.map(i=>`<button data-i="${i}"><b>${i+1}</b><small>${"★".repeat(S.sterne[i]||0)+"☆".repeat(3-(S.sterne[i]||0))}</small></button>`).join("")}</div>`);
+  const w=k-1,hat=weltSterne(w),ziel=torZiel(),l=[0,1,2,3,4,5].map(j=>6*w+j).filter(i=>i<=S.sterne.length&&(S.sterne[i]||0)<3).sort((a,b)=>(S.sterne[a]||0)-(S.sterne[b]||0)).slice(0,4);
+  const o=fenster("Das Sternentor ist noch zu",`<div class="torbild">⭐<b>${hat}/${ziel}</b></div><p>Für die nächste Welt brauchst du ${ziel} Sterne aus ${ALBUM[w][0]}. Es ${ziel-hat===1?"fehlt noch 1":"fehlen noch "+(ziel-hat)}. Hier kannst du sie holen:</p><div class="torlevel">${l.map(i=>`<button data-i="${i}"><b>${i+1}</b><small>${"★".repeat(S.sterne[i]||0)+"☆".repeat(3-(S.sterne[i]||0))}</small></button>`).join("")}</div>`);
   o.classList.add("torda");o.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{o.remove();gehe(+b.dataset.i)});
 }
 function weltNeu(k){
@@ -9085,9 +9097,82 @@ setInterval(()=>{
 },1000);
 eventZeigen();
 </script>
+<script>
+/* ---- Welten Stück für Stück ---- Auf der Karte liegt die nächste Welt unter Wolken, weitere sind gar nicht zu sehen.
+   Geöffnet wird über das Sternentor (S.tor, leben.js), auf dem Mond über den Boss davor.
+   S.mond.tor = höchstes begrüßtes Mondgebiet. Was ein alter Spielstand schon erreicht hat, gilt als begrüßt. */
+if(!Number.isFinite(S.mond.tor))S.mond.tor=Math.min(GEBIETE.length-1,Math.floor(S.mond.s.length/JEGEBIET));
+
+/* Wolkendecke über der nächsten Erdwelt */
+function nebelMalen(){
+  const m=$("map");m.querySelector(".nebel")?.remove();const k=S.tor+1;if(6*k>=KARTE)return;
+  const top=(KARTE-6-6*k)*74+40,w=k-1,da=[0,1,2,3,4,5].filter(j=>S.sterne[6*w+j]).length,hat=weltSterne(w),ziel=torZiel(),wer=mitspieler.filter(x=>x.l>=6*k),g=el("g",{class:"nebel",role:"button",tabindex:0,"aria-label":"Die nächste Welt ist noch verborgen"},m);
+  let s=`<defs><linearGradient id="nebelf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb4ea"/><stop offset=".6" stop-color="#c3d9fb"/><stop offset="1" stop-color="#f4f9ff"/></linearGradient></defs><rect x="0" y="${top-2}" width="340" height="432" fill="url(#nebelf)"/>`;
+  for(let r=0;r<6;r++)for(let i=0;i<5;i++)s+=`<ellipse cx="${i*84+(r%2)*42}" cy="${top+50+r*72}" rx="58" ry="27" fill="#fff" opacity="${.16+r*.09}"/>`;
+  for(let i=0;i<8;i++)s+=`<ellipse cx="${i*49}" cy="${top+428-i%2*9}" rx="36" ry="23" fill="${i%2?"#fff":"#eaf3ff"}"/>`;
+  s+=`<circle cx="170" cy="${top+118}" r="44" fill="#ffffffd9" stroke="#8fb0e6" stroke-width="4"/><text x="170" y="${top+136}" class="nfrage">?</text><text x="170" y="${top+194}" class="ntitel">Welt ${k+1} ist verborgen</text>
+  <rect x="42" y="${top+212}" width="256" height="${wer.length?96:72}" rx="18" fill="#ffffffe6"/><text x="170" y="${top+239}" class="nzeile">${da===6?"✅":"🐾"} ${da} von 6 Leveln geschafft</text><text x="170" y="${top+267}" class="nzeile">${hat>=ziel?"✅":"⭐"} ${Math.min(hat,ziel)} von ${ziel} Sternen gesammelt</text>${wer.length?`<text x="170" y="${top+294}" class="nklein"></text>`:""}`;
+  g.innerHTML=s;if(wer.length){const n=wer[0].n;g.querySelector(".nklein").textContent=wer.length>1?`👥 ${wer.length} Mitspieler sind schon dort`:`👥 ${n.length>12?n.slice(0,11)+"…":n} ist schon dort`}
+  const tun=()=>{if(da===6)hat>=ziel?gehe(6*k):torFenster(k);else{ton([440,520]);meldung(`☁️ Schaffe noch ${6-da} Level in ${ALBUM[w][0]}, dann lichten sich die Wolken`)}};g.onclick=tun;g.onkeydown=e=>{if(e.key==="Enter")tun()};
+  /* über Levelpunkten und Mitspielern, unter Tor und eigener Katze */
+  for(const q of[".tor","#figur"]){const e=m.querySelector(q);if(e)m.append(e)}
+}
+const mitNebel=mitspielerMalen;mitspielerMalen=function(){mitNebel();nebelMalen()};
+const karteNebel=karte;karte=function(){karteNebel();nebelMalen()};
+/* Ohne genug Sterne bleibt die Katze vor den Wolken sitzen */
+const torFensterAlt=torFenster;torFenster=function(k){if(position>=6*k){position=6*k-1;setzen(position)}torFensterAlt(k)};
+
+/* Großer Auftritt: Wolken ziehen auf, dahinter liegt die neue Welt */
+function weltGruss(o_){
+  const o=fenster(o_.titel,"");o.classList.add("weltgruss");if(o_.mond)o.classList.add("mondgruss");const box=o.firstElementChild;box.classList.add("wkasten");const zu=o.querySelector(".zu");
+  o.insertAdjacentHTML("beforeend",`<div class="wbild"></div><div class="wwolken" aria-hidden="true">${Array.from({length:14},(_,i)=>`<i class="${i%2?"r":"l"}" style="--y:${(i>>1)*15-6}%;--d:${(i*37%5)*.07}s"></i>`).join("")}</div><div class="wkatze"></div>`);
+  o.querySelector(".wbild").append(o_.bild);o.querySelector(".wkatze").append(o_.katze);
+  box.querySelector("h2").insertAdjacentHTML("beforebegin",'<small class="wgratul">Herzlichen Glückwunsch!</small>');zu.parentNode.insertAdjacentHTML("beforebegin",`<p>${o_.text}</p><div class="eplohn">${o_.lohn.map(x=>`<span>${x}</span>`).join("")}</div><button class="wlos">Los geht’s!</button>`);
+  zu.textContent="Erst die Karte ansehen";o.querySelector(".wlos").onclick=()=>{o.remove();o_.los()};
+  ton([392,523]);setTimeout(()=>{if(!o.isConnected)return;o.classList.add("offen");ton([523,659,784,1047,1319]);setTimeout(()=>{if(o.isConnected)konfetti()},700)},450);
+}
+weltNeu=function(k){
+  /* Ausschnitt der frisch gemalten Karte als Bild. Die Kopie behält die Kennung map wegen der Farben, $("map") findet weiter das Original davor */
+  const top=(KARTE-6-6*k)*74+40,m=$("map").cloneNode(true);m.removeAttribute("role");m.querySelectorAll(".nebel,.tor,.mit,.mitwolke,#figur,.wolke,.mondweg").forEach(x=>x.remove());m.querySelectorAll("[tabindex]").forEach(x=>x.removeAttribute("tabindex"));m.setAttribute("viewBox",`0 ${top} 340 900`);m.setAttribute("preserveAspectRatio","xMidYMin slice");m.setAttribute("aria-hidden","true");
+  const d=document.createElement("div");d.className="wkarte";d.append(m);
+  weltGruss({titel:"Neue Welt: "+ALBUM[k][0],bild:d,katze:katzenBild(S.figur||"",S.hut||""),text:`Du hast Welt ${k+1} von ${MAX/6} erreicht. ${katzenName()} ist stolz auf dich!`,lohn:["💎 +40","😺 Leben voll"],los:()=>gehe(6*k)});
+  karteMitte2(k);
+};
+function karteMitte2(k){position=6*k;setzen(position);const f=$("rahmen");f.scrollTop=pos(position)[1]*f.clientWidth/340-f.clientHeight*.6}
+/* Wer mit genug Sternen zur Karte kommt, wird dort empfangen */
+let karteSeit=0;
+setInterval(()=>{
+  /* kurz warten, damit ein Sprung über „Weiter“ schon gestartet ist und hier abgefangen wird */
+  if($("karte").hidden){karteSeit=0;return}if(!karteSeit){karteSeit=1;return}
+  if(document.hidden||besetzt()||performance.now()-gehtLos<2500||serieHeute()&&serieGezeigt!==heute())return;
+  const k=S.tor+1;if(6*k<MAX&&torPruefen(k)==="neu"){clearTimeout(timer);karte();weltNeu(k)}
+},700);
+
+/* ---- Mondkatzen ---- Vor der ersten Landung stehen sie nicht in FIGUREN, also auch nicht in Shop, Profil oder Zählern.
+   FELL und ART bleiben, damit Mondkatzen anderer Spieler richtig aussehen. */
+const MONDKATZEN=FIGUREN.filter(f=>MONDBOSSE.some(b=>b[6]===f[0]));
+function mondKatzenZeigen(){
+  for(const f of MONDKATZEN){const i=FIGUREN.indexOf(f),soll=S.mond.da||S.kauf?.includes(f[1]);
+    if(soll&&i<0){const k=FIGUREN.findIndex(x=>/^k_/.test(x[0]));FIGUREN.splice(k<0?FIGUREN.length:k,0,f)}else if(!soll&&i>=0)FIGUREN.splice(i,1)}
+}
+mondKatzenZeigen();
+
+/* ---- Mond ---- Das nächste Gebiet liegt im Mondstaub, nach dem Boss gibt es denselben Auftritt */
+const mondKarteTor=mondKarte;mondKarte=function(){
+  mondKatzenZeigen();mondKarteTor();if($("mond").hidden)return;const n=S.mond.s.length,g=Math.floor(n/JEGEBIET);
+  const zu=document.querySelector("#mondliste .gebiet.zu");
+  if(zu){const z=g+1,b=MONDBOSSE[z];zu.classList.add("staub");zu.innerHTML=`<div class="sfrage">?</div><h2>Gebiet ${z+1} ist verborgen</h2><p>Besiege ${MONDBOSSE[g][0]} in Level ${z*JEGEBIET}, dann legt sich der Mondstaub.</p>${b[6]?"<p>🎁 Dort wartet eine neue Katze.</p>":""}`}
+  if(g>S.mond.tor&&g<GEBIETE.length&&n<MONDMAX){
+    S.mond.tor=g;S.gems+=40;if(lebenStand()<lebenVoll())S.leben={n:lebenVoll(),seit:Date.now()};sichern();zeigGems();leisteZeigen();document.querySelector("#rad")?.remove();
+    const c=document.createElement("canvas");weltGruss({mond:true,titel:"Neues Gebiet: "+GEBIETE[g].n,bild:c,katze:astroKatze(),text:`Du hast Gebiet ${g+1} von ${GEBIETE.length} auf dem Mond erreicht. Hier treibt ${MONDBOSSE[g][0]} Unfug.`,lohn:["💎 +40","😺 Leben voll"],los:()=>mondStart(g*JEGEBIET)});
+    mondMalen(c,g,innerWidth,innerHeight,.62);
+  }
+};
+karte();
+</script>
 <script>/* rangliste.js, eingebaut */
 window.CAT_ONLINE={"projekt":"cat-rescue-27f73","key":"AIzaSyBAk-VeYp1Eq5fZsB5w3b1vigec0Eyhg3c"};
-window.CAT_APP={"code":24,"name":"1.22","neu":["📱 Für iPhone und iPad: Das Spiel lässt sich aus Safari auf den Home-Bildschirm legen und startet dann wie eine App","🏆 Mondlevel und Mondsterne zählen jetzt in der Rangliste mit","🌙 Warst du auf dem Mond? Dann gehört dir der Mond-Rahmen fürs Profil. Du kannst ihn wählen, musst aber nicht","⏳ Was für heute erledigt ist, wird grau und zeigt, wann es wieder geht","🐾 Neuer Balken: Du siehst jetzt genau, wie weit es bis zum nächsten Katzenlevel ist","⭐ Auch beim Spielerlevel stehen jetzt Zahlen im Balken","🚀 Ab Level 80 fliegt deine Katze mit der Rakete zum Mond: 150 neue Level warten","🫧 Schwebende Buchstaben, Sternbilder, Kratermemo und Meteore. Achte auf deinen Sauerstoff!","👾 Zehn Mondbosse bewachen ihre Gebiete","🌙 Fünf neue Katzen gibt es nur auf dem Mond","🧺 Deine Katzen können Kitten bekommen! Bau ihnen unter Zuhause bei „Familie“ ein Nest","🎲 Jedes Kitten ist einzigartig: Fell, Seltenheit und Fähigkeiten kommen von Mama und Papa","🐾 Gib ihm einen Namen und zieh es groß"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
+window.CAT_APP={"code":25,"name":"1.23","neu":["☁️ Neue Welten liegen jetzt unter Wolken. Erreichst du eine, ziehen die Wolken auf und deine Katze feiert mit dir","🌙 Was dich auf dem Mond erwartet, erfährst du erst dort","📱 Für iPhone und iPad: Das Spiel lässt sich aus Safari auf den Home-Bildschirm legen und startet dann wie eine App","🏆 Mondlevel und Mondsterne zählen jetzt in der Rangliste mit","🌙 Warst du auf dem Mond? Dann gehört dir der Mond-Rahmen fürs Profil. Du kannst ihn wählen, musst aber nicht","⏳ Was für heute erledigt ist, wird grau und zeigt, wann es wieder geht","🐾 Neuer Balken: Du siehst jetzt genau, wie weit es bis zum nächsten Katzenlevel ist","⭐ Auch beim Spielerlevel stehen jetzt Zahlen im Balken","🚀 Ab Level 80 fliegt deine Katze mit der Rakete zum Mond: 150 neue Level warten","🫧 Schwebende Buchstaben, Sternbilder, Kratermemo und Meteore. Achte auf deinen Sauerstoff!","👾 Zehn Mondbosse bewachen ihre Gebiete","🌙 Fünf neue Katzen gibt es nur auf dem Mond","🧺 Deine Katzen können Kitten bekommen! Bau ihnen unter Zuhause bei „Familie“ ein Nest"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
 /* Cat Rescue: Rangliste, Erfolgsvergleich, Spielstand-Sicherung, Online-Bestenliste.
    Eigenes Skript, wird NACH dem Spielskript geladen. Nutzt aus dem Spiel nur:
    S, ERF, FIGUREN, $, sichern, ansicht, zeigeKarte, #modi, #haus.
@@ -9542,7 +9627,9 @@ function auswahl(teil,w){
   const frei=gekauft(),kurz=t=>t.replace(/^\S+ /,"");
   if(teil==="k")return FIGUREN.filter(f=>KATZEN.includes(f[0])).map(([v,n,preis,,wie])=>({v,name:kurz(n),da:!v||(S.kauf||[]).includes(n)||frei.includes("k"+v),offen:!wie,preis,wie:wie?wie.includes("Login-Serie")?"Login-Serie":wie.replace(/^\S+ /,""):"",kauf(){(S.kauf??=[]).push(n)}}));
   if(teil==="h")return HUETE.filter(h=>KOSTUEME.includes(h[0])).map(([v,name,preis,,wie])=>({v,name,da:!v||(S.huete||[]).includes(v)||frei.includes("h"+v),offen:!wie,preis,wie:wie?"Login-Serie":"",kauf(){(S.huete??=[]).push(v)}}));
-  return{r:RAHMEN,c:FARBEN,t:TITEL}[teil].map(([name,preis,ok,wie],v)=>({v,name,da:!preis&&(!ok||ok(w))||frei.includes(teil+v),offen:!ok||ok(w),preis,wie,kauf(){frei.push(teil+v)}}));
+  return{r:RAHMEN,c:FARBEN,t:TITEL}[teil].map(([name,preis,ok,wie],v)=>({v,name,da:!preis&&(!ok||ok(w))||frei.includes(teil+v),offen:!ok||ok(w),preis,wie,kauf(){frei.push(teil+v)}}))
+    /* Den Mond-Rahmen verrät die Auswahl erst nach der ersten Landung */
+    .filter(o=>teil!=="r"||o.name!=="Mond"||o.da||!!S.mond?.da);
 }
 function profilSeite(){
   const l=liga(),p=profil(),w=ich(),liste=auswahl(profilTeil,w),y=scrollY;leer();box.append(neu("h2","🎨 Mein Profil"));
