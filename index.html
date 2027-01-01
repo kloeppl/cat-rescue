@@ -2294,7 +2294,7 @@ function hausLesen(c){
   return{gr:inDorf(HAEUSER,n(t[0])),dach:inDorf(DAECHER,n(t[1])),wand:inDorf(WAENDE,n(t[2])),garten:[...t.slice(3,9)].map(x=>x==="_"?"":GARTEN[n(x)]?.[0]||""),tap:[...t.slice(9,14)].map(x=>inDorf(TAPETEN,n(x))),pos};
 }
 /* Wer noch eine ältere App hat, bekommt eine Hütte in einer eigenen Farbe */
-const hausErsatz=i=>{const n=[...String(i)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);return{gr:0,dach:n%7,wand:(n>>4)%8,garten:["","tulpe","","","",""],tap:[0,0,0,0,0],pos:{},leer:true}};
+const hausErsatz=i=>{const n=[...String(i)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);return{gr:0,dach:n%7,wand:(n>>>4)%8,garten:["","tulpe","","","",""],tap:[0,0,0,0,0],pos:{},leer:true}};
 const dorfNeu=()=>{sichern();window.dorfGeaendert?.()};
 
 /* ---- Häuser zeichnen, Fußpunkt bei 0/0, etwa 70 breit ---- */
@@ -6549,7 +6549,7 @@ function dach3(b,br,ti,y,hh,f,ue=.45){/* Satteldach, First quer zur Kamera, mit 
 }
 function giebel3(b,br,ti,y,hh,f){const s=new DREI.Shape;s.moveTo(-ti/2,0);s.lineTo(ti/2,0);s.lineTo(0,hh);s.closePath();const g=new DREI.ExtrudeGeometry(s,{depth:br-.1,bevelEnabled:false});b.add(g,f,[-br/2+.05,y,0],[0,1.571,0])}
 function haus3(h,n){
-  const T=DREI,D=DAECHER[h.dach][1],W=WAENDE[h.wand][1].slice(0,7),W2=mix(W,"#7a5a4a",.2),g=new T.Group,b=bau3(),licht=bau3(),holz="#8a5a34",weiss="#fffaf0";let br,ti,vorn,hoch,tb=1.25,th=2.15,rauch=null;
+  const T=DREI,D=(DAECHER[h.dach]||DAECHER[0])[1],W=(WAENDE[h.wand]||WAENDE[0])[1].slice(0,7),W2=mix(W,"#7a5a4a",.2),g=new T.Group,b=bau3(),licht=bau3(),holz="#8a5a34",weiss="#fffaf0";let br,ti,vorn,hoch,tb=1.25,th=2.15,rauch=null;
   const wand=(x,z,w,hh,t)=>{b.kasten(w,hh,t,W,[x,hh/2,z]);b.kasten(w+.14,.42,t+.14,"#b9aca0",[x,.21,z])};
   const fenster=(x,y,z,s=1)=>{b.kasten(1.12*s,1.22*s,.14,weiss,[x,y,z],[0,0,0],.06);licht.kasten(.86*s,.96*s,.1,n?"#ffd97a":"#9fdcff",[x,y,z+.05],[0,0,0],.05);b.kasten(.07,.96*s,.1,weiss,[x,y,z+.08],[0,0,0],.03);b.kasten(.86*s,.07,.1,weiss,[x,y,z+.08],[0,0,0],.03);b.kasten(1.26*s,.13,.3,holz,[x,y-.68*s,z+.1],[0,0,0],.05);for(let i=-1;i<2;i++)b.kugel(.12,["#ff7fa8","#ffd84a","#ff7fa8"][i+1],[x+i*.34*s,y-.54*s,z+.18],[1,1,1],8)};
   const schorn=(x,y,z)=>{b.kasten(.7,1.7,.7,"#b06a55",[x,y,z]);b.kasten(.9,.24,.9,"#8d4f40",[x,y+.86,z]);rauch=[x,y+1.2,z]};
@@ -6722,12 +6722,12 @@ function dorf3d(d){
   so.castShadow=true;so.shadow.mapSize.set(2048,2048);Object.assign(so.shadow.camera,{left:-38,right:38,top:38,bottom:-38,near:1,far:110});so.shadow.bias=-.0008;so.shadow.normalBias=.06;so.shadow.autoUpdate=false;so.position.set(-22,48,24);so.target.position.set(0,0,6);szene.add(hl,so,so.target);
   const{fest,kreise,busch,kiste,deckel,erinnern,frei,ANGEL,eis}=umgebung3(J,jz,n);let kaesten=[];szene.add(fest);
   /* ---- Bewohner und Häuser ---- Es wird nur neu gebaut, was sich geändert hat, höchstens ein Haus je Bild */
-  let haeuser=Array(8).fill(null),leute=[],bauen=[],bereit=false;
+  const kaputt=new Set;let haeuser=Array(8).fill(null),leute=[],bauen=[],bereit=false;
   const weg=wegwerfen3;
   const figur=(f,hut,x,y,extra)=>{const k=katze3(f,hut,extra.kind);k.position.set(x,0,y);szene.add(k);R.initTexture(k.userData.offen);R.initTexture(k.userData.zu);const l={k,x,z:y,zx:x,zz:y,warte:Math.random()*4,herz:0,rich:0,lust:3+Math.random()*9,...extra};leute.push(l);return l};
   const schluessel=x=>x?JSON.stringify([x.ich,x.i,x.n,x.k,x.hut,x.h.gr,x.h.dach,x.h.wand,x.h.garten]):"frei";
   function hausBauen3(i){
-    const x=d.reihe()[i],[hx,hz]=PLATZ3[i],alt=haeuser[i],gr=new T.Group,key=schluessel(x);if(alt){weg(alt.gruppe);leute=leute.filter(l=>l.platz!==i||(weg(l.k),false))}szene.add(gr);
+    const x=kaputt.has(d.reihe()[i])?null:d.reihe()[i],[hx,hz]=PLATZ3[i],alt=haeuser[i],gr=new T.Group,key=schluessel(x);if(alt){weg(alt.gruppe);leute=leute.filter(l=>l.platz!==i||(weg(l.k),false))}szene.add(gr);
     if(!x){const b=bau3();b.rohr(.1,.12,1.8,"#8a5a2c",[0,.9,0]);b.kasten(2.6,1.15,.16,"#d9a566",[0,1.75,.06]);b.kasten(2.75,.14,.2,"#8a5a2c",[0,2.35,.06]);const g=b.netz(),s=new T.Mesh(new T.PlaneGeometry(2.3,.9),gebogen(new T.MeshBasicMaterial({map:flaeche3(256,100,g=>{g.fillStyle="#d9a566";g.fillRect(0,0,256,100);g.fillStyle="#4a2d10";g.font="bold 64px Inter,sans-serif";g.textAlign="center";g.fillText("FREI",128,73)})})));s.position.set(0,1.75,.16);g.add(s);g.position.set(hx,0,hz);gr.add(g);haeuser[i]={key,gruppe:gr,x:hx,z:hz,tz:hz+2.6,br:6,hoch:2.6,leer:1,mitte:kreise.length};return}
     const h=haus3(x.h,n),u=h.userData;h.position.set(hx,0,hz);gr.add(h);const s=schild3(x.ich?"Dein Haus":x.n,x.ich);s.position.set(hx,u.hoch+1.1,hz);gr.add(s);
     const e=haeuser[i]={key,gruppe:gr,g:h,x:hx,z:hz,tz:hz+u.vorn+1.3,br:u.br,hoch:u.hoch,q:0,s,kasten:[hx-u.br/2-.5,hz-u.ti/2-.4,hx+u.br/2+.5,hz+u.vorn+.5]};
@@ -6778,7 +6778,7 @@ function dorf3d(d){
   const lohn=(n,x,y)=>{S.gems+=n;/* Jede fertige Aufgabe bringt außerdem Erfahrung und ein Leben */const q=dorfTag();for(const[k,a,z,name]of[["f",q.fund.length,FUNDZAHL,"Alles gefunden"],["k",q.w.length,3,"Mit allen Kätzchen gespielt"],["a",q.fisch,3,"Drei Fische geangelt"]])if(a>=z&&!q["l"+k]){q["l"+k]=1;dorfLohn(name,25)}sichern();zeigGems();steigt("💎",x,2.2,y,3);zaehlen();dorfPruefen();zaehlen()};
 
   /* ---- Die eigene Katze ---- */
-  const du={x:0,z:0,weg:[],dann:null,rein:0,geht:false,froh:0,rich:0,tempo:1,ziel:null},stab={an:false,x:0,y:0};let blende=1,rausAus=-1,spiel=null;
+  const du={x:0,z:0,weg:[],dann:null,rein:0,geht:false,froh:0,rich:0,tempo:1,ziel:null},stab={an:false,x:0,y:0};let gezeigt=false,blende=1,rausAus=-1,spiel=null;
   const blick=new T.Vector3;let amBaum=0;
   function hinstellen(i){const h=haeuser[i];Object.assign(du,{weg:[],dann:null,rein:0,ziel:null,rich:0,tempo:1});if(h&&!h.leer){du.x=h.x;du.z=h.tz-1;du.weg=[[h.x,h.tz+1.6]];h.q=1;rausAus=i}else{du.x=0;du.z=9}blick.set(du.x,0,du.z)}
   const gehZu=(x,y,dann)=>{du.weg=route(du.x,du.z,x,y);du.dann=dann;du.tempo=1;ziel.visible=!dann&&!!du.weg.length;if(ziel.visible){const l=du.weg.at(-1);ziel.position.set(l[0],.08,l[1])}if(!du.weg.length&&dann){du.dann=null;dann()}};
@@ -6862,7 +6862,7 @@ function dorf3d(d){
   function bild(jetzt){
     if(!box.isConnected||haus.hidden||nr!==inselLauf||dreiMaler!==R)return aufhoeren();requestAnimationFrame(bild);if(jetzt-alt<14.500)return;const roh=(jetzt-alt)/1000,dt=klemm(roh,0,.05);alt=jetzt;
     /* Erst alles aufbauen, ein Haus je Bild, dann aufblenden */
-    if(bauen.length){hausBauen3(bauen.shift());if(!bauen.length){rastern();so.shadow.needsUpdate=true;if(!bereit){hinstellen(dorfHaus);R.compile(szene,kam);bereit=true}}if(!bereit)return}
+    if(bauen.length){const i=bauen.shift();try{hausBauen3(i)}catch(e){/* Ein kaputtes Haus darf nie das ganze Dorf aufhalten: Dann bleibt das Grundstück frei */console.warn("Haus",i,e);kaputt.add(d.reihe()[i]);haeuser[i]?.gruppe&&weg(haeuser[i].gruppe);hausBauen3(i)}if(!bauen.length){rastern();so.shadow.needsUpdate=true;if(!bereit){hinstellen(dorfHaus);R.compile(szene,kam);bereit=true}}if(!bereit)return}
     if(!RUHIG)B.t+=dt;const t=B.t;
     /* Ruckelt es, wird das Bild etwas gröber. Das Handy merkt sich das fürs nächste Mal */
     if(roh<.3&&++bilder>40){langsam=langsam*.96+roh*.04;if(langsam>.024&&bilder>120&&dichte>.8){bilder=0;langsam=.016;dichte=Math.max(.8,dichte-.25);S.dguete=dichte;mass()}}
@@ -6878,7 +6878,7 @@ function dorf3d(d){
     if(du.rein>=1.05){const x=d.reihe()[du.ziel];abbrechen();aufhoeren();inselLauf++;if(x.ich)zuhause();else besuchen(x);return}
     if(!du.rein)treiben(dt,t);
     /* Türen, Rauch; ein Haus zwischen Kamera und Katze wird ausgeblendet */
-    haeuser.forEach((h,i)=>{if(h.leer)return;{const z=Math.max(1,zoomIst*.72);h.s.scale.set(4.6*z,z,1);h.s.visible=amBaum<.1&&(zoomIst>2.2||h.z<du.z+1.5)}if(!(du.rein&&du.ziel===i))h.q=Math.max(0,h.q-dt*(rausAus===i&&du.weg.length?0:1.6));const u=h.g.userData;u.angel.rotation.y=-h.q*1.9;
+    haeuser.forEach((h,i)=>{if(!h||h.leer)return;{const z=Math.max(1,zoomIst*.72);h.s.scale.set(4.6*z,z,1);h.s.visible=amBaum<.1&&(zoomIst>2.2||h.z<du.z+1.5)}if(!(du.rein&&du.ziel===i))h.q=Math.max(0,h.q-dt*(rausAus===i&&du.weg.length?0:1.6));const u=h.g.userData;u.angel.rotation.y=-h.q*1.9;
       const davor=zoomIst<2.4&&h.z-h.hoch*.2>du.z-1&&h.z-du.z<11&&Math.abs(h.x-du.x)<h.br/2+2.5&&du.z<h.z-2;h.g.visible=!davor&&(amBaum<.05||h.z<du.z+1);
       h.rauch?.forEach((m,k)=>{m.visible=h.g.visible;const q=(t*.25+k/3)%1,r=u.rauch;m.position.set(h.x+r[0]+Math.sin(q*5+k)*.3,r[1]+q*2.6,h.z+r[2]);m.scale.setScalar(.7+q*1.9*(1-q*.4))})});
     if(rausAus>=0&&!du.weg.length&&!du.rein)rausAus=-1;
@@ -6907,8 +6907,10 @@ function dorf3d(d){
     for(let i=0;i<zahl;i++){if(!RUHIG){flug[3*i+1]-=dt*(jz==="winter"?1.5:n?Math.sin(t+i)*.3:1.1);flug[3*i]+=Math.sin(t*.9+i)*dt*.6}if(flug[3*i+1]<0)flug[3*i+1]=15}if(zahl){fg.attributes.position.array.set(flug);fg.attributes.position.needsUpdate=true;punkte.position.set(blick.x,0,blick.z)}
     for(let i=fliegt.length-1;i>=0;i--){const q=fliegt[i];q[1]-=dt;q[0].position.y+=dt*1.2;q[0].material.opacity=Math.min(1,q[1]*1.6);if(q[1]<=0){szene.remove(q[0]);q[0].material.dispose();fliegt.splice(i,1)}}
     R.render(szene,kam);
-    const bl=klemm(blende+(du.rein>.72?dt*3.6:-dt*2.6),0,1);if(bl!==blende||blende){blende=bl;dunkel.style.opacity=blende}
+    const bl=klemm(blende+(du.rein>.72?dt*3.6:-dt*2.6),0,1);gezeigt=true;if(bl!==blende||blende){blende=bl;dunkel.style.opacity=blende}
   }
+  /* Sicherung: Nie dauerhaft schwarz. Ist nach elf Sekunden noch kein Bild da, kommt die gezeichnete Ansicht */
+  const fehlt=()=>box.isConnected&&nr===inselLauf&&!haus.hidden&&!document.hidden&&!gezeigt&&dreiMaler===R;setTimeout(()=>{if(fehlt())setTimeout(()=>{if(fehlt()){dreiKaputt=true;dreiMaler=null;katzendorf()}},3000)},8000);
   bewohnen();requestAnimationFrame(bild);
   return{sagen,neu(){abbrechen();dorfHaus=0;blende=1;dunkel.style.opacity=1;bereit=false;bewohnen();if(!bauen.length)bauen=[0]},dazu(){bewohnen()},stand:()=>({bereit,du,antippen,reihe:d.reihe(),leute,kinder,zeigen,zoom:()=>zoomIst,haeuser,kiste:KISTE3,funde,ball,spiel,wunschVon,angeln,einholen,info:R.info,lage:()=>({dichte,langsam})})};
 }
@@ -7972,7 +7974,7 @@ const karteMit=karte;karte=function(){
 </script>
 <script>/* rangliste.js, eingebaut */
 window.CAT_ONLINE={"projekt":"cat-rescue-27f73","key":"AIzaSyBAk-VeYp1Eq5fZsB5w3b1vigec0Eyhg3c"};
-window.CAT_APP={"code":17,"name":"1.16","neu":["🏘️ Das Katzendorf läuft flüssiger, und alle Katzen sind noch süßer: Sie sitzen, putzen sich, schlafen und hüpfen","🔎 Jeden Tag etwas zu tun: Fundstücke suchen, mit Kätzchen Fangen und Verstecken spielen, Päckchen bringen, angeln","💗 Besuche deine Nachbarn: streicheln, füttern, spielen und Geschenke dalassen. Werdet beste Freunde!","🌸 Im Dorf blüht ein Erinnerungsbaum für Mia, Lucy und Strolch","⌨️ Die Buchstaben liegen jetzt wie auf deiner Handy-Tastatur","🔍 Im Katzendorf kannst du jetzt herauszoomen: mit zwei Fingern oder mit Plus und Minus","🏘️ Das Katzendorf ist jetzt in echtem 3D: mit runden Häusern, Jahreszeiten und deinen Katzen","🕹️ Zieh mit dem Finger, um deine Katze zu steuern, oder tippe ein Haus an"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
+window.CAT_APP={"code":18,"name":"1.16.1","neu":["🛠️ Das Katzendorf öffnet sich wieder bei allen, ohne schwarzen Bildschirm","🏘️ Das Katzendorf läuft flüssiger, und alle Katzen sind noch süßer: Sie sitzen, putzen sich, schlafen und hüpfen","🔎 Jeden Tag etwas zu tun: Fundstücke suchen, mit Kätzchen Fangen und Verstecken spielen, Päckchen bringen, angeln","💗 Besuche deine Nachbarn: streicheln, füttern, spielen und Geschenke dalassen. Werdet beste Freunde!","🌸 Im Dorf blüht ein Erinnerungsbaum für Mia, Lucy und Strolch","⌨️ Die Buchstaben liegen jetzt wie auf deiner Handy-Tastatur","🔍 Im Katzendorf kannst du jetzt herauszoomen: mit zwei Fingern oder mit Plus und Minus","🏘️ Das Katzendorf ist jetzt in echtem 3D: mit runden Häusern, Jahreszeiten und deinen Katzen","🕹️ Zieh mit dem Finger, um deine Katze zu steuern, oder tippe ein Haus an"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
 /* Cat Rescue: Rangliste, Erfolgsvergleich, Spielstand-Sicherung, Online-Bestenliste.
    Eigenes Skript, wird NACH dem Spielskript geladen. Nutzt aus dem Spiel nur:
    S, ERF, FIGUREN, $, sichern, ansicht, zeigeKarte, #modi, #haus.
