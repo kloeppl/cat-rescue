@@ -1,7 +1,10 @@
 {
-  "code": 34,
-  "name": "1.32",
+  "code": 35,
+  "name": "1.33",
   "neu": [
+    "🐈 Schau dir die Katzen und Kitten anderer Spieler an: beim Besuch im Dorf oder in der Rangliste. Tippe eine an, dann siehst du ihren Steckbrief und kannst sie streicheln",
+    "🍼 Zu Besuch laufen jetzt auch die Kitten deiner Nachbarn mit Namen durchs Zimmer",
+    "🛡️ Namen von Spielern und Kitten müssen jugendfrei sein. Andere können jetzt die Namen deiner Kitten sehen",
     "🌍🌙 Erde und Mond im Wechsel: Neue Erdlevel bringen Treibstoff für deine Rakete, und mit vollem Tank öffnet sich das nächste Mondgebiet. Was du schon erreicht hast, bleibt offen",
     "🚙 Neu auf dem Mond: das Mondauto! Sammle Buchstaben ein und weiche den Kratern aus",
     "🚀 Neu auf dem Mond: der Raketenstart. Fülle die Lücken im Wort, bevor der Countdown bei null ist",

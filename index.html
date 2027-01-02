@@ -827,6 +827,10 @@ body[data-v=karte] main{max-width:860px}#rahmen{height:auto}#modi button{font-si
 .sbwahl{background:linear-gradient(#64d860,#279a3c);color:#fff;box-shadow:0 5px 0 #14602a,inset 0 3px 0 #fff5}.sbklein button{font-size:.82rem;padding:8px 4px;color:#fff;background:#ffffff26;box-shadow:inset 0 0 0 1px #fff6}
 @media (prefers-reduced-motion:reduce){.wach .korb,.korbohren,.kittenda{animation:none}}
 .sbgeschw+.kwie{margin-top:12px}
+/* Katzen anderer Spieler */
+.nkschau h3{margin:12px 2px 2px;text-align:left}.nkschau .regal{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px}.nkschau .ware{color:#fff}.nkschau .klein{margin:8px 0 0;text-align:left}
+#rad.nkfenster .radkasten{text-align:center}.nkknopf{margin-top:10px}.nkkind{z-index:5}.sbkopf .rang{display:inline-block}
+.steckbrief .sbeltern button:disabled,#rad .kneu button:disabled{opacity:1;filter:none}
 </style>
 <style>
 /* ===== Mond ===== */
@@ -7323,6 +7327,36 @@ function dorf3d(d){
 }
 </script>
 <script>
+/* ---- Nur jugendfreie Namen ----
+   nameGut(t) prüft Spieler- und Kittennamen: beim Eintippen, beim Senden und noch einmal beim Anzeigen fremder Namen.
+   Erkannt werden auch Zahlen und Zeichen statt Buchstaben, gedehnte Buchstaben und Leerzeichen dazwischen.
+   NAMEN_TEIL gilt überall im Namen, NAMEN_GANZ nur als ganzes Wort, NAMEN_OK wird vorher herausgenommen. */
+const NAMEN_TEIL="arsch fick fikk ficc wichs wixx wixer wixxer fotz fozz votze nutte hure schlampe schlampn scheis scheiz scheix schaiss schais kacke kackb kackh kackn kaka pisse pissn pisser verpiss penis pimmel schwanzlutsch lutschmein titten nippel busen muschi moese vagina vulva sperma orgasm ejakul masturb onanie bumsen gebumst poppen vögel dildo bordell porn porno erotik sexy sexuell sexfilm nackt bdsm gangbang blowjob handjob hentai deepthroat fuck fuk phuck fack shit bitch biatch cunt pussy whore slut dickhead asshole arsehole motherf bastard wanker boobs boobies horny rapist milf cumshot jizz nigger nigga neger kanake kanacke zigeuner schwuchtel tunte spast mongoloid behindert missgeburt krueppel idiot vollpfosten hurensohn hitler goebbels himmler nazi siegheil heilh holocaust auschwitz vergas kkk terrorist vergewalt paedo pedoph kinderschaender suizid selbstmord bringdichum toetedich kokain heroin crystalmeth cannabis marihuana kiffer kiffen bekifft haschisch besoffen".split(" "),
+  NAMEN_GANZ="sex ass anal anus cum cock dick dicks tit tits titte wix wixa fik hoe rape pedo mongo spasti ss sa hh 1488 adolf heil jude koks hasch weed lsd opfer schwanz kack kak hure huren kiff fck fkk milf mf wtf stfu kys penner assi fag faggot homo porno puff nude nudes nutten".split(" "),
+  NAMEN_OK="marsch barsch harsch schitake shiitake shitake minute torpedo heroine grafik pazifik vogel drosselfick kakao kakadu kakaduh schurke nazir nazim nazife fackel thure schure kakashi fukushima fukuda ishita yoshit".split(" ");
+const nameGut=(()=>{
+  const reg=w=>{let s="";for(let i=0;i<w.length;){let n=1;while(w[i+n]===w[i])n++;s+=w[i]+(n>1?`{${n},}`:"+");i+=n}return s},
+    teil=new RegExp(NAMEN_TEIL.map(w=>reg(w.replace(/ö/g,"oe"))).join("|")),ganz=new RegExp("^(?:"+NAMEN_GANZ.map(reg).join("|")+")$"),gut=new RegExp(NAMEN_OK.map(reg).join("|"),"g"),
+    ziff={0:"o",3:"e",4:"a",5:"s",6:"g",7:"t",8:"b",9:"g","@":"a","$":"s","€":"e","!":"i","|":"i","+":"t"},kyr={а:"a",е:"e",о:"o",р:"p",с:"c",у:"u",х:"x",і:"i",к:"k",н:"h",т:"t",в:"b",м:"m",α:"a",ο:"o",ε:"e",ι:"i",υ:"u",κ:"k",ν:"v",ρ:"p",τ:"t"};
+  return t=>{
+    const klein=String(t??"").normalize("NFKC").toLowerCase().replace(/ß/g,"ss").replace(/./gu,c=>kyr[c]||c);
+    /* Umlaute als ae und als a, die 1 als i und als l */
+    for(const u of[s=>s.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue"),s=>s])for(const eins of["i","l"]){
+      const s=u(klein).normalize("NFD").replace(/\p{M}/gu,""),b=s.replace(/./gu,c=>c==="1"?eins:ziff[c]||c),rein=x=>x.replace(/[^a-z]/g,"").replace(gut,"#");
+      const folge=b.split(/[^a-z]+/).filter(Boolean);
+      /* Ganze Wörter einzeln prüfen, damit „Kasper Maier“ erlaubt bleibt. Zerstückeltes („F.i.ck“) wird zusammengesetzt */
+      if(folge.some(x=>teil.test(rein(x)))||(folge.some(x=>x.length<3)||/[^a-z\s]/.test(b))&&teil.test(rein(b)))return false;
+      const woerter=b.split(/[^a-z]+/).concat(s.split(/[^a-z0-9]+/),s.replace(/\d+/g," ").split(/[^a-z]+/));
+      /* Einzeln getippte Buchstaben gehören zusammen: „s e x“ */
+      if(folge.length>1&&folge.every(x=>x.length<2))woerter.push(folge.join(""));
+      if(woerter.some(x=>x&&ganz.test(x)))return false;
+    }
+    return true;
+  };
+})();
+const NAME_NEIN="Dieser Name geht hier nicht, denn auch Kinder spielen mit. Such dir bitte einen anderen aus.";
+</script>
+<script>
 /* ---- Kitten: Vererbung ---- Muss vor spiel.js geladen sein.
    S.kitten = [{id, n: Name, g: "m"|"w", v: Vater, m: Mutter, vn, mn: Namen der Eltern, r: Rang 0 bis 3, f: [Fähigkeiten],
    h, d: Fell hell und dunkel, a: Merkmale wie in ART, o: bekannte Katze für andere Spieler, c: Wesen, t: Geburt}]
@@ -7351,7 +7385,7 @@ function kittenZeigen(q){
   if(typeof FAEHIG==="object")FAEHIG[q.id]=FAEHIG[q.f[0]]||FAEHIG[""];
   if(typeof katzenFotos==="object")for(const k in katzenFotos)if(k.startsWith(q.id+"|"))delete katzenFotos[k];
 }
-/* Was andere Spieler sehen: immer eine bekannte Katze, nie Name oder Schlüssel eines Kittens */
+/* Was andere Spieler sehen: als Profilbild immer eine bekannte Katze. Kitten mit Namen reisen getrennt (nachbarkatzen.js) */
 function figurOeffentlich(k){const q=kittenVon(k);if(q)return FIGUREN.some(f=>f[0]===q.o)&&!String(q.o).startsWith("k_")?q.o:"";return String(k||"").startsWith("k_")?"":k||""}
 /* Mischt aus Mutter und Vater ein neues Kitten. w liefert Zufallszahlen von 0 bis 1 */
 function kittenMischen(mutter,vater,w=Math.random){
@@ -9081,10 +9115,10 @@ function kittenDa(){
   o.classList.add("epauf");o.querySelector(".kittenda").append(katzenBild(q.id,""));namenFeld(o,q,()=>{o.remove();familie();steckbrief(q.id)});
 }
 function namenFeld(o,q,danach){
-  const r=document.createElement("div");r.className="namenfeld";r.innerHTML='<input maxlength="12" autocomplete="off" aria-label="Name"><button aria-label="Anderer Vorschlag">🎲</button>';const e=r.firstChild,h=document.createElement("p");h.className="klein";h.textContent="Den Namen siehst nur du auf deinem Gerät.";e.value=q.n;
+  const r=document.createElement("div");r.className="namenfeld";r.innerHTML='<input maxlength="12" autocomplete="off" aria-label="Name"><button aria-label="Anderer Vorschlag">🎲</button>';const e=r.firstChild,h=document.createElement("p");h.className="klein";h.textContent="Andere Spieler können diesen Namen sehen. Nimm keinen echten Nachnamen.";e.value=q.n;
   const z=o.querySelector(".zu");o.querySelector(".radkasten").insertBefore(r,z.parentNode);r.after(h);r.lastChild.onclick=()=>{const l=NAMENMUSTER[q.g].filter(n=>n!==e.value&&nameFrei(n));if(l.length)e.value=l[Math.random()*l.length|0];ton([660])};
-  z.textContent="So heißt "+(q.g==="m"?"er":"sie");z.onclick=()=>{const n=e.value.trim();if(!KITTENNAME.test(n)){h.textContent="Bitte 2 bis 12 Buchstaben, ohne Leerzeichen.";return}if(n!==q.n&&!nameFrei(n)){h.textContent="So heißt schon eine Katze. Such einen anderen Namen.";return}
-    const name=n[0].toUpperCase()+n.slice(1);q.n=name;for(const x of S.kitten){if(x.v===q.id)x.vn=name;if(x.m===q.id)x.mn=name}kittenZeigen(q);sichern();ton([784,1047]);danach()};
+  z.textContent="So heißt "+(q.g==="m"?"er":"sie");z.onclick=()=>{const n=e.value.trim();if(!KITTENNAME.test(n)){h.textContent="Bitte 2 bis 12 Buchstaben, ohne Leerzeichen.";return}if(!nameGut(n)){h.textContent=NAME_NEIN;return}if(n!==q.n&&!nameFrei(n)){h.textContent="So heißt schon eine Katze. Such einen anderen Namen.";return}
+    const name=n[0].toUpperCase()+n.slice(1);q.n=name;for(const x of S.kitten){if(x.v===q.id)x.vn=name;if(x.m===q.id)x.mn=name}kittenZeigen(q);if(S.kitten.length===1)S.namenok=1;sichern();window.dorfGeaendert?.();ton([784,1047]);danach()};
 }
 /* ---- Steckbrief ---- */
 /* Geschwister laut Andy: [Katze, Katze, Satz] */
@@ -9839,6 +9873,90 @@ const mondKatze=mondKarte;mondKarte=function(){mondKatze();const w=mondSeite.que
 zeigeKarte();
 </script>
 <script>
+/* ---- Katzen und Kitten anderer Spieler ansehen ----
+   Reist wie Haus und Geschenke in der Erfolgsliste (Feld e, höchstens 600 Zeichen) mit:
+   "K-" + Basis 36: je Katze aus window.katzenListe ein Bit, dahinter zwei Zeichen Anzahl der Kitten,
+   "N-" + ein Kitten: Kopf 15 Zeichen, je Farbe 2 Zeichen, dann der Name (1 bis 7 stehen für ÄÖÜäöüß).
+   Vom Aussehen gehen nur Farben und bekannte Merkmale mit, nie der Schlüssel k_N. Passen nicht alle Kitten, steht dort nur die Anzahl.
+   Namen gehen erst hinaus, wenn das Hinweisfenster bestätigt ist (S.namenok), und nur jugendfreie (namen.js). */
+const Z64="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_",NAMENZIFF="ÄÖÜäöüß",NFARBEN=ARTFARBEN.filter(x=>x!=="band"),BANDFARBEN=["#e8536f","#3fae8f","#f0b53a","#8a6fe0","#4f9fe8","#ff8fb5"];
+const z64=(n,l)=>{let s="";while(l--){s=Z64[n&63]+s;n>>=6}return s},z64L=t=>[...t].reduce((a,c)=>a*64+Z64.indexOf(c),0);
+const farbe64=f=>z64([1,3,5].reduce((a,i)=>a*16+Math.round(parseInt(f.slice(i,i+2),16)/17),0),2),farbeL=t=>"#"+z64L(t).toString(16).padStart(3,"0").replace(/./g,"$&$&");
+const elternNr=k=>{const i=(window.katzenListe||[]).indexOf(k);return i<0||i>62?63:i};
+function kittenPacken(q){
+  const a=q.a,f=[...NFARBEN.map(x=>a[x]),...(a.rumpf||[])],da=f.filter(Boolean),m=NFARBEN.reduce((s,x,i)=>s|(a[x]?1<<i:0),a.rumpf?1<<16:0),s=ARTSCHALTER.reduce((s,x,i)=>s|(a[x]?1<<i:0),(a.streifen===2?1<<15:0)|(a.klein?1<<16:0));
+  const n=S.namenok&&nameGut(q.n)?q.n.replace(/[ÄÖÜäöüß]/g,c=>NAMENZIFF.indexOf(c)+1):"";
+  return"N-"+z64((q.g==="m"?1:0)|kittenStufe(q.id)<<1|q.r<<3,1)+z64(elternNr(q.v),1)+z64(elternNr(q.m),1)+z64(q.c|0,1)+z64(m,3)+z64(s,3)+z64(Math.max(0,BANDFARBEN.indexOf(a.band)),1)+farbe64(q.h)+farbe64(q.d)+da.map(farbe64).join("")+n;
+}
+function kittenEntpacken(t){
+  if(!/^N-[\w-]{15,80}$/.test(t))return null;const c=t.slice(2),k=z64L(c[0]),m=z64L(c.slice(4,7)),s=z64L(c.slice(7,10)),a={},L=window.katzenListe||[];
+  let i=15;const nimm=()=>{const f=farbeL(c.slice(i,i+2));i+=2;return f},h=farbeL(c.slice(11,13)),d=farbeL(c.slice(13,15));
+  const wie=NFARBEN.filter((x,j)=>m&1<<j);if(c.length<15+2*(wie.length+(m&1<<16?2:0)))return null;
+  for(const x of wie)a[x]=nimm();if(m&1<<16)a.rumpf=[nimm(),nimm()];ARTSCHALTER.forEach((x,j)=>{if(s&1<<j)a[x]=1});if(s&1<<15)a.streifen=2;if(s&1<<16)a.klein=.88;a.band=BANDFARBEN[z64L(c[10])]||BANDFARBEN[0];
+  const roh=c.slice(i).replace(/[1-7]/g,z=>NAMENZIFF[z-1]),st=Math.min(2,k>>1&3),name=KITTENNAME.test(roh)&&nameGut(roh)?roh:"";
+  /* Wachstum wie in kittenArt */
+  const gr=(a.klein||(a.lang?.96:1))*[.7,.85,1][st];if(!st)a.gross=1;if(gr!==1||a.lang)a.klein=gr;
+  const e=j=>L[z64L(c[j])];return{n:name,g:k&1?"m":"w",s:st,r:Math.min(3,k>>3&3),v:e(1),m:e(2),c:WESEN[z64L(c[3])]?z64L(c[3]):0,h,d,a,t};
+}
+/* Alles für das Feld e. platz = wie viele Zeichen noch frei sind. Die gewählte Katze zuerst, dann die seltensten */
+window.katzenCode=platz=>{
+  const L=window.katzenListe||[],da=new Set(eigeneKatzen());let b=0;L.forEach((k,i)=>{if(da.has(k))b+=2**i});
+  let s=",K-"+b.toString(36)+"_"+S.kitten.length;if(s.length>platz)return"";
+  for(const q of [...S.kitten].sort((a,b)=>(b.id===S.figur)-(a.id===S.figur)||b.r-a.r||b.t-a.t)){const t=","+kittenPacken(q);if(s.length+t.length<=platz)s+=t}
+  return s;
+};
+function katzenLesen(e){
+  const l=String(e||"").split(","),m=/^K-([0-9a-z]{1,10})_(\d{1,2})$/.exec(l.find(x=>x.startsWith("K-"))||"");if(!m)return null;
+  const n=parseInt(m[1],36),L=window.katzenListe||[],kitten=l.filter(x=>x.startsWith("N-")).slice(0,KITTENMAX).map(kittenEntpacken).filter(Boolean);
+  return{katzen:L.filter((k,i)=>Math.floor(n/2**i)%2&&FELL[k]),kitten,mehr:Math.max(0,Math.min(KITTENMAX,+m[2])-kitten.length)};
+}
+/* Fremde Kitten bekommen zum Zeichnen einen Schlüssel aus ihrem Aussehen, der nirgends gespeichert wird */
+function fremdKitten(q){const k="n_"+q.t;FELL[k]=[q.h,q.d];ART[k]=q.a;return k}
+const nkKater=x=>typeof x==="string"?istKater(x):x.g==="m",nkZeichen=x=>nkKater(x)?'<i class="kater" aria-label="Kater">♂</i>':'<i class="kaetzin" aria-label="Kätzin">♀</i>';
+const nkName=x=>typeof x==="string"?katzenNameFremd(x):x.n||(x.g==="m"?"Kleiner Kater":"Kleine Kätzin"),nkRang=x=>RANG[typeof x==="string"?rangNr(x):x.r],nkBild=x=>katzenBild(typeof x==="string"?x:fremdKitten(x),"");
+/* Mondkatzen bleiben geheim, bis man selbst dort war */
+const katzenNameFremd=k=>(FIGUREN.find(f=>f[0]===k)||MONDKATZEN.find(f=>f[0]===k))?.[1].split(" ")[1]||"Katze",nkGeheim=k=>!S.mond.da&&MONDKATZEN.some(f=>f[0]===k);
+/* Steckbrief einer fremden Katze: ansehen und einmal streicheln, mehr nicht */
+function fremderSteckbrief(x,von){
+  const q=typeof x==="string"?null:x,o=fenster("Steckbrief",`<div class="sbkopf r-${nkRang(x)[1]}"><div class="sbbild"></div><div><b class="sbname"><span></span> ${nkZeichen(x)}</b><span class="rang ${nkRang(x)[1]}">${nkRang(x)[0]}</span><small></small></div></div>
+  ${q?`<dl class="sbliste"><dt>Alter</dt><dd>${["Baby","Jungkatze","Erwachsen"][q.s]}</dd><dt>Wesen</dt><dd>${WESEN[q.c]}</dd></dl><h3>Eltern</h3><div class="sbeltern"></div>`:`<div class="faehig">${faehigHtml(x)}</div>`}<div class="reihe"><button class="sbwahl">🤚 Streicheln</button></div>`);
+  o.classList.add("steckbrief");o.querySelector(".sbname span").textContent=nkName(x);o.querySelector(".sbkopf small").textContent=(q?"Kitten":"Katze")+" von "+von;const b=o.querySelector(".sbbild");b.style.position="relative";b.append(nkBild(x));
+  if(q)for(const[k,r]of[[q.m,"Mama"],[q.v,"Papa"]]){const e=document.createElement("button"),t=document.createElement("b"),s=document.createElement("small"),weg=k===undefined||!FELL[k]||nkGeheim(k);e.disabled=true;t.textContent=k===undefined||!FELL[k]?"Familienkatze":weg?"Geheim":katzenNameFremd(k);s.textContent=r;e.append(weg?"🐾":katzenBild(k,""),t,s);o.querySelector(".sbeltern").append(e)}
+  o.querySelector(".sbwahl").onclick=b.onclick=()=>{miau(q&&!q.s?760:560);schnurren();for(let i=0;i<4;i++)setTimeout(()=>{if(!b.isConnected)return;herz(b,"💗");b.lastChild.style.left=8+Math.random()*66+"%"},i*130)};
+  return o;
+}
+/* Die Sammlung als Kacheln, Kitten zuerst. x = {katzen, kitten, mehr} */
+function katzenSchau(x,von){
+  const d=document.createElement("div");d.className="nkschau";const teil=(titel,l,geheim,mehr)=>{
+    if(!l.length&&!mehr)return;const h=document.createElement("h3"),r=document.createElement("div");h.textContent=titel;r.className="regal famregal";
+    for(const c of l){const b=document.createElement("button"),n=document.createElement("b"),s=document.createElement("small");b.type="button";b.className="ware r-"+nkRang(c)[1];n.textContent=nkName(c)+" ";n.insertAdjacentHTML("beforeend",nkZeichen(c));s.textContent=typeof c==="string"?nkRang(c)[0]:["Baby","Jungkatze","Erwachsen"][c.s]+" · "+nkRang(c)[0];b.append(nkBild(c),n,s);b.onclick=()=>{ton([660]);fremderSteckbrief(c,von)};r.append(b)}
+    d.append(h,r);const p=t=>{const e=document.createElement("p");e.className="klein";e.textContent=t;d.append(e)};if(geheim)p("Und "+(geheim===1?"eine geheimnisvolle Katze":geheim+" geheimnisvolle Katzen")+" … Woher die wohl kommen?");if(mehr)p("Und noch "+mehr+" weitere"+(mehr===1?"s Kitten.":" Kitten."))};
+  const sicht=x.katzen.filter(k=>!nkGeheim(k));teil("🍼 Kitten ("+(x.kitten.length+x.mehr)+")",[...x.kitten].sort((a,b)=>b.r-a.r),0,x.mehr);teil("🐈 Katzen ("+x.katzen.length+")",sicht.sort((a,b)=>rangNr(b)-rangNr(a)),x.katzen.length-sicht.length);
+  return d;
+}
+window.katzenSchau=katzenSchau;window.katzenLesen=katzenLesen;
+function katzenFenster(x,von){
+  const o=fenster("Katzen und Kitten",'<p class="nkvon"></p>');o.classList.add("nkfenster");o.querySelector(".nkvon").textContent="Die Familie von "+von+". Tippe eine Katze an!";o.querySelector(".nkvon").after(katzenSchau(x,von));return o;
+}
+/* Beim Besuch tollen bis zu drei Kitten mit durchs Zimmer, und ein Knopf zeigt alle */
+const besuchenNk=besuchen;besuchen=function(x,z=0){
+  besuchenNk(x,z);const k=x.katzen,raum=haus.querySelector("#tiere");if(!raum)return;const b=document.createElement("button");b.className="zumshop nkknopf";
+  if(!k){b.textContent="🐈 Katzen ansehen";b.onclick=()=>{ton([660]);fenster("Noch ein Geheimnis",'<p class="nkalt"></p>');document.querySelector("#rad .nkalt").textContent=x.n+" hat noch eine ältere App. Nach dem nächsten Update siehst du hier alle Katzen und Kitten."}}
+  else{b.textContent=`🐈 ${k.katzen.length===1?"1 Katze":k.katzen.length+" Katzen"}${k.kitten.length+k.mehr?` und 🍼 ${k.kitten.length+k.mehr} Kitten`:""} ansehen`;b.onclick=()=>{ton([660,880]);katzenFenster(k,x.n)}
+    for(const q of k.kitten.slice(0,3)){const t=document.createElement("button"),s=document.createElement("small");t.className="tier nkkind";t.setAttribute("aria-label",nkName(q)+" ansehen");s.textContent=nkName(q);t.append(nkBild(q),s);t.onclick=()=>{miau(q.s?620:780);herz(t,"💗");fremderSteckbrief(q,x.n)};raum.append(t)}
+    if(k.kitten.length)spazieren(raum)}
+  (haus.querySelector(".besuchtext")||haus.lastChild).after(b);
+};
+/* Einmal sagen, dass andere die Namen jetzt sehen. Vorher geht kein Name hinaus */
+function namenHinweis(){
+  const o=fenster("🍼 Deine Kitten bekommen Besuch",`<div class="kneu"></div><p>Andere Spieler können jetzt deine Katzen und Kitten ansehen, auch ihre Namen. Nimm am besten Namen, die nichts über dich verraten.</p><div class="reihe"><button class="hin">✏️ Namen ansehen</button></div>`);o.classList.add("epauf");
+  for(const q of S.kitten.slice(0,4)){const d=document.createElement("button"),n=document.createElement("b");d.disabled=true;n.textContent=q.n;d.append(katzenBild(q.id,""),n);o.querySelector(".kneu").append(d)}
+  const z=o.querySelector(".zu");z.textContent="Alles klar!";z.onclick=()=>{S.namenok=1;sichern();o.remove();window.dorfGeaendert?.()};o.querySelector(".hin").onclick=()=>{o.remove();familie()};return o;
+}
+let namenGefragt=false;
+setInterval(()=>{if(S.namenok||namenGefragt||!S.kitten.length||$("karte").hidden||document.hidden||besetzt()||!S.liga?.name||performance.now()<9000||performance.now()-gehtLos<2500)return;namenGefragt=true;namenHinweis()},1500);
+</script>
+<script>
 /* ---- Katzenplätze und Verkaufen ---- Im Shop gekaufte Katzen brauchen einen Platz. Mimi, Geschenke (Login-Serie, Mond) und Kitten nicht.
    S.plaetze = Zahl der Plätze. Wer schon mehr Katzen hat, behält alle: Die Plätze wachsen beim ersten Start mit. S.platzkauf zählt die gekauften */
 const PLATZFREI=10,PLATZPREIS=250,BLEIBT=["mia","lucy","strolch","simba"];
@@ -10295,7 +10413,7 @@ function parkOeffnen(){
 </script>
 <script>/* rangliste.js, eingebaut */
 window.CAT_ONLINE={"projekt":"cat-rescue-27f73","key":"AIzaSyBAk-VeYp1Eq5fZsB5w3b1vigec0Eyhg3c"};
-window.CAT_APP={"code":34,"name":"1.32","neu":["🌍🌙 Erde und Mond im Wechsel: Neue Erdlevel bringen Treibstoff für deine Rakete, und mit vollem Tank öffnet sich das nächste Mondgebiet. Was du schon erreicht hast, bleibt offen","🚙 Neu auf dem Mond: das Mondauto! Sammle Buchstaben ein und weiche den Kratern aus","🚀 Neu auf dem Mond: der Raketenstart. Fülle die Lücken im Wort, bevor der Countdown bei null ist","🃏 Joker helfen dir jetzt auch in allen Mondspielen","🛝 Neu im Dorf: die Spielwiese! Deine Katze darf schaukeln, und mit Holz baust du Trampolin, Wippe, Rutsche, Lagerfeuer und einen Heißluftballon","🪵 Jedes Minispiel bringt jetzt Holz für die Spielwiese, dazu gibt es Medaillen. Die Zelte auf der Karte zeigen, wo eins auf dich wartet","📅 Unter „Heute“ siehst du alles, was gerade auf dich wartet. Schaffst du fünf Dinge, geht die Tageskiste auf","🧭 Spielen und Shop haben jetzt Reiter, damit du schneller findest, was du suchst. „Einladen“ findest du im Online-Duell","🐈 10 statt 5 Katzenplätze sind frei. Hattest du schon Plätze, bekommst du 5 dazu","⭐ Buchstaben fliegen ins Wort, und nach jedem Sieg zeigt eine Karte deine Sterne und Belohnungen","🛋️ Dein Zimmer hat ein Fenster mit Wetter und eine Lichterkette. Tippe ein Möbelstück an, dann probiert deine Katze es aus","🏆 Bei vielen Erfolgen siehst du jetzt, wie weit du schon bist","💡 Bis Level 102 siehst du bei Wörtern und im Wortsalat immer den Hinweis, ohne Sterne zu verlieren","🎢 Im Freizeitpark kannst du jetzt überall mitmachen: auf dem Windmühlenflügel drehen, Gespenster fangen, auf der Fontäne reiten, zum Himmel fliegen und mehr","🎟️ Neu: der Parkpass. Für jede Station gibt es einmal einen Stempel und 15 Diamanten, für alle zwölf 3 Goldpfoten","🔨 Auch an den Baustellen kannst du mithelfen","💖 Neue Katze: Babybaby, ein kleiner Straßenkater aus Griechenland. Er riecht wie pures Glück, und mit ihm bringt das tägliche Glücksrad doppelte Diamanten","🛡️ Neue Katze: Nala, eine Glückskatze mit strengem Blick und treuem Herzen. Einmal am Tag beschützt sie dein Leben, wenn du ein Level verlierst","☀️ Neue Katze: Simba, ein orangeroter Kuschelkater. Pflegst du ihn, sammelt er doppelt so viele Katzenpunkte","💞 Im Steckbrief siehst du jetzt, wer Geschwister ist: Pablo und Carlo, Luna und Mia, Monty und Milow, Simba und Nala","🌸 Am Erinnerungsbaum im Dorf hängt jetzt auch ein Herz für Simba","🏘️ Auf der Levelkarte bringt dich ein Knopf jetzt direkt ins Dorf","🎡 Neu: der Freizeitpark! Lauf im Dorf durch das bunte Tor und fahr mit deiner Katze Karussell und Riesenrad","🧹 Tippe im Zimmer auf ein Möbelstück oder beim Ausbauen auf etwas im Garten, um es wegzuräumen. Es gehört dir weiter","🏗️ Deine Bauwerke stehen jetzt im Park, in 3D und zum Hinlaufen. Mit jedem Level wächst er weiter","🏷️ Du kannst Katzen wieder verkaufen und bekommst den halben Preis in Diamanten","🐈 Wähle deine Katze direkt auf der Levelkarte und auf dem Mond, links neben Start","🛍️ Im Dorf stehen neue Häuser: Laden, Kuschelnest, Spielezelt und Ruhmeshalle. Mit 📍 läuft deine Katze gleich hin","🐾 Pfotenspuren sind jetzt leichter: kurze Wege, mehr Zeit zum Merken. Richtig knifflig wird es erst nach Level 100"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
+window.CAT_APP={"code":35,"name":"1.33","neu":["🐈 Schau dir die Katzen und Kitten anderer Spieler an: beim Besuch im Dorf oder in der Rangliste. Tippe eine an, dann siehst du ihren Steckbrief und kannst sie streicheln","🍼 Zu Besuch laufen jetzt auch die Kitten deiner Nachbarn mit Namen durchs Zimmer","🛡️ Namen von Spielern und Kitten müssen jugendfrei sein. Andere können jetzt die Namen deiner Kitten sehen","🌍🌙 Erde und Mond im Wechsel: Neue Erdlevel bringen Treibstoff für deine Rakete, und mit vollem Tank öffnet sich das nächste Mondgebiet. Was du schon erreicht hast, bleibt offen","🚙 Neu auf dem Mond: das Mondauto! Sammle Buchstaben ein und weiche den Kratern aus","🚀 Neu auf dem Mond: der Raketenstart. Fülle die Lücken im Wort, bevor der Countdown bei null ist","🃏 Joker helfen dir jetzt auch in allen Mondspielen","🛝 Neu im Dorf: die Spielwiese! Deine Katze darf schaukeln, und mit Holz baust du Trampolin, Wippe, Rutsche, Lagerfeuer und einen Heißluftballon","🪵 Jedes Minispiel bringt jetzt Holz für die Spielwiese, dazu gibt es Medaillen. Die Zelte auf der Karte zeigen, wo eins auf dich wartet","📅 Unter „Heute“ siehst du alles, was gerade auf dich wartet. Schaffst du fünf Dinge, geht die Tageskiste auf","🧭 Spielen und Shop haben jetzt Reiter, damit du schneller findest, was du suchst. „Einladen“ findest du im Online-Duell","🐈 10 statt 5 Katzenplätze sind frei. Hattest du schon Plätze, bekommst du 5 dazu","⭐ Buchstaben fliegen ins Wort, und nach jedem Sieg zeigt eine Karte deine Sterne und Belohnungen","🛋️ Dein Zimmer hat ein Fenster mit Wetter und eine Lichterkette. Tippe ein Möbelstück an, dann probiert deine Katze es aus","🏆 Bei vielen Erfolgen siehst du jetzt, wie weit du schon bist","💡 Bis Level 102 siehst du bei Wörtern und im Wortsalat immer den Hinweis, ohne Sterne zu verlieren","🎢 Im Freizeitpark kannst du jetzt überall mitmachen: auf dem Windmühlenflügel drehen, Gespenster fangen, auf der Fontäne reiten, zum Himmel fliegen und mehr","🎟️ Neu: der Parkpass. Für jede Station gibt es einmal einen Stempel und 15 Diamanten, für alle zwölf 3 Goldpfoten","🔨 Auch an den Baustellen kannst du mithelfen","💖 Neue Katze: Babybaby, ein kleiner Straßenkater aus Griechenland. Er riecht wie pures Glück, und mit ihm bringt das tägliche Glücksrad doppelte Diamanten","🛡️ Neue Katze: Nala, eine Glückskatze mit strengem Blick und treuem Herzen. Einmal am Tag beschützt sie dein Leben, wenn du ein Level verlierst","☀️ Neue Katze: Simba, ein orangeroter Kuschelkater. Pflegst du ihn, sammelt er doppelt so viele Katzenpunkte","💞 Im Steckbrief siehst du jetzt, wer Geschwister ist: Pablo und Carlo, Luna und Mia, Monty und Milow, Simba und Nala","🌸 Am Erinnerungsbaum im Dorf hängt jetzt auch ein Herz für Simba","🏘️ Auf der Levelkarte bringt dich ein Knopf jetzt direkt ins Dorf","🎡 Neu: der Freizeitpark! Lauf im Dorf durch das bunte Tor und fahr mit deiner Katze Karussell und Riesenrad","🧹 Tippe im Zimmer auf ein Möbelstück oder beim Ausbauen auf etwas im Garten, um es wegzuräumen. Es gehört dir weiter","🏗️ Deine Bauwerke stehen jetzt im Park, in 3D und zum Hinlaufen. Mit jedem Level wächst er weiter","🏷️ Du kannst Katzen wieder verkaufen und bekommst den halben Preis in Diamanten","🐈 Wähle deine Katze direkt auf der Levelkarte und auf dem Mond, links neben Start","🛍️ Im Dorf stehen neue Häuser: Laden, Kuschelnest, Spielezelt und Ruhmeshalle. Mit 📍 läuft deine Katze gleich hin","🐾 Pfotenspuren sind jetzt leichter: kurze Wege, mehr Zeit zum Merken. Richtig knifflig wird es erst nach Level 100"],"web":"https://kloeppl.github.io/cat-rescue/","apk":"https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk","info":"https://raw.githubusercontent.com/kloeppl/cat-rescue/main/version.json"};
 /* Cat Rescue: Rangliste, Erfolgsvergleich, Spielstand-Sicherung, Online-Bestenliste.
    Eigenes Skript, wird NACH dem Spielskript geladen. Nutzt aus dem Spiel nur:
    S, ERF, FIGUREN, $, sichern, ansicht, zeigeKarte, #modi, #haus.
@@ -10396,6 +10514,8 @@ stil.textContent=`
 #liga-anmeldung .liga-koepfe button{flex:none;width:auto;padding:3px;border-radius:50%;background:none;box-shadow:none}
 .liga-koepfe p{margin:0;align-self:center;text-align:left;font-size:.95rem}
 .liga-koepfe [aria-pressed=true]{outline:4px solid #ffe27a}
+.liga-nein{margin:0 0 12px!important;padding:9px 12px;border-radius:12px;background:#a31f2f;color:#fff;font-weight:bold;font-size:.95rem;line-height:1.35}
+#liga .liga-katzen .ware{padding:8px 4px;border:3px solid #fff4;background:linear-gradient(#ffffff2e,#0004);box-shadow:0 5px 0 #0005}#liga .liga-katzen .r-selten{border-color:#6fc0ff}#liga .liga-katzen .r-episch{border-color:#c98bff}#liga .liga-katzen .r-legende{border-color:#ffd54a}
 #liga summary{cursor:pointer;font-weight:bold;padding:10px 0}`;
 document.head.append(stil);
 
@@ -10405,11 +10525,15 @@ let lauf=0;
 const leer=()=>{lauf++;box.textContent=""};
 const zahl=(v,max)=>Math.max(0,Math.min(max,Math.floor(Number(v))||0));
 const sauber=t=>String(t??"").replace(/[\p{C}<>]/gu,"").replace(/\s+/g," ").trim().slice(0,16);
+const fremdName=t=>{const n=sauber(t);return n&&nameGut(n)?n:"Katzenfreund"};
+/* Der eigene Name, wie ihn andere bekommen: ein gesperrter geht nie hinaus */
+const meinName=()=>fremdName(liga().name);
 /* ---------- Profil ----------
    Steht als kurzer Code im Feld f: "~" + Katze, Rahmen, Farbe, Titel, Kostüm, je eine Ziffer zur Basis 36.
    Ältere Versionen schreiben dort nur den Katzennamen. Die Listen nur hinten verlängern, nie umsortieren. */
 const KATZEN=["","grau","schwarz","weiss","rosa","tiger","blau","gold","pablo","carlo","luna","mia","milow","strolch","lucy","schanz","stella","monty","cosmo","krater","nova","aurora","orion","babybaby","nala","simba"],
   KOSTUEME=["","schleife","schal","brille","party","zylinder","zauber","krone","stern","horn"];
+window.katzenListe=KATZEN;
 const hatErf=e=>w=>w.e.split(",").includes(e);
 /* Besondere Rahmen und Hintergründe je Event: [Eventname, Zeichen, Rahmenname, Rahmenfarben, Hintergrundname, hell, dunkel, Motive] */
 const EVENTGABEN=[
@@ -10492,19 +10616,30 @@ const levelPacken=l=>l.length<=100?l.map(x=>x.n+x.t.toString(36).padStart(2,"0")
   l.slice(0,150).map(x=>{const w=x.n*1296+x.t;return ZIFF[Math.floor(w/ZIFF.length)]+ZIFF[w%ZIFF.length]}).join("");
 const levelLesen=v=>LV_LANG.test(v)?v.match(/../g).map(t=>{const w=ZIFF.indexOf(t[0])*ZIFF.length+ZIFF.indexOf(t[1]);return{n:Math.min(3,Math.floor(w/1296)),t:w%1296}}):
   (v.match(/.{3}/g)||[]).map(t=>({n:+t[0],t:parseInt(t.slice(1),36)}));
+/* Erfolge stehen als Namen im Feld e. Wird es dort zu eng, reisen sie als "E-" + Bitfolge (je 5 Erfolge ein Zeichen), und
+   pruefen() macht daraus wieder Namen. ERFNR nur hinten verlängern. Erfolge, die hier fehlen, bleiben als Name stehen. */
+const ERFNR="start,perfekt,knapp,serie,mitte,ziel,sterne,fleiss,event,album,retter,welten,wort100,wort300,fisch,treu,treu30,turm,mond,konzert,bonus3,boss5,boss20,album50,spruch25,quiz100,mathe100,lvl100,lvl150,boss50,album125,familie,grossgezogen,kittenleg,mondflug,mondboss,mondkoenig,duell".split(",");
+const erfKurz=l=>{let s="";for(let i=0;i<ERFNR.length;i+=5)s+=ERFNR.slice(i,i+5).reduce((a,x,j)=>a|(l.includes(x)?1<<j:0),0).toString(36);return["E-"+s,...l.filter(x=>!ERFNR.includes(x))].join(",")};
+const erfLang=e=>e.replace(/(^|,)E-([0-9a-v]+)(?=,|$)/,(_,k,c)=>k+[...c].flatMap((z,i)=>[0,1,2,3,4].filter(j=>parseInt(z,36)>>j&1).map(j=>ERFNR[i*5+j])).filter(Boolean).join(","));
+function feldE(kurz=true){
+  const rest=mondCode()+","+hausCode()+(window.geschenkCode?.()||""),lang=S.erf.join(",")+rest,knapp=erfKurz(S.erf)+rest,katzen=window.katzenCode?.(9999)||"";
+  if(!kurz||lang.length+katzen.length<=600)return lang+katzen;
+  /* Erst wenn es anders nicht passt, die kurze Form: ältere Apps zeigen dann bei uns weniger Erfolge an */
+  return knapp+(window.katzenCode?.(600-knapp.length)||"");
+}
 const NEUE=["d","v","x","b1","b2","b3","b4"];
-function ich(){
+function ich(kurz=false){
   const l=liga(),p=punkte();
-  return{i:l.id,n:l.name||"Du",p,w:Math.max(0,p-l.start),k:l.woche,s:S.sterne.reduce((a,b)=>a+(b||0),0)+mondZahl().s,
+  return{i:l.id,n:l.name?meinName():"Du",p,w:Math.max(0,p-l.start),k:l.woche,s:S.sterne.reduce((a,b)=>a+(b||0),0)+mondZahl().s,
     l:S.sterne.filter(Boolean).length+mondZahl().l,g:S.gerettet||0,t:S.tserie||0,f:profilCode(),/* Das Haus reist in der Erfolgsliste mit: Unbekannte Einträge überlesen alle Versionen, neue Regeln sind nicht nötig */
-    e:S.erf.join(",")+mondCode()+","+hausCode()+(window.geschenkCode?.()||""),
+    e:feldE(kurz),
     ...levelwerte(),x:zahl(l.siege,99999),b1:zahl(S.fangrekord,9999999),b2:zahl(S.rekorde?.turm,9999999),b3:zahl(S.rekorde?.mond,9999999),b4:zahl(S.rekorde?.konzert,9999999)};
 }
 /* Fremde Karten nie ungeprüft übernehmen */
 function pruefen(o){
   if(!o||typeof o!=="object"||!/^[0-9a-f]{16}$/.test(o.i))return null;
-  return{i:o.i,n:sauber(o.n)||"Katzenfreund",p:zahl(o.p,9999999),w:zahl(o.w,999999),k:zahl(o.k,99999),s:zahl(o.s,999),l:zahl(o.l,999),
-    g:zahl(o.g,999999),t:zahl(o.t,9999),f:fSauber(o.f),e:String(o.e??"").replace(/[^\w,-]/g,"").slice(0,600),
+  return{i:o.i,n:fremdName(o.n),p:zahl(o.p,9999999),w:zahl(o.w,999999),k:zahl(o.k,99999),s:zahl(o.s,999),l:zahl(o.l,999),
+    g:zahl(o.g,999999),t:zahl(o.t,9999),f:fSauber(o.f),e:erfLang(String(o.e??"").replace(/[^\w,-]/g,"").slice(0,1500)),
     d:zahl(o.d,12950),v:/^([0-3][0-9a-z]{2}){0,100}$/.test(o.v||"")||LV_LANG.test(o.v)?o.v||"":"",x:zahl(o.x,99999),b1:zahl(o.b1,9999999),b2:zahl(o.b2,9999999),b3:zahl(o.b3,9999999),b4:zahl(o.b4,9999999)};
 }
 const packen=o=>{let s="";for(const b of new TextEncoder().encode(JSON.stringify(o)))s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
@@ -10537,7 +10672,7 @@ const online={
   },
   basis(){return(ON.db||"https://firestore.googleapis.com")+"/v1/projects/"+ON.projekt+"/databases/(default)/documents"},
   async senden(){
-    const k=await this.token(),m=ich(),fields={};
+    const k=await this.token(),m=ich(true),fields={};
     for(const[a,b] of Object.entries(m))fields[a]=typeof b==="number"?{integerValue:String(b)}:{stringValue:b};
     fields.r={integerValue:String(m.k*1e6+Math.min(m.w,999999))};
     const raus=()=>this.holen(this.basis()+"/spieler/"+k.uid,{method:"PATCH",headers:{Authorization:"Bearer "+k.t,"Content-Type":"application/json"},body:JSON.stringify({fields})});
@@ -10607,9 +10742,11 @@ function alleSpieler(){
 function kasten(titel,...kinder){const k=neu("div",null,"liga-kasten");if(titel)k.append(neu("b",titel));k.append(...kinder);return k}
 function sagen(t){meldung=t;const e=box.querySelector(".liga-meldung");if(e)e.textContent=t}
 
+/* Erklärung gleich unter dem Eingabefeld, Kinder lesen sonst darüber weg */
+function namenNein(ein){let p=ein.parentNode.querySelector(".liga-nein");if(!p){p=neu("p",null,"liga-nein");p.setAttribute("role","alert");ein.after(p)}p.textContent=NAME_NEIN;ton([300,240]);ein.focus();ein.oninput=()=>{p.remove();ein.oninput=null}}
 function namensfrage(weiter){
     const ein=neu("input");ein.maxLength=16;ein.placeholder="Dein Spielername";ein.setAttribute("aria-label","Dein Spielername");
-    const los=()=>{const n=sauber(ein.value);if(!n){ein.focus();return}liga().name=n;meldung="";weiter()};
+    const los=()=>{const n=sauber(ein.value);if(!n){ein.focus();return}if(!nameGut(n)){namenNein(ein);return}liga().name=n;meldung="";weiter()};
     ein.onkeydown=e=>{if(e.key==="Enter")los()};
     const r=neu("div",null,"liga-knoepfe");r.append(knopf("Los geht’s",los));
     box.append(kasten("Wie heißt du?",neu("p","Unter diesem Namen sehen dich deine Mitspieler. Nimm am besten einen Spitznamen."),ein,r));
@@ -10646,7 +10783,7 @@ function zeige(){
 
   const k=neu("div",null,"liga-knoepfe");
   k.append(knopf("📤 Meine Karte teilen",async()=>{
-    const code="CR1."+packen(ich()),text="Ich habe "+punkte()+" Punkte in Cat Rescue! 🐱 Schlägst du mich? Kopiere diese Nachricht und füge sie im Spiel unter Rangliste ein:\n"+code;
+    const code="CR1."+packen(ich(true)),text="Ich habe "+punkte()+" Punkte in Cat Rescue! 🐱 Schlägst du mich? Kopiere diese Nachricht und füge sie im Spiel unter Rangliste ein:\n"+code;
     const r=await teilen(text);if(r===null)zeigeText("Diesen Text kopieren und verschicken:",text);else sagen(r);
   }),knopf("📥 Karte einfügen",()=>einfuegen()));
   box.append(kasten("Mit Freunden vergleichen",neu("p","Klappt ohne Internetkonto: Jeder schickt seine Karte, zum Beispiel per WhatsApp. Eine neue Karte ersetzt die alte."),k));
@@ -10665,7 +10802,7 @@ function zeige(){
   const d=neu("details");d.append(neu("summary","⚙️ Name und Spielstand"));
   const ein=neu("input");ein.maxLength=16;ein.value=l.name;ein.setAttribute("aria-label","Spielername ändern");
   const r=neu("div",null,"liga-knoepfe");
-  r.append(knopf("Name speichern",()=>{const n=sauber(ein.value);if(n){l.name=n;meldung="Name gespeichert.";zeige();abgleich()}}),
+  r.append(knopf("Name speichern",()=>{const n=sauber(ein.value);if(n&&!nameGut(n)){namenNein(ein);return}if(n){l.name=n;meldung="Name gespeichert.";zeige();abgleich()}}),
     knopf("💾 Spielstand sichern",async()=>{
       const text=standText(),x=await teilen(text);if(x===null)zeigeText("Diesen Text gut aufheben:",text);else sagen(x);
     }),knopf("♻️ Spielstand laden",()=>einfuegen(true)),...(IPHONEWEB?[knopf("📱 Auf den Home-Bildschirm",()=>iphoneHilfe())]:[]));
@@ -10714,6 +10851,9 @@ function vergleich(x){
   zeile("⏱ Zeit pro Level",m.d?sekunden(m.d):"–",y.d?sekunden(y.d):"–");
   if(x&&m.d&&y.d&&m.d!==y.d)t.lastChild.children[m.d<y.d?1:2].className="liga-besser";
   box.append(kasten(null,t));
+  /* Katzen und Kitten: gleich unter der Tabelle, bei der eigenen Karte so, wie andere sie sehen */
+  const kz_=window.katzenLesen?.(y.e);if(kz_){const k=kasten(x?"🐾 Katzen von "+x.n:"🐾 So sehen andere deine Katzen",window.katzenSchau(kz_,x?x.n:"dir"));k.classList.add("liga-katzen");box.append(k)}
+  else if(x)box.append(kasten("🐾 Katzen von "+x.n,neu("p",x.n+" hat noch eine ältere App. Nach dem nächsten Update siehst du hier alle Katzen und Kitten.")));
   const A=levelLesen(m.v),B_=levelLesen(y.v),lv=neu("table"),zelle=q=>q&&q.n?"★".repeat(q.n)+(q.t?" "+q.t+" s":""):"–";
   const kz=neu("tr");kz.append(neu("th","Level"),neu("th","Du"));if(x)kz.append(neu("th",x.n));lv.append(kz);
   const besser=(p,q)=>p&&p.n&&(!q||!q.n||p.n>q.n||(p.n===q.n&&p.t&&q.t&&p.t<q.t));
@@ -10783,7 +10923,7 @@ function profilSeite(){
     (EVENTGABEN.some(e=>o.wie===e[1]+" "+e[0])?ev:g).append(b);
   }
   const ein=neu("input");ein.maxLength=16;ein.value=l.name;ein.setAttribute("aria-label","Spielername");
-  ein.onchange=()=>{const n=sauber(ein.value);if(!n){ein.value=l.name;return}l.name=n;sichern();l.name=n;oben.querySelector("b").textContent=n;profilMelden()};
+  ein.onchange=()=>{const n=sauber(ein.value);if(!n){ein.value=l.name;return}if(!nameGut(n)){ein.value=l.name;namenNein(ein);return}l.name=n;sichern();l.name=n;oben.querySelector("b").textContent=n;profilMelden()};
   ein.onkeydown=e=>{if(e.key==="Enter")ein.blur()};
   const r=neu("div",null,"liga-knoepfe");r.append(knopf("Fertig",()=>{ein.blur();probe=null;zeige()}));
   box.append(tabs,g);if(ev.children.length)box.append(neu("h3","🎉 Nur durch Events"),neu("p","Schaffe das Event, dann kannst du beides freischalten. Gerade läuft: "+eventJetzt().bild+" "+eventJetzt().name+"."),ev);
@@ -10827,7 +10967,7 @@ const netz={
     const o={};for(const[k,v] of Object.entries(d.fields||{}))o[k]=v.stringValue??Number(v.integerValue);
     const w=String(o.w||"").split(",");
     if(w.length!==RUNDEN||!w.every(x=>/^[A-ZÄÖÜ]{2,25}$/.test(x)))throw new Error("Duell unlesbar");
-    return{c:d.name.split("/").pop(),a:o.a,b:o.b||"",an:sauber(o.an)||"Katzenfreund",bn:sauber(o.bn)||"Katzenfreund",af:fSauber(o.af),bf:fSauber(o.bf),w,sa:o.sa,sb:o.sb,o:o.o};
+    return{c:d.name.split("/").pop(),a:o.a,b:o.b||"",an:fremdName(o.an),bn:fremdName(o.bn),af:fSauber(o.af),bf:fSauber(o.bf),w,sa:o.sa,sb:o.sb,o:o.o};
   },
   async holen(c){return this.lesen(await this.ruf("GET","/duelle/"+c))},
   setzen(c,o){return this.ruf("PATCH","/duelle/"+c+"?"+Object.keys(o).map(k=>"updateMask.fieldPaths="+k).join("&")+"&currentDocument.exists=true",this.felder(o))},
@@ -10885,7 +11025,7 @@ async function eroeffnen(offen,uid){
   while(w.length<RUNDEN){const x=liste[Math.random()*liste.length|0];if(!w.includes(x))w.push(x)}
   for(let v=0;;v++){
     const c=[...crypto.getRandomValues(new Uint8Array(5))].map(b=>ABC[b%ABC.length]).join("");
-    try{await netz.ruf("POST","/duelle?documentId="+c,netz.felder({a:uid,an:l.name,af:profilCode(),b:"",bn:"",bf:"",w:w.join(","),o:offen?Date.now()+netz.versatz:0,sa:"",sb:""}))}
+    try{await netz.ruf("POST","/duelle?documentId="+c,netz.felder({a:uid,an:meinName(),af:profilCode(),b:"",bn:"",bf:"",w:w.join(","),o:offen?Date.now()+netz.versatz:0,sa:"",sb:""}))}
     catch(e){if(e.status===409&&v<4)continue;throw e}
     l.duell={c,r:"a",w,offen,g:null,n:0,s:0,ms:0};(l.alte??=[]).push({c,t:Date.now()});sichern();duellWarten();return;
   }
@@ -10893,7 +11033,7 @@ async function eroeffnen(offen,uid){
 async function beitreten(c,uid){
   const l=liga(),d=await netz.holen(c);
   if(d.a===uid)throw Object.assign(new Error("eigenes"),{status:403});
-  if(d.b!==uid)await netz.setzen(c,{b:uid,bn:l.name,bf:profilCode(),o:0});
+  if(d.b!==uid)await netz.setzen(c,{b:uid,bn:meinName(),bf:profilCode(),o:0});
   const st=d.b===uid?stand(d.sb):stand("");
   l.duell={c,r:"b",w:d.w,g:{n:d.an,f:d.af},n:st.n,s:st.s,ms:st.ms};sichern();duellLos();
 }
@@ -11026,12 +11166,12 @@ function anmelden(){
   if(wahl.children.length<2)wahl.replaceChildren(avatar(profil(),72),neu("p","Dein Profilbild. Neue Katzen, Rahmen und Hintergründe schaltest du im Spiel frei."));
   ein.maxLength=16;ein.value=l.name;ein.placeholder="Dein Spielername";ein.autocomplete="off";ein.setAttribute("aria-label","Dein Spielername");
   k.append(neu("i","🐱"),neu("h2","Willkommen bei Cat Rescue!"),neu("p","Wie heißt du? Mit Namen und Bild stehst du in der Bestenliste."),ein,wahl,los,
-    neu("small","Alle Mitspieler sehen dein Profil, dein Haus im Dorf, deine Punkte und Erfolge. Nimm am besten einen Spitznamen. Unter Rangliste kannst du den Eintrag jederzeit löschen."));
+    neu("small","Alle Mitspieler sehen dein Profil, dein Haus im Dorf, deine Katzen und Kitten mit Namen, deine Punkte und Erfolge. Nimm am besten einen Spitznamen. Unter Rangliste kannst du den Eintrag jederzeit löschen."));
   /* Vom Home-Bildschirm gestartet: Der Stand aus dem Browser lässt sich hier einfügen */
   if(!window.CatApp&&ALSAPP&&!S.sterne.length)k.append(knopf("📦 Spielstand mitbringen",()=>{
     const t=neu("textarea"),m=neu("p","Füge hier den Text ein, den du im Browser kopiert hast.");t.placeholder="Hier lange tippen und Einsetzen wählen";t.setAttribute("aria-label","Spielstand einfügen");m.setAttribute("aria-live","polite");
     k.replaceChildren(neu("h2","📦 Spielstand mitbringen"),m,t,knopf("Übernehmen",()=>{try{standLaden(t.value)}catch(e){m.textContent="Das hat nicht geklappt. Bitte den ganzen Text kopieren und einfügen."}}),knopf("Zurück",()=>{o.remove();main_.inert=false;anmelden()},"liga-neben"));t.focus()},"liga-neben"));
-  k.onsubmit=e=>{e.preventDefault();const n=sauber(ein.value);if(!n){ein.value="";ein.focus();return}
+  k.onsubmit=e=>{e.preventDefault();const n=sauber(ein.value);if(!n){ein.value="";ein.focus();return}if(!nameGut(n)){namenNein(ein);return}
     l.name=n;l.online=true;if(bild!==null)l.profil={k:bild,h:"",r:0,c:0,t:0};sichern();kopfbild();o.remove();main_.inert=false;ton([523,659,784]);hochladen(true)};
   const main_=document.querySelector("main");main_.inert=true;o.append(k);document.body.append(o);
 }
@@ -11042,7 +11182,7 @@ function hochladen(sofort){
   gemeldet=Date.now();online.senden().catch(()=>{gemeldet=0});
 }
 /* ---------- Katzendorf ----------  Mitspieler ziehen als Nachbarn ein */
-const nachbar=x=>{const p=profilLesen(x.f);return{i:x.i,n:x.n,k:p.k,hut:p.h,l:x.l-mondLesen(x).l,g:gabenLesen(x.e),b:baumLesen(x.e),h:hausLesen(x.e.split(",").find(t=>t.startsWith("H-")))||hausErsatz(x.i)}};
+const nachbar=x=>{const p=profilLesen(x.f);return{i:x.i,n:x.n,k:p.k,hut:p.h,l:x.l-mondLesen(x).l,g:gabenLesen(x.e),b:baumLesen(x.e),katzen:window.katzenLesen?.(x.e),h:hausLesen(x.e.split(",").find(t=>t.startsWith("H-")))||hausErsatz(x.i)}};
 function dorfListe(){
   const l=liga(),alle=new Map(online.spieler);for(const f of l.freunde)if(!alle.has(f.i))alle.set(f.i,f);alle.delete(l.id);
   const freund=new Set(l.freunde.map(f=>f.i));
