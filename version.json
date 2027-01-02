@@ -1,7 +1,10 @@
 {
-  "code": 35,
-  "name": "1.33",
+  "code": 36,
+  "name": "1.34",
   "neu": [
+    "🎈 Neu im Dorf: kleine Abenteuer! Jeden Tag laden dich die drei Kätzchen zu etwas anderem ein: in Schneehaufen hüpfen, Parade, Picknick, Seifenblasen, Schlittern, eine Schneekatze bauen oder ein Konzert",
+    "🐾 Deine Katze macht immer selbst mit, und verlieren kannst du nicht. Mit den Jahreszeiten ändern sich die Abenteuer",
+    "🎣 Angeln ist leichter. Angeln und Fundstücke sind jetzt freiwillig",
     "🐈 Schau dir die Katzen und Kitten anderer Spieler an: beim Besuch im Dorf oder in der Rangliste. Tippe eine an, dann siehst du ihren Steckbrief und kannst sie streicheln",
     "🍼 Zu Besuch laufen jetzt auch die Kitten deiner Nachbarn mit Namen durchs Zimmer",
     "🛡️ Namen von Spielern und Kitten müssen jugendfrei sein. Andere können jetzt die Namen deiner Kitten sehen",
@@ -23,17 +26,7 @@
     "🔨 Auch an den Baustellen kannst du mithelfen",
     "💖 Neue Katze: Babybaby, ein kleiner Straßenkater aus Griechenland. Er riecht wie pures Glück, und mit ihm bringt das tägliche Glücksrad doppelte Diamanten",
     "🛡️ Neue Katze: Nala, eine Glückskatze mit strengem Blick und treuem Herzen. Einmal am Tag beschützt sie dein Leben, wenn du ein Level verlierst",
-    "☀️ Neue Katze: Simba, ein orangeroter Kuschelkater. Pflegst du ihn, sammelt er doppelt so viele Katzenpunkte",
-    "💞 Im Steckbrief siehst du jetzt, wer Geschwister ist: Pablo und Carlo, Luna und Mia, Monty und Milow, Simba und Nala",
-    "🌸 Am Erinnerungsbaum im Dorf hängt jetzt auch ein Herz für Simba",
-    "🏘️ Auf der Levelkarte bringt dich ein Knopf jetzt direkt ins Dorf",
-    "🎡 Neu: der Freizeitpark! Lauf im Dorf durch das bunte Tor und fahr mit deiner Katze Karussell und Riesenrad",
-    "🧹 Tippe im Zimmer auf ein Möbelstück oder beim Ausbauen auf etwas im Garten, um es wegzuräumen. Es gehört dir weiter",
-    "🏗️ Deine Bauwerke stehen jetzt im Park, in 3D und zum Hinlaufen. Mit jedem Level wächst er weiter",
-    "🏷️ Du kannst Katzen wieder verkaufen und bekommst den halben Preis in Diamanten",
-    "🐈 Wähle deine Katze direkt auf der Levelkarte und auf dem Mond, links neben Start",
-    "🛍️ Im Dorf stehen neue Häuser: Laden, Kuschelnest, Spielezelt und Ruhmeshalle. Mit 📍 läuft deine Katze gleich hin",
-    "🐾 Pfotenspuren sind jetzt leichter: kurze Wege, mehr Zeit zum Merken. Richtig knifflig wird es erst nach Level 100"
+    "☀️ Neue Katze: Simba, ein orangeroter Kuschelkater. Pflegst du ihn, sammelt er doppelt so viele Katzenpunkte"
   ],
   "web": "https://kloeppl.github.io/cat-rescue/",
   "apk": "https://github.com/kloeppl/cat-rescue/raw/main/cat-rescue.apk",
